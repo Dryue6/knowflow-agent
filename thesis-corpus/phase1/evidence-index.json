@@ -1,0 +1,63 @@
+{
+  "evidence": {
+    "F1": {
+      "document": "FR-FIN",
+      "page": 13,
+      "section": "第四十四条第5项",
+      "utf16_start": 129,
+      "utf16_end": 142,
+      "page_text_sha256": "7be4a5c90a6d94054ba7cd6a56f7301bf1dbd64524461adbd2938f9f953cf80b",
+      "parser": "repository-pdfbox"
+    },
+    "F2": {
+      "document": "FR-FIN",
+      "page": 13,
+      "section": "第四十四条第7项",
+      "utf16_start": 263,
+      "utf16_end": 270,
+      "page_text_sha256": "7be4a5c90a6d94054ba7cd6a56f7301bf1dbd64524461adbd2938f9f953cf80b",
+      "parser": "repository-pdfbox"
+    },
+    "S1": {
+      "document": "FR-SEC",
+      "page": 1,
+      "section": "第三条",
+      "utf16_start": 269,
+      "utf16_end": 315,
+      "page_text_sha256": "4c12cc08239ad17a3ff1902f55b31ac3905464d7c934f695905eef3ce0af2f68",
+      "parser": "repository-pdfbox"
+    },
+    "S2": {
+      "document": "FR-SEC",
+      "page": 2,
+      "section": "第十二条",
+      "utf16_start": 428,
+      "utf16_end": 444,
+      "page_text_sha256": "8cbb12448b05eff60b2d99dd683d252910fc81ef11a64dbf00ad630e54ee5d1b",
+      "parser": "repository-pdfbox"
+    },
+    "L1": {
+      "document": "LZ-CTRL",
+      "page": 111,
+      "section": "第二十五章第三条第（三）项",
+      "utf16_start": 473,
+      "utf16_end": 491,
+      "page_text_sha256": "daacad3e7fb2216f9f43a18a1476cfcdf1af2ecc19164aef07518b8843513880",
+      "parser": "repository-pdfbox"
+    },
+    "L2": {
+      "document": "LZ-CTRL",
+      "page": 112,
+      "section": "第二十五章第六条",
+      "utf16_start": 262,
+      "utf16_end": 274,
+      "page_text_sha256": "235663119a98c66f01a658050a7d5151f26d0e518895e8c129b1b71550a6b402",
+      "parser": "repository-pdfbox"
+    }
+  },
+  "original_sha256": {
+    "FR-FIN": "2cc2b901468890bec99395a98c4b36d7a7939c5f10ee719da24f0ee5a77d2426",
+    "FR-SEC": "93b98c78c8dfcc9bfdf4e1b244d2cf40c03aaddd16625ca2d45c79935c6a809b",
+    "LZ-CTRL": "18e8c802e18e0837bdfb8c96f68b5deb1d4b9b8bf4f008c89c19a04ee4c5dc44"
+  }
+}

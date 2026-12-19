@@ -138,12 +138,16 @@ def main():
     p.add_argument("--output", type=Path, required=True, help="private location outside repository")
     p.add_argument("--page-text-dir", type=Path, help="private exact parser page exports; otherwise cross-check via pdftotext")
     p.add_argument("--evidence-only", action="store_true")
+    p.add_argument("--ask", nargs="*", help="limit generation to selected question IDs; retrieval still runs on all questions")
     p.add_argument("--browser-session", action="store_true", help="save isolated test-account login for local UI smoke")
     a = p.parse_args()
     if ROOT.parent in a.output.resolve().parents or a.output.exists():
         raise SystemExit("Use a fresh output directory outside the repository.")
     a.output.mkdir(mode=0o700, parents=True)
     fixtures = json.loads((ROOT/"phase1/pilot_cases.json").read_text(encoding="utf-8"))
+    allowed = {q["id"] for q in fixtures["questions"]}
+    if a.ask is not None and (set(a.ask) - allowed):
+        p.error("unknown question ID in --ask")
     entries = {r["id"]: r for r in json.loads((ROOT/"sources.json").read_text(encoding="utf-8"))}
     paths = {k: ROOT/"pdf"/entries[k]["filename"] for k in EXPECTED_DOCS}
     dump = lambda name,obj: (a.output/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -178,7 +182,7 @@ def main():
             matched=[g for g in q["expected"] if hit(chunks,g,fixtures,ids)]
             row={"id":q["id"],"candidate_count":len(chunks),"top5_ms":elapsed,"hits":matched,
                  "candidate_ids":[{"document":x["documentId"],"chunk":x["chunkId"],"score":x["score"]} for x in chunks]}
-            if attempt==1:
+            if attempt==1 and (a.ask is None or q["id"] in a.ask):
                 try:
                     answer=c.request("/api/rag/ask",{"knowledgeBaseId":kb,"question":q["q"]})
                     row["answer"]=answer["answer"]; row["citations"]=answer.get("citations")
