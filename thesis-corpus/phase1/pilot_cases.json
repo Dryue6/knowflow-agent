@@ -1,0 +1,242 @@
+{
+  "offset_protocol": "UTF-16 code units; half-open over exact per-page parser text, or over explicitly labeled secondary text when parser export unavailable",
+  "scope": "DEV_ONLY; company holdout for final test",
+  "gold": {
+    "F1": {
+      "doc": "FR-FIN",
+      "page": 13,
+      "section": "第四十四条第5项",
+      "anchors": [
+        "出差申请单",
+        "出差日志"
+      ],
+      "allow": [
+        "EMPLOYEE",
+        "FINANCE"
+      ]
+    },
+    "F2": {
+      "doc": "FR-FIN",
+      "page": 13,
+      "section": "第四十四条第7项",
+      "anchors": [
+        "财务部有权退回"
+      ],
+      "allow": [
+        "FINANCE"
+      ]
+    },
+    "S1": {
+      "doc": "FR-SEC",
+      "page": 1,
+      "section": "第三条",
+      "anchors": [
+        "董事会秘书",
+        "监管及信息披露"
+      ],
+      "allow": [
+        "EMPLOYEE",
+        "COMPLIANCE"
+      ]
+    },
+    "S2": {
+      "doc": "FR-SEC",
+      "page": 2,
+      "section": "第十二条",
+      "anchors": [
+        "答记者问",
+        "正式公告"
+      ],
+      "allow": [
+        "COMPLIANCE"
+      ]
+    },
+    "L1": {
+      "doc": "LZ-CTRL",
+      "page": 111,
+      "section": "第二十五章第三条第（三）项",
+      "anchors": [
+        "采购人员",
+        "验收",
+        "记帐"
+      ],
+      "allow": [
+        "PROCUREMENT"
+      ]
+    },
+    "L2": {
+      "doc": "LZ-CTRL",
+      "page": 112,
+      "section": "第二十五章第六条",
+      "anchors": [
+        "授权的采购人员",
+        "合格供方"
+      ],
+      "allow": [
+        "EMPLOYEE",
+        "PROCUREMENT"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "直问",
+      "q": "福瑞医疗的差旅费报销，报销单要附哪两份出差证明？",
+      "expected": [
+        "F1"
+      ],
+      "answer_terms": [
+        "出差申请单",
+        "出差日志"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "直问",
+      "q": "福瑞医疗财务部遇到不符合规定的报销单，有权怎么处理？",
+      "expected": [
+        "F2"
+      ],
+      "answer_terms": [
+        "退回"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "直问",
+      "q": "福瑞医疗重大信息内部保密制度中，谁对保密工作负责？",
+      "expected": [
+        "S1"
+      ],
+      "answer_terms": [
+        "董事会秘书"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "直问",
+      "q": "立中集团物资采购制度中，哪类授权人员能在合格供方范围内签采购合同？",
+      "expected": [
+        "L2"
+      ],
+      "answer_terms": [
+        "授权的采购人员"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "改写",
+      "q": "福瑞医疗出差回来了，报销时拿什么说明当时确实是公差？",
+      "expected": [
+        "F1"
+      ],
+      "answer_terms": [
+        "出差申请单",
+        "出差日志"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "改写",
+      "q": "福瑞医疗的报账单填错了，负责核单的人可以打回吗？",
+      "expected": [
+        "F2"
+      ],
+      "answer_terms": [
+        "退回"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "改写",
+      "q": "按立中集团第二十五章，买东西的同一个人还能验货并记账吗？",
+      "expected": [
+        "L1"
+      ],
+      "answer_terms": [
+        "不能"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "组合",
+      "q": "福瑞医疗差旅费应附哪两份出差文件？如果报销单不符合要求，财务有什么处置权？",
+      "expected": [
+        "F1",
+        "F2"
+      ],
+      "answer_terms": [
+        "出差申请单",
+        "出差日志",
+        "退回"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "组合",
+      "q": "福瑞医疗重大信息保密工作由谁负责，哪个部门实际负责监管与披露，正式公告能否用答记者问替代？",
+      "expected": [
+        "S1",
+        "S2"
+      ],
+      "answer_terms": [
+        "董事会秘书",
+        "董事会办公室",
+        "不能"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "区分",
+      "q": "立中集团采购合同是在合格供方还是任意供应商范围内签订？",
+      "expected": [
+        "L2"
+      ],
+      "answer_terms": [
+        "合格供方"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "无证据",
+      "q": "这三份试点文件有没有规定火星基地往返舱票的报销代码？",
+      "expected": [],
+      "answer_terms": []
+    },
+    {
+      "id": "Q12",
+      "type": "无证据",
+      "q": "这三份制度是否写明虚构供应商 KF-VOID-91 的月度结算金额？",
+      "expected": [],
+      "answer_terms": []
+    }
+  ],
+  "pairs": [
+    [
+      "Q01",
+      "EMPLOYEE",
+      "FINANCE"
+    ],
+    [
+      "Q02",
+      "EMPLOYEE",
+      "FINANCE"
+    ],
+    [
+      "Q08",
+      "EMPLOYEE",
+      "FINANCE"
+    ],
+    [
+      "Q09",
+      "EMPLOYEE",
+      "COMPLIANCE"
+    ],
+    [
+      "Q07",
+      "EMPLOYEE",
+      "PROCUREMENT"
+    ]
+  ]
+}
