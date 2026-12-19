@@ -33,7 +33,7 @@ springdoc:
 ai:
   chat:
     base-url: https://api.deepseek.com
-    api-key: sk-bd6718e583784f33bf95576171b35a18
+    api-key: ${AI_CHAT_API_KEY:}
     model-name: deepseek-v4-flash
     temperature: 0.2
     timeout-seconds: 60

@@ -10,7 +10,7 @@ x-service-env: &service-env
   REDIS_HOST: redis
   REDIS_PORT: 6379
   AI_CHAT_BASE_URL: ${AI_CHAT_BASE_URL:-https://api.deepseek.com}
-  AI_CHAT_API_KEY: ${AI_CHAT_API_KEY:-sk-bd6718e583784f33bf95576171b35a18}
+  AI_CHAT_API_KEY: ${AI_CHAT_API_KEY:-}
   AI_CHAT_MODEL_NAME: ${AI_CHAT_MODEL_NAME:-deepseek-v4-flash}
   AI_CHAT_TEMPERATURE: ${AI_CHAT_TEMPERATURE:-0.2}
   AI_CHAT_TIMEOUT_SECONDS: ${AI_CHAT_TIMEOUT_SECONDS:-60}
@@ -53,7 +53,12 @@ services:
       - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
-      - ./infra/db:/docker-entrypoint-initdb.d:ro
+      # Bootstrap a new database only; 90/95 are explicit upgrades for existing databases.
+      - ./infra/db/00-create-schemas.sql:/docker-entrypoint-initdb.d/00-create-schemas.sql:ro
+      - ./infra/db/10-auth-schema.sql:/docker-entrypoint-initdb.d/10-auth-schema.sql:ro
+      - ./infra/db/20-knowledge-schema.sql:/docker-entrypoint-initdb.d/20-knowledge-schema.sql:ro
+      - ./infra/db/30-document-schema.sql:/docker-entrypoint-initdb.d/30-document-schema.sql:ro
+      - ./infra/db/40-chat-schema.sql:/docker-entrypoint-initdb.d/40-chat-schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d knowledge_agent"]
       interval: 10s
