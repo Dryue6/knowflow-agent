@@ -1,0 +1,74 @@
+[
+  {
+    "id": "FR-FIN",
+    "company": "福瑞医疗",
+    "title": "财务管理制度",
+    "disclosed_on": "2025-08-22",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-08-22/1224534498.PDF",
+    "filename": "FR-FIN_福瑞医疗_财务管理制度.pdf",
+    "use": "费用报销材料、财务审核和采购付款"
+  },
+  {
+    "id": "FR-SEC",
+    "company": "福瑞医疗",
+    "title": "重大信息内部保密制度",
+    "disclosed_on": "2025-04-22",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223187279.PDF",
+    "filename": "FR-SEC_福瑞医疗_重大信息内部保密制度.pdf",
+    "use": "董事会秘书与业务部门的保密职责"
+  },
+  {
+    "id": "FR-REP",
+    "company": "福瑞医疗",
+    "title": "重大信息内部报告制度",
+    "disclosed_on": "2025-12-18",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-12-18/1224884184.PDF",
+    "filename": "FR-REP_福瑞医疗_重大信息内部报告制度.pdf",
+    "use": "报告对象、时限和业务事项"
+  },
+  {
+    "id": "TL-FIN",
+    "company": "太力科技",
+    "title": "财务管理制度",
+    "disclosed_on": "2025-10-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-10-29/1224754074.PDF",
+    "filename": "TL-FIN_太力科技_财务管理制度.pdf",
+    "use": "差旅审批、报销期限和凭证"
+  },
+  {
+    "id": "TL-AUD",
+    "company": "太力科技",
+    "title": "内部审计制度",
+    "disclosed_on": "2025-10-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-10-29/1224754068.PDF",
+    "filename": "TL-AUD_太力科技_内部审计制度.pdf",
+    "use": "审计机构职责、审计程序"
+  },
+  {
+    "id": "TL-SEC",
+    "company": "太力科技",
+    "title": "内幕信息知情人登记管理制度",
+    "disclosed_on": "2025-10-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-10-29/1224754070.PDF",
+    "filename": "TL-SEC_太力科技_内幕信息知情人登记管理制度.pdf",
+    "use": "知情人登记和信息保密"
+  },
+  {
+    "id": "LZ-CTRL",
+    "company": "立中集团",
+    "title": "内部控制制度",
+    "disclosed_on": "2024-08-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2024-08-29/1221024944.PDF",
+    "filename": "LZ-CTRL_立中集团_内部控制制度.pdf",
+    "use": "第 25 章物资采购，适合作为长文档"
+  },
+  {
+    "id": "DS-FIN",
+    "company": "达实智能",
+    "title": "财务管理制度",
+    "disclosed_on": "2025-08-15",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-08-15/1224485633.PDF",
+    "filename": "DS-FIN_达实智能_财务管理制度.pdf",
+    "use": "出差审批及紧急补办"
+  }
+]
