@@ -1,0 +1,139 @@
+{
+  "scope": "independent small engineering holdout, not formal test set",
+  "count": 4,
+  "chunks": {
+    "DS-FIN": 25,
+    "TL-AUD": 4,
+    "TL-FIN": 6
+  },
+  "gold": {
+    "H01": {
+      "document": "TL-FIN",
+      "page": 11,
+      "section": "第四十四条",
+      "utf16_start": 590,
+      "utf16_end": 615,
+      "page_text_sha256": "e4a854418e76d6e4ea9257e1b154f29c9e3c6777b53be94c9a717cd4b8221195",
+      "parser": "repository-pdfbox"
+    },
+    "H02": {
+      "document": "TL-AUD",
+      "page": 2,
+      "section": "第九条",
+      "utf16_start": 324,
+      "utf16_end": 353,
+      "page_text_sha256": "2db4ade56cd988855c855894a2fa9883f22f4a8f9c53d72b1ae9fa675b86ad81",
+      "parser": "repository-pdfbox"
+    },
+    "H03": {
+      "document": "TL-AUD",
+      "page": 6,
+      "section": "第三十二条",
+      "utf16_start": 778,
+      "utf16_end": 809,
+      "page_text_sha256": "3e4d0cef68f377d1cd0bb5a9f81b1fd2ad31c0d6836b7821de99e4900b350525",
+      "parser": "repository-pdfbox"
+    },
+    "H04": {
+      "document": "DS-FIN",
+      "page": 13,
+      "section": "第十二条",
+      "utf16_start": 232,
+      "utf16_end": 251,
+      "page_text_sha256": "916d6adb8dbbdf17bbfcda25ad89576019aa479aba283412ce837539f3d1c66b",
+      "parser": "repository-pdfbox"
+    }
+  },
+  "profiles": [
+    {
+      "threshold": 0.8,
+      "hits": 2,
+      "cases": [
+        {
+          "case": "H01",
+          "gold_positions": [],
+          "search_ms": 356
+        },
+        {
+          "case": "H02",
+          "gold_positions": [
+            1
+          ],
+          "search_ms": 244
+        },
+        {
+          "case": "H03",
+          "gold_positions": [
+            3
+          ],
+          "search_ms": 198
+        },
+        {
+          "case": "H04",
+          "gold_positions": [],
+          "search_ms": 261
+        }
+      ]
+    },
+    {
+      "threshold": 0.75,
+      "hits": 2,
+      "cases": [
+        {
+          "case": "H01",
+          "gold_positions": [],
+          "search_ms": 231
+        },
+        {
+          "case": "H02",
+          "gold_positions": [
+            1
+          ],
+          "search_ms": 206
+        },
+        {
+          "case": "H03",
+          "gold_positions": [
+            3
+          ],
+          "search_ms": 200
+        },
+        {
+          "case": "H04",
+          "gold_positions": [],
+          "search_ms": 229
+        }
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "hits": 2,
+      "cases": [
+        {
+          "case": "H01",
+          "gold_positions": [],
+          "search_ms": 224
+        },
+        {
+          "case": "H02",
+          "gold_positions": [
+            1
+          ],
+          "search_ms": 213
+        },
+        {
+          "case": "H03",
+          "gold_positions": [
+            3
+          ],
+          "search_ms": 564
+        },
+        {
+          "case": "H04",
+          "gold_positions": [],
+          "search_ms": 243
+        }
+      ]
+    }
+  ]
+}

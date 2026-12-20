@@ -1,0 +1,1872 @@
+{
+  "purchase_gold": {
+    "L1": [
+      {
+        "doc": "LZ-CTRL",
+        "page": 111,
+        "section": "第二十五章第三条第（三）项",
+        "start_utf16": 470,
+        "end_utf16": 493,
+        "page_sha256": "daacad3e7fb2216f9f43a18a1476cfcdf1af2ecc19164aef07518b8843513880"
+      }
+    ],
+    "L2": [
+      {
+        "doc": "LZ-CTRL",
+        "page": 112,
+        "section": "第二十五章第六条",
+        "start_utf16": 262,
+        "end_utf16": 283,
+        "page_sha256": "235663119a98c66f01a658050a7d5151f26d0e518895e8c129b1b71550a6b402"
+      }
+    ]
+  },
+  "libraries": [
+    {
+      "library": 1,
+      "profiles": [
+        {
+          "threshold": 0.8,
+          "n": 10,
+          "complete": 7,
+          "macro": 0.7,
+          "micro": 0.75,
+          "cases": [
+            {
+              "case": "Q01",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 204,
+              "candidate_counts": {
+                "keyword": 18,
+                "vector": 0,
+                "merged": 18,
+                "rerank_before_threshold": 18,
+                "rerank_after_threshold": 14,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q02",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 199,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q03",
+              "facts": [
+                "S1"
+              ],
+              "hits": [
+                "S1"
+              ],
+              "result_count": 5,
+              "search_ms": 174,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q04",
+              "facts": [
+                "L2"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 215,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5",
+              "exact": {
+                "ordinary_sql_plan": [
+                  "Limit",
+                  "Sort",
+                  "Index Scan:idx_document_schema_vector_kb"
+                ],
+                "exact_ranks": [
+                  {
+                    "variant": 1,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.7118
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 2,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.71836
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 3,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.68541
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 4,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 18,
+                        "cosine": 0.39547
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 5,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 5,
+                        "cosine": 0.44749
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "case": "Q05",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 424,
+              "candidate_counts": {
+                "keyword": 11,
+                "vector": 0,
+                "merged": 11,
+                "rerank_before_threshold": 11,
+                "rerank_after_threshold": 11,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q06",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 340,
+              "candidate_counts": {
+                "keyword": 22,
+                "vector": 0,
+                "merged": 22,
+                "rerank_before_threshold": 22,
+                "rerank_after_threshold": 16,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q07",
+              "facts": [
+                "L1"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 287,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5",
+              "exact": {
+                "ordinary_sql_plan": [
+                  "Limit",
+                  "Sort",
+                  "Index Scan:idx_document_schema_vector_kb"
+                ],
+                "exact_ranks": [
+                  {
+                    "variant": 1,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 6,
+                        "cosine": 0.61031
+                      },
+                      {
+                        "rank": 21,
+                        "cosine": 0.5619
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 2,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 15,
+                        "cosine": 0.53044
+                      },
+                      {
+                        "rank": 16,
+                        "cosine": 0.52631
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 3,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 10,
+                        "cosine": 0.55302
+                      },
+                      {
+                        "rank": 24,
+                        "cosine": 0.49256
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 4,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 8,
+                        "cosine": 0.47583
+                      },
+                      {
+                        "rank": 36,
+                        "cosine": 0.43728
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 5,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 7,
+                        "cosine": 0.43318
+                      },
+                      {
+                        "rank": 18,
+                        "cosine": 0.39547
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "case": "Q08",
+              "facts": [
+                "F1",
+                "F2"
+              ],
+              "hits": [
+                "F1",
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 304,
+              "candidate_counts": {
+                "keyword": 14,
+                "vector": 0,
+                "merged": 14,
+                "rerank_before_threshold": 14,
+                "rerank_after_threshold": 12,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q09",
+              "facts": [
+                "S1",
+                "S2"
+              ],
+              "hits": [
+                "S1",
+                "S2"
+              ],
+              "result_count": 5,
+              "search_ms": 380,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q10",
+              "facts": [
+                "L2"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 177,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5",
+              "exact": {
+                "ordinary_sql_plan": [
+                  "Limit",
+                  "Sort",
+                  "Seq Scan"
+                ],
+                "exact_ranks": [
+                  {
+                    "variant": 1,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.69909
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 2,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.73007
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 3,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 18,
+                        "cosine": 0.39547
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 4,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 5,
+                        "cosine": 0.44749
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 5,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 6,
+                        "cosine": 0.49021
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "case": "Q11",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 345,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 18,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q12",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 350,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            }
+          ]
+        },
+        {
+          "threshold": 0.75,
+          "n": 10,
+          "complete": 7,
+          "macro": 0.7,
+          "micro": 0.75,
+          "cases": [
+            {
+              "case": "Q01",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 384,
+              "candidate_counts": {
+                "keyword": 18,
+                "vector": 0,
+                "merged": 18,
+                "rerank_before_threshold": 18,
+                "rerank_after_threshold": 14,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q02",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 579,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q03",
+              "facts": [
+                "S1"
+              ],
+              "hits": [
+                "S1"
+              ],
+              "result_count": 5,
+              "search_ms": 327,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q04",
+              "facts": [
+                "L2"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 534,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q05",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 358,
+              "candidate_counts": {
+                "keyword": 11,
+                "vector": 0,
+                "merged": 11,
+                "rerank_before_threshold": 11,
+                "rerank_after_threshold": 11,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q06",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 222,
+              "candidate_counts": {
+                "keyword": 22,
+                "vector": 0,
+                "merged": 22,
+                "rerank_before_threshold": 22,
+                "rerank_after_threshold": 16,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q07",
+              "facts": [
+                "L1"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 269,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q08",
+              "facts": [
+                "F1",
+                "F2"
+              ],
+              "hits": [
+                "F1",
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 234,
+              "candidate_counts": {
+                "keyword": 14,
+                "vector": 0,
+                "merged": 14,
+                "rerank_before_threshold": 14,
+                "rerank_after_threshold": 12,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q09",
+              "facts": [
+                "S1",
+                "S2"
+              ],
+              "hits": [
+                "S1",
+                "S2"
+              ],
+              "result_count": 5,
+              "search_ms": 354,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q10",
+              "facts": [
+                "L2"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 197,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q11",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 204,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 18,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q12",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 211,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            }
+          ]
+        },
+        {
+          "threshold": 0.7,
+          "n": 10,
+          "complete": 9,
+          "macro": 0.9,
+          "micro": 0.9166666666666666,
+          "cases": [
+            {
+              "case": "Q01",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 361,
+              "candidate_counts": {
+                "keyword": 18,
+                "vector": 1,
+                "merged": 18,
+                "rerank_before_threshold": 18,
+                "rerank_after_threshold": 14,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q02",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 180,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q03",
+              "facts": [
+                "S1"
+              ],
+              "hits": [
+                "S1"
+              ],
+              "result_count": 5,
+              "search_ms": 178,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q04",
+              "facts": [
+                "L2"
+              ],
+              "hits": [
+                "L2"
+              ],
+              "result_count": 5,
+              "search_ms": 189,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 31,
+                "rerank_before_threshold": 31,
+                "rerank_after_threshold": 31,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q05",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 534,
+              "candidate_counts": {
+                "keyword": 11,
+                "vector": 0,
+                "merged": 11,
+                "rerank_before_threshold": 11,
+                "rerank_after_threshold": 11,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q06",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 319,
+              "candidate_counts": {
+                "keyword": 22,
+                "vector": 0,
+                "merged": 22,
+                "rerank_before_threshold": 22,
+                "rerank_after_threshold": 16,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q07",
+              "facts": [
+                "L1"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 376,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q08",
+              "facts": [
+                "F1",
+                "F2"
+              ],
+              "hits": [
+                "F1",
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 507,
+              "candidate_counts": {
+                "keyword": 14,
+                "vector": 2,
+                "merged": 14,
+                "rerank_before_threshold": 14,
+                "rerank_after_threshold": 12,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q09",
+              "facts": [
+                "S1",
+                "S2"
+              ],
+              "hits": [
+                "S1",
+                "S2"
+              ],
+              "result_count": 5,
+              "search_ms": 334,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q10",
+              "facts": [
+                "L2"
+              ],
+              "hits": [
+                "L2"
+              ],
+              "result_count": 5,
+              "search_ms": 363,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 2,
+                "merged": 32,
+                "rerank_before_threshold": 32,
+                "rerank_after_threshold": 32,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q11",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 271,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 18,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q12",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 309,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "library": 2,
+      "profiles": [
+        {
+          "threshold": 0.8,
+          "n": 10,
+          "complete": 7,
+          "macro": 0.7,
+          "micro": 0.75,
+          "cases": [
+            {
+              "case": "Q01",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 285,
+              "candidate_counts": {
+                "keyword": 18,
+                "vector": 0,
+                "merged": 18,
+                "rerank_before_threshold": 18,
+                "rerank_after_threshold": 14,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q02",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 251,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q03",
+              "facts": [
+                "S1"
+              ],
+              "hits": [
+                "S1"
+              ],
+              "result_count": 5,
+              "search_ms": 407,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q04",
+              "facts": [
+                "L2"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 277,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5",
+              "exact": {
+                "ordinary_sql_plan": [
+                  "Limit",
+                  "Sort",
+                  "Seq Scan"
+                ],
+                "exact_ranks": [
+                  {
+                    "variant": 1,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.7118
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 2,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.71836
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 3,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.68541
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 4,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 18,
+                        "cosine": 0.39547
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 5,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 5,
+                        "cosine": 0.44749
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "case": "Q05",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 496,
+              "candidate_counts": {
+                "keyword": 11,
+                "vector": 0,
+                "merged": 11,
+                "rerank_before_threshold": 11,
+                "rerank_after_threshold": 11,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q06",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 303,
+              "candidate_counts": {
+                "keyword": 22,
+                "vector": 0,
+                "merged": 22,
+                "rerank_before_threshold": 22,
+                "rerank_after_threshold": 16,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q07",
+              "facts": [
+                "L1"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 285,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5",
+              "exact": {
+                "ordinary_sql_plan": [
+                  "Limit",
+                  "Sort",
+                  "Seq Scan"
+                ],
+                "exact_ranks": [
+                  {
+                    "variant": 1,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 6,
+                        "cosine": 0.61031
+                      },
+                      {
+                        "rank": 21,
+                        "cosine": 0.5619
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 2,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 15,
+                        "cosine": 0.53044
+                      },
+                      {
+                        "rank": 16,
+                        "cosine": 0.52631
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 3,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 10,
+                        "cosine": 0.55302
+                      },
+                      {
+                        "rank": 24,
+                        "cosine": 0.49256
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 4,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 8,
+                        "cosine": 0.47583
+                      },
+                      {
+                        "rank": 36,
+                        "cosine": 0.43728
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 5,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 7,
+                        "cosine": 0.43318
+                      },
+                      {
+                        "rank": 18,
+                        "cosine": 0.39547
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "case": "Q08",
+              "facts": [
+                "F1",
+                "F2"
+              ],
+              "hits": [
+                "F1",
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 233,
+              "candidate_counts": {
+                "keyword": 14,
+                "vector": 0,
+                "merged": 14,
+                "rerank_before_threshold": 14,
+                "rerank_after_threshold": 12,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q09",
+              "facts": [
+                "S1",
+                "S2"
+              ],
+              "hits": [
+                "S1",
+                "S2"
+              ],
+              "result_count": 5,
+              "search_ms": 259,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q10",
+              "facts": [
+                "L2"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 205,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5",
+              "exact": {
+                "ordinary_sql_plan": [
+                  "Limit",
+                  "Sort",
+                  "Seq Scan"
+                ],
+                "exact_ranks": [
+                  {
+                    "variant": 1,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.69909
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 2,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 1,
+                        "cosine": 0.73007
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 3,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 18,
+                        "cosine": 0.39547
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 4,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 5,
+                        "cosine": 0.44749
+                      }
+                    ]
+                  },
+                  {
+                    "variant": 5,
+                    "indexed_chunks": 50,
+                    "gold": [
+                      {
+                        "rank": 6,
+                        "cosine": 0.49021
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "case": "Q11",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 203,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 18,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q12",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 495,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            }
+          ]
+        },
+        {
+          "threshold": 0.75,
+          "n": 10,
+          "complete": 7,
+          "macro": 0.7,
+          "micro": 0.75,
+          "cases": [
+            {
+              "case": "Q01",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 334,
+              "candidate_counts": {
+                "keyword": 18,
+                "vector": 0,
+                "merged": 18,
+                "rerank_before_threshold": 18,
+                "rerank_after_threshold": 14,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q02",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 305,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q03",
+              "facts": [
+                "S1"
+              ],
+              "hits": [
+                "S1"
+              ],
+              "result_count": 5,
+              "search_ms": 233,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q04",
+              "facts": [
+                "L2"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 284,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q05",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 329,
+              "candidate_counts": {
+                "keyword": 11,
+                "vector": 0,
+                "merged": 11,
+                "rerank_before_threshold": 11,
+                "rerank_after_threshold": 11,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q06",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 663,
+              "candidate_counts": {
+                "keyword": 22,
+                "vector": 0,
+                "merged": 22,
+                "rerank_before_threshold": 22,
+                "rerank_after_threshold": 16,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q07",
+              "facts": [
+                "L1"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 550,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q08",
+              "facts": [
+                "F1",
+                "F2"
+              ],
+              "hits": [
+                "F1",
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 297,
+              "candidate_counts": {
+                "keyword": 14,
+                "vector": 0,
+                "merged": 14,
+                "rerank_before_threshold": 14,
+                "rerank_after_threshold": 12,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q09",
+              "facts": [
+                "S1",
+                "S2"
+              ],
+              "hits": [
+                "S1",
+                "S2"
+              ],
+              "result_count": 5,
+              "search_ms": 205,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q10",
+              "facts": [
+                "L2"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 193,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q11",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 204,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 18,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q12",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 199,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            }
+          ]
+        },
+        {
+          "threshold": 0.7,
+          "n": 10,
+          "complete": 9,
+          "macro": 0.9,
+          "micro": 0.9166666666666666,
+          "cases": [
+            {
+              "case": "Q01",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 194,
+              "candidate_counts": {
+                "keyword": 18,
+                "vector": 1,
+                "merged": 18,
+                "rerank_before_threshold": 18,
+                "rerank_after_threshold": 14,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q02",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 313,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q03",
+              "facts": [
+                "S1"
+              ],
+              "hits": [
+                "S1"
+              ],
+              "result_count": 5,
+              "search_ms": 300,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q04",
+              "facts": [
+                "L2"
+              ],
+              "hits": [
+                "L2"
+              ],
+              "result_count": 5,
+              "search_ms": 221,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 31,
+                "rerank_before_threshold": 31,
+                "rerank_after_threshold": 31,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q05",
+              "facts": [
+                "F1"
+              ],
+              "hits": [
+                "F1"
+              ],
+              "result_count": 5,
+              "search_ms": 217,
+              "candidate_counts": {
+                "keyword": 11,
+                "vector": 0,
+                "merged": 11,
+                "rerank_before_threshold": 11,
+                "rerank_after_threshold": 11,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q06",
+              "facts": [
+                "F2"
+              ],
+              "hits": [
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 177,
+              "candidate_counts": {
+                "keyword": 22,
+                "vector": 0,
+                "merged": 22,
+                "rerank_before_threshold": 22,
+                "rerank_after_threshold": 16,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q07",
+              "facts": [
+                "L1"
+              ],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 249,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q08",
+              "facts": [
+                "F1",
+                "F2"
+              ],
+              "hits": [
+                "F1",
+                "F2"
+              ],
+              "result_count": 5,
+              "search_ms": 199,
+              "candidate_counts": {
+                "keyword": 14,
+                "vector": 2,
+                "merged": 14,
+                "rerank_before_threshold": 14,
+                "rerank_after_threshold": 12,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q09",
+              "facts": [
+                "S1",
+                "S2"
+              ],
+              "hits": [
+                "S1",
+                "S2"
+              ],
+              "result_count": 5,
+              "search_ms": 204,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 1,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q10",
+              "facts": [
+                "L2"
+              ],
+              "hits": [
+                "L2"
+              ],
+              "result_count": 5,
+              "search_ms": 185,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 2,
+                "merged": 32,
+                "rerank_before_threshold": 32,
+                "rerank_after_threshold": 32,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q11",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 176,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 18,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            },
+            {
+              "case": "Q12",
+              "facts": [],
+              "hits": [],
+              "result_count": 5,
+              "search_ms": 353,
+              "candidate_counts": {
+                "keyword": 30,
+                "vector": 0,
+                "merged": 30,
+                "rerank_before_threshold": 30,
+                "rerank_after_threshold": 30,
+                "direct": 5
+              },
+              "vector_status": "OK,variants=5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
