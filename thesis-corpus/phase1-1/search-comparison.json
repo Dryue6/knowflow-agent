@@ -1,0 +1,301 @@
+{
+  "scope": "development pilot only; identical indexes within each pair",
+  "pairs": [
+    {
+      "library": 1,
+      "baseline": {
+        "evaluable_questions": 10,
+        "complete": 5,
+        "macro_recall_at_5": 0.5,
+        "micro_recall_at_5": 0.5
+      },
+      "candidate": {
+        "evaluable_questions": 10,
+        "complete": 7,
+        "macro_recall_at_5": 0.7,
+        "micro_recall_at_5": 0.75
+      },
+      "baseline_legacy": {
+        "evaluable_questions": 10,
+        "complete": 5,
+        "macro_recall_at_5": 0.5,
+        "micro_recall_at_5": 0.5
+      },
+      "candidate_legacy": {
+        "evaluable_questions": 10,
+        "complete": 7,
+        "macro_recall_at_5": 0.7,
+        "micro_recall_at_5": 0.75
+      },
+      "questions": [
+        {
+          "case": "Q01",
+          "expected": [
+            "F1"
+          ],
+          "baseline": [
+            "F1"
+          ],
+          "candidate": [
+            "F1"
+          ]
+        },
+        {
+          "case": "Q02",
+          "expected": [
+            "F2"
+          ],
+          "baseline": [
+            "F2"
+          ],
+          "candidate": [
+            "F2"
+          ]
+        },
+        {
+          "case": "Q03",
+          "expected": [
+            "S1"
+          ],
+          "baseline": [],
+          "candidate": [
+            "S1"
+          ]
+        },
+        {
+          "case": "Q04",
+          "expected": [
+            "L2"
+          ],
+          "baseline": [],
+          "candidate": []
+        },
+        {
+          "case": "Q05",
+          "expected": [
+            "F1"
+          ],
+          "baseline": [
+            "F1"
+          ],
+          "candidate": [
+            "F1"
+          ]
+        },
+        {
+          "case": "Q06",
+          "expected": [
+            "F2"
+          ],
+          "baseline": [
+            "F2"
+          ],
+          "candidate": [
+            "F2"
+          ]
+        },
+        {
+          "case": "Q07",
+          "expected": [
+            "L1"
+          ],
+          "baseline": [],
+          "candidate": []
+        },
+        {
+          "case": "Q08",
+          "expected": [
+            "F1",
+            "F2"
+          ],
+          "baseline": [
+            "F1",
+            "F2"
+          ],
+          "candidate": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "case": "Q09",
+          "expected": [
+            "S1",
+            "S2"
+          ],
+          "baseline": [],
+          "candidate": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "case": "Q10",
+          "expected": [
+            "L2"
+          ],
+          "baseline": [],
+          "candidate": []
+        },
+        {
+          "case": "Q11",
+          "expected": [],
+          "baseline": [],
+          "candidate": []
+        },
+        {
+          "case": "Q12",
+          "expected": [],
+          "baseline": [],
+          "candidate": []
+        }
+      ]
+    },
+    {
+      "library": 2,
+      "baseline": {
+        "evaluable_questions": 10,
+        "complete": 3,
+        "macro_recall_at_5": 0.3,
+        "micro_recall_at_5": 0.3333
+      },
+      "candidate": {
+        "evaluable_questions": 10,
+        "complete": 7,
+        "macro_recall_at_5": 0.7,
+        "micro_recall_at_5": 0.75
+      },
+      "baseline_legacy": {
+        "evaluable_questions": 10,
+        "complete": 3,
+        "macro_recall_at_5": 0.3,
+        "micro_recall_at_5": 0.3333
+      },
+      "candidate_legacy": {
+        "evaluable_questions": 10,
+        "complete": 7,
+        "macro_recall_at_5": 0.7,
+        "micro_recall_at_5": 0.75
+      },
+      "questions": [
+        {
+          "case": "Q01",
+          "expected": [
+            "F1"
+          ],
+          "baseline": [],
+          "candidate": [
+            "F1"
+          ]
+        },
+        {
+          "case": "Q02",
+          "expected": [
+            "F2"
+          ],
+          "baseline": [],
+          "candidate": [
+            "F2"
+          ]
+        },
+        {
+          "case": "Q03",
+          "expected": [
+            "S1"
+          ],
+          "baseline": [],
+          "candidate": [
+            "S1"
+          ]
+        },
+        {
+          "case": "Q04",
+          "expected": [
+            "L2"
+          ],
+          "baseline": [],
+          "candidate": []
+        },
+        {
+          "case": "Q05",
+          "expected": [
+            "F1"
+          ],
+          "baseline": [
+            "F1"
+          ],
+          "candidate": [
+            "F1"
+          ]
+        },
+        {
+          "case": "Q06",
+          "expected": [
+            "F2"
+          ],
+          "baseline": [
+            "F2"
+          ],
+          "candidate": [
+            "F2"
+          ]
+        },
+        {
+          "case": "Q07",
+          "expected": [
+            "L1"
+          ],
+          "baseline": [],
+          "candidate": []
+        },
+        {
+          "case": "Q08",
+          "expected": [
+            "F1",
+            "F2"
+          ],
+          "baseline": [
+            "F1",
+            "F2"
+          ],
+          "candidate": [
+            "F1",
+            "F2"
+          ]
+        },
+        {
+          "case": "Q09",
+          "expected": [
+            "S1",
+            "S2"
+          ],
+          "baseline": [],
+          "candidate": [
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "case": "Q10",
+          "expected": [
+            "L2"
+          ],
+          "baseline": [],
+          "candidate": []
+        },
+        {
+          "case": "Q11",
+          "expected": [],
+          "baseline": [],
+          "candidate": []
+        },
+        {
+          "case": "Q12",
+          "expected": [],
+          "baseline": [],
+          "candidate": []
+        }
+      ]
+    }
+  ]
+}
