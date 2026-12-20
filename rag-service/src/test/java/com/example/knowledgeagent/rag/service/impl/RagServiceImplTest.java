@@ -92,6 +92,14 @@ class RagServiceImplTest {
         assertThat(RagServiceImpl.budgetOrdinaryContext(all, Set.of(2L, 3L), 0)).containsExactlyElementsOf(all);
     }
 
+    /** 区分内容作答与引用展示：法条号不交给模型在答案正文里猜测。 */
+    @Test
+    void promptRequestsConciseAnswerAndKeepsSourceNumbersOutOfProse() {
+        var chunk = new RagSearchItemVO(1L, "制度", 1L, 0, "规则正文", 0.9);
+        var prompt = new RagPromptBuilder().build("问什么？", List.of(), List.of(chunk));
+        assertThat(prompt).contains("先给简短结论", "正文不要标注条款号、页码", RagPromptBuilder.NO_EVIDENCE_ANSWER);
+    }
+
     private static QueryRewriteService queryRewriteService(RagProperties properties) {
         return new QueryRewriteService(properties, new ObjectMapper(), null);
     }
