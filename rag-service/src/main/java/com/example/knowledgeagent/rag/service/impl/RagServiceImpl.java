@@ -73,6 +73,9 @@ public class RagServiceImpl implements RagService {
     // 只对照普通证据表达：默认关闭，固定资料和既有召回路径均不受此实验开关影响。
     @Value("${rag.sentence-evidence-enabled:false}")
     private boolean sentenceEvidenceEnabled;
+    // 新增实验档默认关闭，保留 Phase 1.2 的整块与旧选句路径。
+    @Value("${rag.article-evidence-mode:off}")
+    private String articleEvidenceMode;
 
     @Override
     /**
@@ -218,13 +221,17 @@ public class RagServiceImpl implements RagService {
         trace(request, path, "adjacent", ctx.retrievedContext().stream()
                 .filter(item -> !ids.contains(item.chunkId())).toList(), "");
         trace(request, path, "context", ctx.allChunks(), "");
-        if (sentenceEvidenceEnabled) {
+        if (sentenceEvidenceEnabled || ctx.articleEvidence() != null) {
             // 只记录切片内偏移，不写入制度正文或伪造原 PDF 页码。
             var ranges = ctx.sourceRanges().stream().map(range -> range.chunkId() + ":"
                     + range.utf16Start() + ":" + range.utf16End()).toList();
+            var coverage = ctx.articleEvidence();
+            String detail = coverage == null ? "" : ",mode=" + articleEvidenceMode
+                    + ",targets=" + coverage.requested() + ",covered=" + coverage.covered()
+                    + ",fallback=" + coverage.fallback();
             trace(request, path, "sentence_evidence", ctx.retrievedContext(),
                     "utf16ChunkRanges=" + ranges + ",ordinaryChars=" + ctx.retrievedContext().stream()
-                            .map(RagSearchItemVO::content).mapToInt(value -> value == null ? 0 : value.length()).sum());
+                            .map(RagSearchItemVO::content).mapToInt(value -> value == null ? 0 : value.length()).sum() + detail);
         }
     }
 
@@ -286,15 +293,18 @@ public class RagServiceImpl implements RagService {
                 .toList();
         var directIds = retrievedContext.stream().map(RagSearchItemVO::chunkId).collect(Collectors.toSet());
         List<RagSearchItemVO> budgeted = budgetOrdinaryContext(ordinary, directIds, ordinaryContextMaxChars);
-        var evidence = sentenceEvidenceEnabled
-                ? SentenceEvidenceSelector.select(question, budgeted)
+        // 两个实验档只处理已预算的普通候选，不接触固定资料或改变召回结果。
+        var article = ("article".equals(articleEvidenceMode) || "coverage".equals(articleEvidenceMode))
+                ? ArticleEvidenceSelector.select(question, budgeted, "coverage".equals(articleEvidenceMode)) : null;
+        var evidence = article != null ? new SentenceEvidenceSelector.Selection(article.items(), article.ranges())
+                : sentenceEvidenceEnabled ? SentenceEvidenceSelector.select(question, budgeted)
                 : new SentenceEvidenceSelector.Selection(budgeted, List.of());
         List<RagSearchItemVO> normalContext = evidence.items();
         List<RagSearchItemVO> allChunks = dedupe(systemConstraints, pinnedContext, normalContext);
         // 系统约束只限制模型行为，不代表当前问题找到了可引用资料；
         // 只有固定资料或普通检索资料命中时，才向前端返回 citations。
         boolean hasAnswerContext = !pinnedContext.isEmpty() || !normalContext.isEmpty();
-        return new RagContext(systemConstraints, pinnedContext, normalContext, allChunks, hasAnswerContext, evidence.sourceRanges());
+        return new RagContext(systemConstraints, pinnedContext, normalContext, allChunks, hasAnswerContext, evidence.sourceRanges(), article);
     }
 
     /**
@@ -538,7 +548,8 @@ public class RagServiceImpl implements RagService {
             List<RagSearchItemVO> retrievedContext,
             List<RagSearchItemVO> allChunks,
             boolean hasAnswerContext,
-            List<SentenceEvidenceSelector.SourceRange> sourceRanges
+            List<SentenceEvidenceSelector.SourceRange> sourceRanges,
+            ArticleEvidenceSelector.Result articleEvidence
     ) {
     }
 }

@@ -1,0 +1,319 @@
+{
+  "metadata": {
+    "purpose": "Phase 1.3 frozen engineering holdout; not thesis formal test data",
+    "pdf_page": "one-based PDF ordinal, not printed page",
+    "span": "normalized anchors, bounds include both anchors; source alternatives OR, facts AND",
+    "sources": {
+      "FR-REP": "https://static.cninfo.com.cn/finalpage/2025-12-18/1224884184.PDF",
+      "TL-SEC": "https://static.cninfo.com.cn/finalpage/2025-10-29/1224754070.PDF"
+    }
+  },
+  "pilot": {
+    "Q01": [
+      "F1_APP",
+      "F1_LOG"
+    ],
+    "Q03": [
+      "S1_LEAD"
+    ],
+    "Q08": [
+      "F1_APP",
+      "F1_LOG",
+      "F2_RETURN"
+    ],
+    "Q09": [
+      "S1_LEAD",
+      "S1_OFFICE",
+      "S2_NO_SUBSTITUTE"
+    ],
+    "Q11": [],
+    "Q12": []
+  },
+  "holdout": [
+    {
+      "id": "E01",
+      "question": "按福瑞医疗《重大信息内部报告制度（草案）》，报告义务人要对所报信息和资料的哪三项品质负责？",
+      "required": [
+        "REP_TRUE",
+        "REP_ACCURATE",
+        "REP_COMPLETE"
+      ],
+      "type": "并列清单"
+    },
+    {
+      "id": "E02",
+      "question": "按福瑞医疗《重大信息内部报告制度（草案）》，公司为关联人提供担保，有没有免于报告的小额门槛？与关联自然人发生交易的金额要超过多少才属于该条列出的及时报告标准？",
+      "required": [
+        "REP_GUARANTEE",
+        "REP_NATURAL_LIMIT"
+      ],
+      "type": "双子问、不同事项阈值"
+    },
+    {
+      "id": "E03",
+      "question": "按太力科技《内幕信息知情人登记管理制度》，知情人档案什么时候向深交所报送？登记备案材料从什么时候起至少保存几年？",
+      "required": [
+        "SEC_FILE_DUE",
+        "SEC_KEEP"
+      ],
+      "type": "双子问、起算条件"
+    },
+    {
+      "id": "E04",
+      "question": "福瑞医疗《重大信息内部报告制度（草案）》里，正常采购生产所需原材料是否属于第十条第（二）项的交易事项？如果同类原材料是资产置换中购买的，还排除吗？",
+      "required": [
+        "REP_ORDINARY_EXCLUDED",
+        "REP_SWAP_IN"
+      ],
+      "type": "限定条件、例外"
+    },
+    {
+      "id": "E05",
+      "question": "太力科技的内幕信息依法披露前，知情人能否告诉他人、用这些消息建议别人交易本公司股票，或把内幕消息写进证券研究报告？请逐项说明。",
+      "required": [
+        "SEC_NO_DISCLOSE",
+        "SEC_NO_ADVISE",
+        "SEC_NO_REPORT"
+      ],
+      "type": "并列、否定"
+    },
+    {
+      "id": "E06",
+      "question": "这两份制度有没有列出虚构设备编号 KF-EVID-267 对应的数据中心年度换机预算？",
+      "required": [],
+      "type": "无依据"
+    }
+  ],
+  "facts": {
+    "F1_APP": {
+      "expect": "出差申请单；可以说明须经批准，不要添加审批表等替代单据",
+      "refs": [
+        {
+          "doc": "FR-FIN",
+          "page": 13,
+          "section": "第四十四条第5项",
+          "start": "例如差旅费需有",
+          "end": "出差日志"
+        },
+        {
+          "doc": "FR-FIN",
+          "page": 15,
+          "section": "第四十六条第1款第2项",
+          "start": "出差人员报销差旅费时",
+          "end": "出差日志"
+        }
+      ]
+    },
+    "F1_LOG": {
+      "expect": "出差日志",
+      "refs": [
+        {
+          "doc": "FR-FIN",
+          "page": 13,
+          "section": "第四十四条第5项",
+          "start": "例如差旅费需有",
+          "end": "出差日志"
+        },
+        {
+          "doc": "FR-FIN",
+          "page": 15,
+          "section": "第四十六条第1款第2项",
+          "start": "出差人员报销差旅费时",
+          "end": "出差日志"
+        }
+      ]
+    },
+    "F2_RETURN": {
+      "expect": "财务部有权退回不符合规定的报销单",
+      "refs": [
+        {
+          "doc": "FR-FIN",
+          "page": 13,
+          "section": "第四十四条第7项",
+          "start": "不符合规定的报销单",
+          "end": "财务部有权退回"
+        }
+      ]
+    },
+    "S1_LEAD": {
+      "expect": "董事会秘书负责保密",
+      "refs": [
+        {
+          "doc": "FR-SEC",
+          "page": 1,
+          "section": "第三条",
+          "start": "董事会秘书为公司",
+          "end": "保密工作的负责人"
+        }
+      ]
+    },
+    "S1_OFFICE": {
+      "expect": "董事会办公室负责监管及信息披露",
+      "refs": [
+        {
+          "doc": "FR-SEC",
+          "page": 1,
+          "section": "第三条",
+          "start": "董事会办公室具体负责公司重大",
+          "end": "监管及信息披露工作"
+        }
+      ]
+    },
+    "S2_NO_SUBSTITUTE": {
+      "expect": "正式公告不得以答记者问替代",
+      "refs": [
+        {
+          "doc": "FR-SEC",
+          "page": 2,
+          "section": "第十二条",
+          "start": "公司不得以新闻发布",
+          "end": "替代公司的正式公告"
+        }
+      ]
+    },
+    "REP_TRUE": {
+      "expect": "真实性",
+      "refs": [
+        {
+          "doc": "FR-REP",
+          "page": 2,
+          "section": "第七条",
+          "start": "真实性",
+          "end": "完整性负责"
+        }
+      ]
+    },
+    "REP_ACCURATE": {
+      "expect": "准确性",
+      "refs": [
+        {
+          "doc": "FR-REP",
+          "page": 2,
+          "section": "第七条",
+          "start": "真实性",
+          "end": "完整性负责"
+        }
+      ]
+    },
+    "REP_COMPLETE": {
+      "expect": "完整性",
+      "refs": [
+        {
+          "doc": "FR-REP",
+          "page": 2,
+          "section": "第七条",
+          "start": "真实性",
+          "end": "完整性负责"
+        }
+      ]
+    },
+    "REP_GUARANTEE": {
+      "expect": "没有；公司给关联人提供担保，不论数额大小均及时报告",
+      "refs": [
+        {
+          "doc": "FR-REP",
+          "page": 5,
+          "section": "第十条第（三）项",
+          "start": "公司为关联人提供担保",
+          "end": "均应及时报告"
+        }
+      ]
+    },
+    "REP_NATURAL_LIMIT": {
+      "expect": "成交金额严格超过30万元",
+      "refs": [
+        {
+          "doc": "FR-REP",
+          "page": 5,
+          "section": "第十条第（三）项",
+          "start": "与关联自然人发生的成交金额",
+          "end": "30万元的交易"
+        }
+      ]
+    },
+    "SEC_FILE_DUE": {
+      "expect": "内幕信息首次依法披露后5个交易日内报送深交所",
+      "refs": [
+        {
+          "doc": "TL-SEC",
+          "page": 3,
+          "section": "第十条",
+          "start": "内幕信息知情人档案应当在内幕信息首次",
+          "end": "向深圳证券交易所报送"
+        }
+      ]
+    },
+    "SEC_KEEP": {
+      "expect": "自记录（含补充完善）之日起至少保存10年",
+      "refs": [
+        {
+          "doc": "TL-SEC",
+          "page": 3,
+          "section": "第十一条",
+          "start": "登记备案材料自记录",
+          "end": "至少保存10年"
+        }
+      ]
+    },
+    "REP_ORDINARY_EXCLUDED": {
+      "expect": "不属于第十条第（二）项：与日常经营相关的原材料采购被排除",
+      "refs": [
+        {
+          "doc": "FR-REP",
+          "page": 3,
+          "section": "第十条第（二）项",
+          "start": "公司下列活动不属于前款规定的事项",
+          "end": "购买与日常经营相关的原材料"
+        }
+      ]
+    },
+    "REP_SWAP_IN": {
+      "expect": "资产置换中购售同类资产不因日常经营相关而排除，仍包含",
+      "refs": [
+        {
+          "doc": "FR-REP",
+          "page": 3,
+          "section": "第十条第（二）项",
+          "start": "但资产置换中涉及购买",
+          "end": "仍包含在前款规定内"
+        }
+      ]
+    },
+    "SEC_NO_DISCLOSE": {
+      "expect": "不得向他人透露或泄露内幕信息",
+      "refs": [
+        {
+          "doc": "TL-SEC",
+          "page": 2,
+          "section": "第六条",
+          "start": "在内幕信息依法披露前",
+          "end": "文件中使用内幕信息"
+        }
+      ]
+    },
+    "SEC_NO_ADVISE": {
+      "expect": "不得利用内幕信息建议他人买卖公司股票及其衍生品种",
+      "refs": [
+        {
+          "doc": "TL-SEC",
+          "page": 2,
+          "section": "第六条",
+          "start": "在内幕信息依法披露前",
+          "end": "文件中使用内幕信息"
+        }
+      ]
+    },
+    "SEC_NO_REPORT": {
+      "expect": "不得在研究报告中使用内幕信息",
+      "refs": [
+        {
+          "doc": "TL-SEC",
+          "page": 2,
+          "section": "第六条",
+          "start": "在内幕信息依法披露前",
+          "end": "文件中使用内幕信息"
+        }
+      ]
+    }
+  }
+}
