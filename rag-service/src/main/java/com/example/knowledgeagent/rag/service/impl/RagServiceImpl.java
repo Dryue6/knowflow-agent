@@ -145,7 +145,7 @@ public class RagServiceImpl implements RagService {
         RagContext context = buildContext(request.knowledgeBaseId(), request.question(), chunks);
         traceContext(searchRequest, "ASK", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
-        if (useGrounded(context, history)) {
+        if (useGrounded(context, history, request.question())) {
             var output = grounded(request, context, "ASK");
             return new RagAnswerVO(output.checkedAnswer(), groundedCitations(context, output));
         }
@@ -170,7 +170,7 @@ public class RagServiceImpl implements RagService {
         RagContext context = buildContext(request.knowledgeBaseId(), request.question(), chunks);
         traceContext(searchRequest, "SSE", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
-        if (useGrounded(context, history)) {
+        if (useGrounded(context, history, request.question())) {
             var output = grounded(request, context, "SSE");
             // 实验流先完成原文核对，再展示整批子答；未核对过的正文不进入 SSE。
             tokenConsumer.accept(output.checkedAnswer());
@@ -189,11 +189,22 @@ public class RagServiceImpl implements RagService {
     }
 
     /** 仅用于无历史、无固定资料的新会话；否则完整保留原 Prompt 与行为。 */
-    private boolean useGrounded(RagContext context, List<ChatHistoryMessage> history) {
-        return groundedEnabled && (history == null || history.isEmpty())
+    private boolean useGrounded(RagContext context, List<ChatHistoryMessage> history, String question) {
+        return groundedEnabled && hasNoEarlierExchange(history, question)
                 && context.systemConstraints().isEmpty() && context.pinnedContext().isEmpty()
                 && !(sentenceEvidenceEnabled
                 || "article".equals(articleEvidenceMode) || "coverage".equals(articleEvidenceMode));
+    }
+
+    /**
+     * 聊天服务先落库再发送历史，新会话也可能包含本轮问题的单条回声；
+     * 原样保留所有真实历史的兼容路径，不能将任意一条旧消息当作回声。
+     */
+    static boolean hasNoEarlierExchange(List<ChatHistoryMessage> history, String question) {
+        if (history == null || history.isEmpty()) return true;
+        if (history.size() != 1 || question == null) return false;
+        ChatHistoryMessage last = history.get(0);
+        return last != null && "USER".equalsIgnoreCase(last.role()) && question.equals(last.content());
     }
 
     /** 在同一批普通候选上生成一次，再分别取得核对前后视图。 */

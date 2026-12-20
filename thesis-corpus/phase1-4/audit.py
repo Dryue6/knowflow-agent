@@ -54,7 +54,7 @@ def compact_browser(rows):
             "citation_count":len(r.get("citation_chunk_ids",[])),
             "visible_citations":r.get("citations_visible"),
             "elapsed_ms":r.get("elapsed_ms"),
-            "first_verified_ms":r.get("first_verified_ms"),
+            "first_checked_frame_ms":r.get("first_verified_ms"),
         })
     return clean
 
@@ -91,6 +91,10 @@ def compact_run(row, manual):
         "model_call_count":row.get("model_call_count"),
         "input_tokens":row.get("input_tokens"),
         "generated_tokens":row.get("generated_tokens"),
+        "output_budget":row.get("output_budget"),
+        "finish_reasons":row.get("finish_reasons"),
+        "split_decision":row.get("split_decision"),
+        "subanswer_validation":dict(Counter(x["status"] for x in row["subanswers"])) if "subanswers" in row else None,
         "citation_count":len(row.get("citation_chunk_ids",[])),
         "semantics":compact_semantics(manual) if manual is not None else None,
     }

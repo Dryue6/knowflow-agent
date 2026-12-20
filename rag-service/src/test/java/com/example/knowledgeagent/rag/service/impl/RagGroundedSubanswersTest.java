@@ -1,5 +1,6 @@
 package com.example.knowledgeagent.rag.service.impl;
 
+import com.example.knowledgeagent.rag.dto.ChatHistoryMessage;
 import com.example.knowledgeagent.rag.vo.RagSearchItemVO;
 
 import org.junit.jupiter.api.Test;
@@ -82,5 +83,16 @@ class RagGroundedSubanswersTest {
         var absent = RagGroundedSubanswers.run("谁负责巡检？", List.of(), 96, (p, b) -> { throw new AssertionError(); });
         assertThat(absent.checkedAnswer()).isEqualTo(RagGroundedSubanswers.NO_EVIDENCE);
         assertThat(absent.checkedCitationIds()).isEmpty();
+    }
+    /** 浏览器新会话会带上刚写入的当前用户问题；此前真实消息不能误当回声。 */
+    @Test
+    void recognizesOnlyTheCurrentQuestionEcho() {
+        String question = "谁审批？";
+        var echo = new ChatHistoryMessage("USER", question);
+        assertThat(RagServiceImpl.hasNoEarlierExchange(List.of(), question)).isTrue();
+        assertThat(RagServiceImpl.hasNoEarlierExchange(List.of(echo), question)).isTrue();
+        assertThat(RagServiceImpl.hasNoEarlierExchange(List.of(new ChatHistoryMessage("USER", "之前的问题")), question)).isFalse();
+        assertThat(RagServiceImpl.hasNoEarlierExchange(List.of(new ChatHistoryMessage("ASSISTANT", question)), question)).isFalse();
+        assertThat(RagServiceImpl.hasNoEarlierExchange(List.of(new ChatHistoryMessage("ASSISTANT", "之前回答"), echo), question)).isFalse();
     }
 }

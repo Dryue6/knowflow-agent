@@ -1,0 +1,24 @@
+{
+  "case": "Q09",
+  "library": 1,
+  "only_model_changed": true,
+  "reference": "Qwen2.5 0.5B",
+  "diagnostic_model": "Qwen2.5 1.5B",
+  "same_input_confirmed": true,
+  "unchecked_factually_correct": 3,
+  "checked_displayed_facts": 0,
+  "validated_citations": 0,
+  "model_calls": 3,
+  "input_tokens": 4645,
+  "generated_tokens": 8,
+  "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "reported_statuses": [
+    "MALFORMED",
+    "MALFORMED",
+    "MALFORMED"
+  ]
+}
