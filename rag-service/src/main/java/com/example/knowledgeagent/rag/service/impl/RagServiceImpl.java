@@ -28,6 +28,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.util.StringUtil;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -52,6 +53,9 @@ public class RagServiceImpl implements RagService {
     private final RagPromptBuilder promptBuilder;
     private final ChatModelService chatModelService;
     private final LocalFallbackChatService localFallbackChatService;
+    // 仅实验环境显式开启，避免日常记录候选信息；只输出编号、阶段和数值，不输出原文。
+    @Value("${rag.evidence-trace:false}")
+    private boolean evidenceTrace;
 
     @Override
     /**
@@ -61,21 +65,38 @@ public class RagServiceImpl implements RagService {
      * 避免本地 embedding 对多个改写问法逐条推理导致整体回答变慢。</p>
      */
     public RagSearchResponseVO retrieve(RagSearchRequest request) {
+        return retrieve(request, "SEARCH");
+    }
+
+    /** 分开记录搜索、普通问答及流式问答的检索阶段，不改变候选算法及预算。 */
+    private RagSearchResponseVO retrieve(RagSearchRequest request, String path) {
         int topK = request.topK() == null ? ragProperties.topK() : request.topK();
         int candidateTopK = Math.max(topK, ragProperties.candidateTopK());
         QueryRewriteResult rewrite = queryRewriteService.rewrite(request.query());
         List<RagSearchItemVO> keywordCandidates = keywordCandidates(request, rewrite, candidateTopK);
+        trace(request, path, "keyword", keywordCandidates,
+                "topK=" + topK + ",candidateTopK=" + candidateTopK + ",keywordMin=" + ragProperties.keywordMinScore()
+                        + ",finalMin=" + ragProperties.finalMinScore() + ",vectorMin="
+                        + (request.minScore() == null ? ragProperties.minScore() : request.minScore()));
         if (keywordCandidates.isEmpty()) {
+            trace(request, path, "vector", List.of(), "SKIPPED_EMPTY_KEYWORD");
             // 没有关键词命中时通常代表知识库缺少相关资料，直接进入本地通用回答分支，
             // 避免无资料问题仍触发本地 embedding 推理导致长时间等待。
             log.info("Keyword retrieval found no candidates, skip vector retrieval and use no-context answer path");
             return new RagSearchResponseVO(request.query(), List.of());
         }
-        List<RagSearchItemVO> vectorCandidates = vectorCandidates(request, rewrite, candidateTopK);
-        List<RagSearchItemVO> chunks = rerankService.rerank(request.query(), rewrite, mergeCandidates(vectorCandidates, keywordCandidates)).stream()
-                .filter(item -> item.score() >= ragProperties.finalMinScore())
+        List<RagSearchItemVO> vectorCandidates = vectorCandidates(request, rewrite, candidateTopK, path);
+        var merged = mergeCandidates(vectorCandidates, keywordCandidates);
+        trace(request, path, "merged", merged, "");
+        var ranked = rerankService.rerank(request.query(), rewrite, merged);
+        trace(request, path, "rerank_before_threshold", ranked, "");
+        var eligible = ranked.stream()
+                .filter(item -> item.score() >= ragProperties.finalMinScore()).toList();
+        trace(request, path, "rerank_after_threshold", eligible, "");
+        List<RagSearchItemVO> chunks = eligible.stream()
                 .limit(topK)
                 .toList();
+        trace(request, path, "direct", chunks, "");
         return new RagSearchResponseVO(request.query(), chunks);
     }
 
@@ -84,8 +105,10 @@ public class RagServiceImpl implements RagService {
      * 执行非流式问答，先检索上下文再调用聊天模型生成答案。
      */
     public RagAnswerVO ask(RagAskRequest request, List<ChatHistoryMessage> history) {
-        List<RagSearchItemVO> chunks = retrieve(new RagSearchRequest(request.knowledgeBaseId(), request.question(), ragProperties.maxContextChunks(), ragProperties.minScore())).chunks();
+        var searchRequest = new RagSearchRequest(request.knowledgeBaseId(), request.question(), ragProperties.maxContextChunks(), ragProperties.minScore());
+        List<RagSearchItemVO> chunks = retrieve(searchRequest, "ASK").chunks();
         RagContext context = buildContext(request.knowledgeBaseId(), chunks);
+        traceContext(searchRequest, "ASK", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
         String answer = answerWithSelectedModel(prompt, context);
         return new RagAnswerVO(answer, buildAnswerCitations(context));
@@ -96,8 +119,10 @@ public class RagServiceImpl implements RagService {
      * 执行流式问答，边生成模型输出边返回引用信息。
      */
     public RagStreamResult askStream(RagAskRequest request, List<ChatHistoryMessage> history, Consumer<String> tokenConsumer) {
-        List<RagSearchItemVO> chunks = retrieve(new RagSearchRequest(request.knowledgeBaseId(), request.question(), ragProperties.maxContextChunks(), ragProperties.minScore())).chunks();
+        var searchRequest = new RagSearchRequest(request.knowledgeBaseId(), request.question(), ragProperties.maxContextChunks(), ragProperties.minScore());
+        List<RagSearchItemVO> chunks = retrieve(searchRequest, "SSE").chunks();
         RagContext context = buildContext(request.knowledgeBaseId(), chunks);
+        traceContext(searchRequest, "SSE", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
         streamWithSelectedModel(prompt, context, tokenConsumer);
         return new RagStreamResult(buildAnswerCitations(context));
@@ -106,15 +131,19 @@ public class RagServiceImpl implements RagService {
     /**
      * 使用主查询做向量补召回，并按 chunkId 合并重复候选。
      */
-    private List<RagSearchItemVO> vectorCandidates(RagSearchRequest request, QueryRewriteResult rewrite, int candidateTopK) {
+    private List<RagSearchItemVO> vectorCandidates(RagSearchRequest request, QueryRewriteResult rewrite, int candidateTopK, String path) {
         double minScore = request.minScore() == null ? ragProperties.minScore() : request.minScore();
-        var response = documentClient.vectorSearch(new DocumentVectorSearchCommand(request.knowledgeBaseId(), primaryQueryVariants(request, rewrite), candidateTopK, minScore));
+        var variants = primaryQueryVariants(request, rewrite);
+        var response = documentClient.vectorSearch(new DocumentVectorSearchCommand(request.knowledgeBaseId(), variants, candidateTopK, minScore));
         if (!ErrorCode.SUCCESS.getCode().equals(response.code())) {
             // 向量召回失败不能影响关键词召回，保留混合检索链路的可用性。
             log.warn("Vector retrieval failed through document-service, continue with keyword candidates: {}", response.message());
+            trace(request, path, "vector", List.of(), "ERROR,variants=" + variants.size());
             return List.of();
         }
-        return toVoList(response.data());
+        var result = toVoList(response.data());
+        trace(request, path, "vector", result, "OK,variants=" + variants.size());
+        return result;
     }
 
     /**
@@ -139,6 +168,31 @@ public class RagServiceImpl implements RagService {
         }
         log.info("Vector retrieval query variant fallback: {}", request.query());
         return List.of(request.query());
+    }
+
+    /** 导出隔离试验的阶段性元数据，保留顺序以便核对重排及最终上下文。 */
+    private void trace(RagSearchRequest request, String path, String stage, List<RagSearchItemVO> items, String detail) {
+        if (!evidenceTrace) {
+            return;
+        }
+        var ids = items.stream().map(item -> item.documentId() + ":" + item.chunkIndex()
+                + ":" + item.chunkId() + ":" + item.score()).toList();
+        log.info("RAG_EVIDENCE kb={} q={} path={} stage={} detail={} items={}",
+                request.knowledgeBaseId(), Integer.toUnsignedString(request.query().hashCode(), 16),
+                path, stage, detail, ids);
+    }
+
+    /** 将直接命中、邻片和固定资料分别记录，便于核对入模内容而非只核对搜索结果。 */
+    private void traceContext(RagSearchRequest request, String path, List<RagSearchItemVO> direct, RagContext ctx) {
+        if (!evidenceTrace) {
+            return;
+        }
+        var ids = direct.stream().map(RagSearchItemVO::chunkId).collect(Collectors.toSet());
+        trace(request, path, "system", ctx.systemConstraints(), "");
+        trace(request, path, "pinned", ctx.pinnedContext(), "");
+        trace(request, path, "adjacent", ctx.retrievedContext().stream()
+                .filter(item -> !ids.contains(item.chunkId())).toList(), "");
+        trace(request, path, "context", ctx.allChunks(), "");
     }
 
     /**

@@ -1,0 +1,72 @@
+{
+  "F1": [
+    {
+      "doc": "FR-FIN",
+      "page": 13,
+      "section": "第四十四条第5项",
+      "start": "例如差旅费需有",
+      "end": "出差日志",
+      "start_utf16": 121,
+      "end_utf16": 142,
+      "page_sha256": "7be4a5c90a6d94054ba7cd6a56f7301bf1dbd64524461adbd2938f9f953cf80b"
+    },
+    {
+      "doc": "FR-FIN",
+      "page": 15,
+      "section": "第四十六条第1款第2项",
+      "start": "出差人员报销差旅费时",
+      "end": "出差日志",
+      "start_utf16": 223,
+      "end_utf16": 257,
+      "page_sha256": "eb451122dad2414e0ce564d9526fb9df86615cf25c40b54c36e94ef83c947395"
+    }
+  ],
+  "F2": [
+    {
+      "doc": "FR-FIN",
+      "page": 13,
+      "section": "第四十四条第7项",
+      "start": "不符合规定的报销单",
+      "end": "财务部有权退回",
+      "start_utf16": 253,
+      "end_utf16": 270,
+      "page_sha256": "7be4a5c90a6d94054ba7cd6a56f7301bf1dbd64524461adbd2938f9f953cf80b"
+    }
+  ],
+  "S1": [
+    {
+      "doc": "FR-SEC",
+      "page": 1,
+      "section": "第三条",
+      "start": "董事会秘书为公司",
+      "end": "保密工作的负责人",
+      "start_utf16": 269,
+      "end_utf16": 289,
+      "page_sha256": "4c12cc08239ad17a3ff1902f55b31ac3905464d7c934f695905eef3ce0af2f68"
+    }
+  ],
+  "S2": [
+    {
+      "doc": "FR-SEC",
+      "page": 2,
+      "section": "第十二条",
+      "start": "公司不得以新闻发布",
+      "end": "替代公司的正式公告",
+      "start_utf16": 418,
+      "end_utf16": 444,
+      "page_sha256": "8cbb12448b05eff60b2d99dd683d252910fc81ef11a64dbf00ad630e54ee5d1b"
+    }
+  ],
+  "S1_FULL": [
+    {
+      "doc": "FR-SEC",
+      "page": 1,
+      "section": "第三条",
+      "start": "董事会秘书为公司",
+      "end": "信息的监管及信息披露工作",
+      "start_utf16": 269,
+      "end_utf16": 317,
+      "page_sha256": "4c12cc08239ad17a3ff1902f55b31ac3905464d7c934f695905eef3ce0af2f68"
+    }
+  ]
+}
