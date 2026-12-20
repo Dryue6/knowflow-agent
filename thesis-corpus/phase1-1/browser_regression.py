@@ -13,7 +13,8 @@ p.add_argument("out", type=Path)
 p.add_argument("--browser", default="/usr/bin/chromium")
 a = p.parse_args()
 creds = json.loads((a.out / "browser-session.json").read_text())
-kb = json.loads((a.out / "replay-private.json").read_text())[0]["kb"]
+run = json.loads((a.out / "replay-private.json").read_text())[0]
+kb = run["kb"]
 qs = {q["id"]: q for q in FIXTURE["questions"]}
 runs = []
 with sync_playwright() as engine:
@@ -35,13 +36,25 @@ with sync_playwright() as engine:
             page.get_by_title("发送", exact=True).click()
         response = promise.value
         # CDP 对未声明 charset 的流式响应可能重编码，文本正确性以页面实际渲染为准。
-        events = sse_events(response.body().decode("utf-8", errors="replace"))
+        payload = response.body().decode("utf-8", errors="replace")
+        events = sse_events(payload)
+        citation_ids = []
+        for frame in re.split(r"\r?\n\r?\n", payload):
+            if not re.search(r"(?m)^event:\s*citations\s*$", frame):
+                continue
+            data = "\n".join(line[5:].strip() for line in frame.splitlines() if line.startswith("data:"))
+            values = json.loads(data)
+            if isinstance(values, str):
+                values = json.loads(values)
+            citation_ids.extend(str(x["chunkId"]) for x in values)
+
         body = page.locator(".marble-bg .markdown-body").last
         body.wait_for(timeout=18000)
         answer = body.inner_text().strip()
         count = page.get_by_text(re.compile(r"已引用 \d+ 条文档片段")).count()
         runs.append({"case": qid, "status": response.status, "events": events,
-                     "assistant_text": answer, "citations_visible": bool(count)})
+                     "assistant_text": answer, "citations_visible": bool(count),
+                     "citation_chunk_ids": citation_ids})
         (a.out / "browser-private.json").write_text(json.dumps(runs, ensure_ascii=False, indent=2) + "\n")
         print(qid, response.status, events, "visible citations", bool(count), flush=True)
         page.close()
@@ -49,4 +62,5 @@ with sync_playwright() as engine:
 assert all(item["status"] == 200 and item["assistant_text"] and "assistantMessageId" in item["events"]
            and "error" not in item["events"] for item in runs), "SSE transport did not complete"
 assert runs[0]["citations_visible"] and "董事会秘书" in runs[0]["assistant_text"], "Q03 positive smoke did not pass"
-assert not runs[1]["citations_visible"], "Q11 showed citations despite no evidence"
+assert set(runs[0]["citation_chunk_ids"]) & set(run["gold_chunks"]["S1"]), "Q03 citation did not reach gold evidence"
+assert not runs[1]["citations_visible"] and not runs[1]["citation_chunk_ids"], "Q11 showed citations despite no evidence"

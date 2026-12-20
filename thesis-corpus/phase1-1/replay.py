@@ -177,6 +177,9 @@ def main():
                 if qid not in a.only_cases:
                     continue
                 q = questions[qid]
+                # 重录单题前清空旧结论，避免本次超时后仍把上轮答案当作通过。
+                for field in ("answer", "answer_error", "citations", "expected_terms_present"):
+                    row.pop(field, None)
                 try:
                     ans = c.request("/api/rag/ask", {"knowledgeBaseId": run["kb"], "question": q["q"]})
                     # 关键词只用作辅助复查，自然语言正确性仍由人工核对。
