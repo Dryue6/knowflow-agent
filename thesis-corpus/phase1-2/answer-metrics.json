@@ -1,0 +1,232 @@
+{
+  "whole_chunk_api": {
+    "Q01": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 2,
+      "question_gold_facts_in_context": [
+        "F1"
+      ],
+      "source_chars_excluding_markup": 4184,
+      "segment_picker_ran": false,
+      "segment_picker_used_ranges": false,
+      "elapsed_ms": 66765,
+      "citations": 2
+    },
+    "Q03": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 2,
+      "question_gold_facts_in_context": [
+        "S1"
+      ],
+      "source_chars_excluding_markup": 2596,
+      "segment_picker_ran": false,
+      "segment_picker_used_ranges": false,
+      "elapsed_ms": 40549,
+      "citations": 2
+    },
+    "Q08": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 2,
+      "question_gold_facts_in_context": [
+        "F1",
+        "F2"
+      ],
+      "source_chars_excluding_markup": 4165,
+      "segment_picker_ran": false,
+      "segment_picker_used_ranges": false,
+      "elapsed_ms": 40843,
+      "citations": 2
+    },
+    "Q09": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 2,
+      "question_gold_facts_in_context": [
+        "S1",
+        "S2"
+      ],
+      "source_chars_excluding_markup": 2596,
+      "segment_picker_ran": false,
+      "segment_picker_used_ranges": false,
+      "elapsed_ms": 7019,
+      "citations": 2
+    },
+    "Q11": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 2,
+      "question_gold_facts_in_context": [],
+      "source_chars_excluding_markup": 2596,
+      "segment_picker_ran": false,
+      "segment_picker_used_ranges": false,
+      "elapsed_ms": 1437,
+      "citations": 0
+    },
+    "Q12": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 2,
+      "question_gold_facts_in_context": [],
+      "source_chars_excluding_markup": 4215,
+      "segment_picker_ran": false,
+      "segment_picker_used_ranges": false,
+      "elapsed_ms": 34208,
+      "citations": 0
+    }
+  },
+  "selected_sentence_api": {
+    "Q01": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 2,
+      "question_gold_facts_in_context": [],
+      "source_chars_excluding_markup": 121,
+      "segment_picker_ran": true,
+      "segment_picker_used_ranges": true,
+      "elapsed_ms": 20907,
+      "citations": 2
+    },
+    "Q03": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 1,
+      "question_gold_facts_in_context": [
+        "S1"
+      ],
+      "source_chars_excluding_markup": 25,
+      "segment_picker_ran": true,
+      "segment_picker_used_ranges": true,
+      "elapsed_ms": 7668,
+      "citations": 1
+    },
+    "Q08": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 1,
+      "question_gold_facts_in_context": [
+        "F2"
+      ],
+      "source_chars_excluding_markup": 20,
+      "segment_picker_ran": true,
+      "segment_picker_used_ranges": true,
+      "elapsed_ms": 8188,
+      "citations": 1
+    },
+    "Q09": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 1,
+      "question_gold_facts_in_context": [
+        "S2"
+      ],
+      "source_chars_excluding_markup": 57,
+      "segment_picker_ran": true,
+      "segment_picker_used_ranges": true,
+      "elapsed_ms": 13437,
+      "citations": 1
+    },
+    "Q11": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 1,
+      "question_gold_facts_in_context": [],
+      "source_chars_excluding_markup": 42,
+      "segment_picker_ran": true,
+      "segment_picker_used_ranges": true,
+      "elapsed_ms": 3708,
+      "citations": 0
+    },
+    "Q12": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 1,
+      "question_gold_facts_in_context": [],
+      "source_chars_excluding_markup": 29,
+      "segment_picker_ran": true,
+      "segment_picker_used_ranges": true,
+      "elapsed_ms": 4577,
+      "citations": 0
+    }
+  },
+  "direct_candidate_list_equal": {
+    "Q01": true,
+    "Q03": true,
+    "Q08": true,
+    "Q09": true,
+    "Q11": true,
+    "Q12": true
+  },
+  "lower_threshold_negative_api": {
+    "Q11": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 2,
+      "question_gold_facts_in_context": [],
+      "source_chars_excluding_markup": 2596,
+      "segment_picker_ran": false,
+      "segment_picker_used_ranges": false,
+      "elapsed_ms": 28360,
+      "citations": 0
+    },
+    "Q12": {
+      "status": "response",
+      "retrieval_trace_present": true,
+      "retrieved_direct": 2,
+      "final_context_chunks": 2,
+      "question_gold_facts_in_context": [],
+      "source_chars_excluding_markup": 4215,
+      "segment_picker_ran": false,
+      "segment_picker_used_ranges": false,
+      "elapsed_ms": 4222,
+      "citations": 0
+    }
+  },
+  "whole_chunk_sse": {
+    "Q03": {
+      "http": 200,
+      "finished": true,
+      "citations_visible": true,
+      "citations": 2,
+      "actual_answer_nonempty": true
+    },
+    "Q11": {
+      "http": 200,
+      "finished": true,
+      "citations_visible": false,
+      "citations": 0,
+      "actual_answer_nonempty": true
+    }
+  },
+  "selected_sentence_sse": {
+    "Q03": {
+      "http": 200,
+      "finished": true,
+      "citations_visible": true,
+      "citations": 1,
+      "actual_answer_nonempty": true
+    },
+    "Q11": {
+      "http": 200,
+      "finished": true,
+      "citations_visible": false,
+      "citations": 0,
+      "actual_answer_nonempty": true
+    }
+  }
+}
