@@ -24,13 +24,20 @@ import com.example.knowflow.contract.dto.DocumentFixedContextCommand;
 import com.example.knowflow.contract.dto.DocumentKeywordSearchCommand;
 import com.example.knowflow.contract.dto.DocumentVectorSearchCommand;
 import com.example.knowflow.contract.dto.RagSearchItem;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.util.StringUtil;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Value;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.util.ArrayList;
+import java.util.UUID;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -76,6 +83,14 @@ public class RagServiceImpl implements RagService {
     // 新增实验档默认关闭，保留 Phase 1.2 的整块与旧选句路径。
     @Value("${rag.article-evidence-mode:off}")
     private String articleEvidenceMode;
+    @Value("${rag.grounded-enabled:false}")
+    private boolean groundedEnabled;
+    @Value("${rag.grounded-audit-dir:}")
+    private String groundedAuditDir;
+    @Value("${rag.grounded-baseline-measure:false}")
+    private boolean groundedBaselineMeasure;
+    private static final int GROUNDED_OUTPUT_LIMIT = 96;
+    private static final ObjectMapper PRIVATE_AUDIT_MAPPER = new ObjectMapper();
 
     @Override
     /**
@@ -130,6 +145,17 @@ public class RagServiceImpl implements RagService {
         RagContext context = buildContext(request.knowledgeBaseId(), request.question(), chunks);
         traceContext(searchRequest, "ASK", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
+        if (useGrounded(context, history)) {
+            var output = grounded(request, context, "ASK");
+            return new RagAnswerVO(output.checkedAnswer(), groundedCitations(context, output));
+        }
+        if (groundedBaselineMeasure && groundedAuditDir != null && !groundedAuditDir.isBlank()
+                && context.hasAnswerContext()) {
+            var measured = chatModelService.chatWithBudget(prompt, GROUNDED_OUTPUT_LIMIT);
+            var baseline = new RagAnswerVO(measured.text(), buildAnswerCitations(context, measured.text()));
+            appendGroundedAudit(request, "ASK", null, List.of(asUsage(measured, GROUNDED_OUTPUT_LIMIT)));
+            return baseline;
+        }
         String answer = answerWithSelectedModel(prompt, context);
         return new RagAnswerVO(answer, buildAnswerCitations(context, answer));
     }
@@ -144,6 +170,12 @@ public class RagServiceImpl implements RagService {
         RagContext context = buildContext(request.knowledgeBaseId(), request.question(), chunks);
         traceContext(searchRequest, "SSE", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
+        if (useGrounded(context, history)) {
+            var output = grounded(request, context, "SSE");
+            // 实验流先完成原文核对，再展示整批子答；未核对过的正文不进入 SSE。
+            tokenConsumer.accept(output.checkedAnswer());
+            return new RagStreamResult(groundedCitations(context, output));
+        }
         // SSE 增量照常转发，仅保留极短前缀供流结束时筛除明确弃答的引用。
         var answerPrefix = new StringBuilder();
         streamWithSelectedModel(prompt, context, delta -> {
@@ -155,6 +187,73 @@ public class RagServiceImpl implements RagService {
         });
         return new RagStreamResult(buildAnswerCitations(context, answerPrefix.toString()));
     }
+
+    /** 仅用于无历史、无固定资料的新会话；否则完整保留原 Prompt 与行为。 */
+    private boolean useGrounded(RagContext context, List<ChatHistoryMessage> history) {
+        return groundedEnabled && (history == null || history.isEmpty())
+                && context.systemConstraints().isEmpty() && context.pinnedContext().isEmpty()
+                && !(sentenceEvidenceEnabled
+                || "article".equals(articleEvidenceMode) || "coverage".equals(articleEvidenceMode));
+    }
+
+    /** 在同一批普通候选上生成一次，再分别取得核对前后视图。 */
+    private RagGroundedSubanswers.Result grounded(RagAskRequest request, RagContext context, String entry) {
+        var usage = new ArrayList<GroundedUsage>();
+        var result = RagGroundedSubanswers.run(request.question(), context.retrievedContext(), GROUNDED_OUTPUT_LIMIT,
+                (prompt, limit) -> {
+                    try {
+                        var reply = chatModelService.chatWithBudget(prompt, limit);
+                        usage.add(asUsage(reply, limit));
+                        return reply.text();
+                    } catch (RuntimeException ex) {
+                        usage.add(new GroundedUsage(limit, null, null, "request_error"));
+                        throw ex;
+                    }
+                });
+        appendGroundedAudit(request, entry, result, usage);
+        return result;
+    }
+
+    private static GroundedUsage asUsage(ChatModelService.BudgetedReply reply, int limit) {
+        return new GroundedUsage(limit, reply.inputTokens(), reply.outputTokens(), reply.finishReason());
+    }
+
+    /** 输出引用仅使用已定位原文的父块；空集不生成相关性猜测。 */
+    private List<CitationVO> groundedCitations(RagContext context, RagGroundedSubanswers.Result output) {
+        var keys = Set.copyOf(output.checkedCitationIds());
+        return buildCitations(context.retrievedContext().stream().filter(item -> keys.contains(item.chunkId())).toList());
+    }
+
+    /**
+     * 显式启用的隔离实验私有记录，非应用日志；文件权限限制为当前账户。
+     * 不生成文件夹、不改变默认路径；保存失败不改变用户结果。外部输出只发布脱敏摘要。
+     */
+    private void appendGroundedAudit(RagAskRequest request, String entry, RagGroundedSubanswers.Result result,
+                                     List<GroundedUsage> usage) {
+        if (!evidenceTrace || groundedAuditDir == null || groundedAuditDir.isBlank()) return;
+        Path temp = null;
+        try {
+            Path target = Path.of(groundedAuditDir);
+            if (!Files.isDirectory(target)) return;
+            var perms = PosixFilePermissions.fromString("rw-------");
+            String auditId = UUID.randomUUID().toString();
+            temp = Files.createTempFile(target, ".grounded-", ".tmp", PosixFilePermissions.asFileAttribute(perms));
+            PRIVATE_AUDIT_MAPPER.writeValue(temp.toFile(),
+                    new GroundedAudit(auditId, entry, request.knowledgeBaseId(),
+                            Integer.toUnsignedString(request.question().hashCode(), 16), result, usage));
+            Files.move(temp, target.resolve(auditId + ".json"), StandardCopyOption.ATOMIC_MOVE);
+        } catch (IOException | RuntimeException ex) {
+            log.warn("Grounded private audit write failed: {}", ex.getClass().getSimpleName());
+        } finally {
+            if (temp != null) {
+                try { Files.deleteIfExists(temp); } catch (IOException ignored) { /* 不覆盖用户答复。 */ }
+            }
+        }
+    }
+
+    private record GroundedUsage(int budget, Integer inputTokens, Integer outputTokens, String finishReason) {}
+    private record GroundedAudit(String generationId, String entry, Long knowledgeBaseId, String questionHash,
+                                 RagGroundedSubanswers.Result result, List<GroundedUsage> usage) {}
 
     /**
      * 使用主查询做向量补召回，并按 chunkId 合并重复候选。

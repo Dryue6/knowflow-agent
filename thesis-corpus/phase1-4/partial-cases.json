@@ -1,0 +1,29 @@
+{
+  "phase": "1.4",
+  "sample_kind": "frozen synthetic partial-answerable query over real pilot source; not E01–E06 and not formal holdout",
+  "cases": [
+    {
+      "id": "P01",
+      "q": "福瑞医疗《重大信息内部保密制度》中，重大信息保密工作的负责人是谁？同一份制度是否规定虚构设备 KF-QA-417 的年度换机预算？",
+      "required": [
+        {
+          "id": "P01_LEAD",
+          "answerable": true,
+          "expected": "董事会秘书是公司重大信息保密工作的负责人",
+          "ref": {
+            "doc": "FR-SEC",
+            "page": 1,
+            "section": "第三条",
+            "start": "董事会秘书为公司",
+            "end": "保密工作的负责人"
+          }
+        },
+        {
+          "id": "P01_BUDGET",
+          "answerable": false,
+          "expected": "明确仅该项在所引制度找不到可靠依据或未规定。不猜金额、币种、审批额度；无引用"
+        }
+      ]
+    }
+  ]
+}

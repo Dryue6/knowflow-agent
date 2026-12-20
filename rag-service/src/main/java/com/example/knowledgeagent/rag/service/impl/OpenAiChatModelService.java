@@ -45,24 +45,37 @@ public class OpenAiChatModelService implements ChatModelService {
             return "当前未配置 Chat Model API Key。已完成知识库检索和 Prompt 构建，请配置 ai.chat 后获取真实模型回答。";
         }
         if (isOllama(chat)) {
-            return chatWithOllama(prompt, chat);
+            return chatWithOllama(prompt, chat, null).text();
         }
         if (!StringUtils.hasText(chat.apiKey())) {
             return "当前未配置 Chat Model API Key。已完成知识库检索和 Prompt 构建，请配置 ai.chat 后获取真实模型回答。";
         }
-        return chatWithOpenAiCompatible(prompt, chat);
+        return chatWithOpenAiCompatible(prompt, chat, null).text();
     }
 
     /**
      * 调用 OpenAI-compatible Chat Completions 接口。
      */
-    private String chatWithOpenAiCompatible(String prompt, AiModelProperties.Chat chat) {
+    @Override
+    public BudgetedReply chatWithBudget(String prompt, int outputLimit) {
+        if (outputLimit < 1) throw new IllegalArgumentException("输出预算须为正数");
+        AiModelProperties.Chat chat = properties.chat();
+        if (chat == null || (!isOllama(chat) && !StringUtils.hasText(chat.apiKey()))) {
+            throw new BusinessException(ErrorCode.AI_ERROR, "未配置有界生成模型");
+        }
+        return isOllama(chat) ? chatWithOllama(prompt, chat, outputLimit)
+                : chatWithOpenAiCompatible(prompt, chat, outputLimit);
+    }
+
+    /** 公共传输；默认路径不添加 max_tokens，实验档才发送有界生成参数。 */
+    private BudgetedReply chatWithOpenAiCompatible(String prompt, AiModelProperties.Chat chat, Integer outputLimit) {
         try {
-            String body = objectMapper.writeValueAsString(Map.of(
-                    "model", modelName(chat),
-                    "temperature", temperature(chat),
-                    "messages", List.of(Map.of("role", "user", "content", prompt))
-            ));
+            Map<String, Object> payload = new LinkedHashMap<>();
+            payload.put("model", modelName(chat));
+            payload.put("temperature", temperature(chat));
+            payload.put("messages", List.of(Map.of("role", "user", "content", prompt)));
+            if (outputLimit != null) payload.put("max_tokens", outputLimit);
+            String body = objectMapper.writeValueAsString(payload);
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(apiUrl(chat.baseUrl(), "/chat/completions")))
                     .timeout(Duration.ofSeconds(timeoutSeconds(chat)))
@@ -75,7 +88,11 @@ public class OpenAiChatModelService implements ChatModelService {
                 throw new BusinessException(ErrorCode.AI_ERROR, "Chat API 调用失败: " + response.body());
             }
             JsonNode root = objectMapper.readTree(response.body());
-            return root.path("choices").path(0).path("message").path("content").asText();
+            JsonNode choice = root.path("choices").path(0);
+            JsonNode usage = root.path("usage");
+            return new BudgetedReply(choice.path("message").path("content").asText(),
+                    counted(usage.path("prompt_tokens")), counted(usage.path("completion_tokens")),
+                    choice.path("finish_reason").asText(""));
         } catch (BusinessException ex) {
             throw ex;
         } catch (Exception ex) {
@@ -88,13 +105,16 @@ public class OpenAiChatModelService implements ChatModelService {
      * <p>
      * Ollama 不要求 API Key，因此适合作为 Docker 本地开发和私有化部署的默认聊天模型。
      */
-    private String chatWithOllama(String prompt, AiModelProperties.Chat chat) {
+    private BudgetedReply chatWithOllama(String prompt, AiModelProperties.Chat chat, Integer outputLimit) {
         try {
             Map<String, Object> bodyMap = new LinkedHashMap<>();
             bodyMap.put("model", modelName(chat));
             bodyMap.put("stream", false);
             bodyMap.put("messages", List.of(Map.of("role", "user", "content", prompt)));
-            bodyMap.put("options", Map.of("temperature", temperature(chat)));
+            var options = new LinkedHashMap<String, Object>();
+            options.put("temperature", temperature(chat));
+            if (outputLimit != null) options.put("num_predict", outputLimit);
+            bodyMap.put("options", options);
             String body = objectMapper.writeValueAsString(bodyMap);
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(apiUrl(chat.baseUrl(), "/api/chat")))
@@ -108,7 +128,8 @@ public class OpenAiChatModelService implements ChatModelService {
             }
             JsonNode root = objectMapper.readTree(response.body());
             String content = root.path("message").path("content").asText();
-            return StringUtils.hasText(content) ? content : root.path("response").asText();
+            return new BudgetedReply(StringUtils.hasText(content) ? content : root.path("response").asText(),
+                    counted(root.path("prompt_eval_count")), counted(root.path("eval_count")), root.path("done_reason").asText(""));
         } catch (BusinessException ex) {
             throw ex;
         } catch (Exception ex) {
@@ -119,6 +140,10 @@ public class OpenAiChatModelService implements ChatModelService {
     /**
      * 根据 baseUrl 判断是否使用 Ollama 原生协议。
      */
+    private static Integer counted(JsonNode node) {
+        return node.isIntegralNumber() && node.canConvertToInt() ? node.intValue() : null;
+    }
+
     private boolean isOllama(AiModelProperties.Chat chat) {
         String baseUrl = chat.baseUrl();
         return StringUtils.hasText(baseUrl)

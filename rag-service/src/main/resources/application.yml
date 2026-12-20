@@ -102,6 +102,9 @@ rag:
   ordinary-context-max-chars: ${RAG_ORDINARY_CONTEXT_MAX_CHARS:0}
   sentence-evidence-enabled: ${RAG_SENTENCE_EVIDENCE_ENABLED:false}
   article-evidence-mode: ${RAG_ARTICLE_EVIDENCE_MODE:off}
+  grounded-enabled: ${RAG_GROUNDED_ENABLED:false}
+  grounded-audit-dir: ${RAG_GROUNDED_AUDIT_DIR:}
+  grounded-baseline-measure: ${RAG_GROUNDED_BASELINE_MEASURE:false}
   max-history-messages: ${RAG_MAX_HISTORY_MESSAGES:8}
   system-constraint-max-chunks: ${RAG_SYSTEM_CONSTRAINT_MAX_CHUNKS:12}
   pinned-max-chunks: ${RAG_PINNED_MAX_CHUNKS:8}
