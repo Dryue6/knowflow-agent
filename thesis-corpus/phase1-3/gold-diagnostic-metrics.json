@@ -1,0 +1,22 @@
+{
+  "case": "Q09",
+  "test_type": "diagnostic only, exact human-verified evidence, same model and existing prompt constructor",
+  "input_facts": [
+    "S1_LEAD",
+    "S1_OFFICE",
+    "S2_NO_SUBSTITUTE"
+  ],
+  "correctly_answered_facts": [
+    "S1_OFFICE",
+    "S2_NO_SUBSTITUTE"
+  ],
+  "missing": [
+    "S1_LEAD"
+  ],
+  "finish_reason": "stop",
+  "tokens": {
+    "completion_tokens": 61,
+    "prompt_tokens": 312,
+    "total_tokens": 373
+  }
+}

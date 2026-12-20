@@ -1,0 +1,72 @@
+{
+  "files": {
+    "FR-REP": 6,
+    "TL-SEC": 7
+  },
+  "cases": [
+    {
+      "case": "E01",
+      "required": [
+        "REP_TRUE",
+        "REP_ACCURATE",
+        "REP_COMPLETE"
+      ],
+      "indexed_gold": [
+        "REP_TRUE",
+        "REP_ACCURATE",
+        "REP_COMPLETE"
+      ]
+    },
+    {
+      "case": "E02",
+      "required": [
+        "REP_GUARANTEE",
+        "REP_NATURAL_LIMIT"
+      ],
+      "indexed_gold": [
+        "REP_GUARANTEE",
+        "REP_NATURAL_LIMIT"
+      ]
+    },
+    {
+      "case": "E03",
+      "required": [
+        "SEC_FILE_DUE",
+        "SEC_KEEP"
+      ],
+      "indexed_gold": [
+        "SEC_FILE_DUE",
+        "SEC_KEEP"
+      ]
+    },
+    {
+      "case": "E04",
+      "required": [
+        "REP_ORDINARY_EXCLUDED",
+        "REP_SWAP_IN"
+      ],
+      "indexed_gold": [
+        "REP_ORDINARY_EXCLUDED",
+        "REP_SWAP_IN"
+      ]
+    },
+    {
+      "case": "E05",
+      "required": [
+        "SEC_NO_DISCLOSE",
+        "SEC_NO_ADVISE",
+        "SEC_NO_REPORT"
+      ],
+      "indexed_gold": [
+        "SEC_NO_DISCLOSE",
+        "SEC_NO_ADVISE",
+        "SEC_NO_REPORT"
+      ]
+    },
+    {
+      "case": "E06",
+      "required": [],
+      "indexed_gold": []
+    }
+  ]
+}

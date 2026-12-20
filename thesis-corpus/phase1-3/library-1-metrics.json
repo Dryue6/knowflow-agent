@@ -1,0 +1,694 @@
+{
+  "gold_spans": {
+    "F1_APP": [
+      {
+        "doc": "FR-FIN",
+        "page": 13,
+        "section": "第四十四条第5项",
+        "start_utf16": 121,
+        "end_utf16": 142,
+        "page_sha256": "7be4a5c90a6d94054ba7cd6a56f7301bf1dbd64524461adbd2938f9f953cf80b"
+      },
+      {
+        "doc": "FR-FIN",
+        "page": 15,
+        "section": "第四十六条第1款第2项",
+        "start_utf16": 223,
+        "end_utf16": 257,
+        "page_sha256": "eb451122dad2414e0ce564d9526fb9df86615cf25c40b54c36e94ef83c947395"
+      }
+    ],
+    "F1_LOG": [
+      {
+        "doc": "FR-FIN",
+        "page": 13,
+        "section": "第四十四条第5项",
+        "start_utf16": 121,
+        "end_utf16": 142,
+        "page_sha256": "7be4a5c90a6d94054ba7cd6a56f7301bf1dbd64524461adbd2938f9f953cf80b"
+      },
+      {
+        "doc": "FR-FIN",
+        "page": 15,
+        "section": "第四十六条第1款第2项",
+        "start_utf16": 223,
+        "end_utf16": 257,
+        "page_sha256": "eb451122dad2414e0ce564d9526fb9df86615cf25c40b54c36e94ef83c947395"
+      }
+    ],
+    "F2_RETURN": [
+      {
+        "doc": "FR-FIN",
+        "page": 13,
+        "section": "第四十四条第7项",
+        "start_utf16": 253,
+        "end_utf16": 270,
+        "page_sha256": "7be4a5c90a6d94054ba7cd6a56f7301bf1dbd64524461adbd2938f9f953cf80b"
+      }
+    ],
+    "S1_LEAD": [
+      {
+        "doc": "FR-SEC",
+        "page": 1,
+        "section": "第三条",
+        "start_utf16": 269,
+        "end_utf16": 289,
+        "page_sha256": "4c12cc08239ad17a3ff1902f55b31ac3905464d7c934f695905eef3ce0af2f68"
+      }
+    ],
+    "S1_OFFICE": [
+      {
+        "doc": "FR-SEC",
+        "page": 1,
+        "section": "第三条",
+        "start_utf16": 290,
+        "end_utf16": 317,
+        "page_sha256": "4c12cc08239ad17a3ff1902f55b31ac3905464d7c934f695905eef3ce0af2f68"
+      }
+    ],
+    "S2_NO_SUBSTITUTE": [
+      {
+        "doc": "FR-SEC",
+        "page": 2,
+        "section": "第十二条",
+        "start_utf16": 418,
+        "end_utf16": 444,
+        "page_sha256": "8cbb12448b05eff60b2d99dd683d252910fc81ef11a64dbf00ad630e54ee5d1b"
+      }
+    ],
+    "REP_TRUE": [
+      {
+        "doc": "FR-REP",
+        "page": 2,
+        "section": "第七条",
+        "start_utf16": 345,
+        "end_utf16": 358,
+        "page_sha256": "d81ab1b79bd1e0aec7c0db34d72cd96125d33bccc84e964f0392570c4722c7e2"
+      }
+    ],
+    "REP_ACCURATE": [
+      {
+        "doc": "FR-REP",
+        "page": 2,
+        "section": "第七条",
+        "start_utf16": 345,
+        "end_utf16": 358,
+        "page_sha256": "d81ab1b79bd1e0aec7c0db34d72cd96125d33bccc84e964f0392570c4722c7e2"
+      }
+    ],
+    "REP_COMPLETE": [
+      {
+        "doc": "FR-REP",
+        "page": 2,
+        "section": "第七条",
+        "start_utf16": 345,
+        "end_utf16": 358,
+        "page_sha256": "d81ab1b79bd1e0aec7c0db34d72cd96125d33bccc84e964f0392570c4722c7e2"
+      }
+    ],
+    "REP_GUARANTEE": [
+      {
+        "doc": "FR-REP",
+        "page": 5,
+        "section": "第十条第（三）项",
+        "start_utf16": 119,
+        "end_utf16": 144,
+        "page_sha256": "ab32b4e6dfeddfbbe79eaa1157f88607e52d2a64a7ad7509d62f6d7a8cf8434d"
+      }
+    ],
+    "REP_NATURAL_LIMIT": [
+      {
+        "doc": "FR-REP",
+        "page": 5,
+        "section": "第十条第（三）项",
+        "start_utf16": 173,
+        "end_utf16": 195,
+        "page_sha256": "ab32b4e6dfeddfbbe79eaa1157f88607e52d2a64a7ad7509d62f6d7a8cf8434d"
+      }
+    ],
+    "SEC_FILE_DUE": [
+      {
+        "doc": "TL-SEC",
+        "page": 3,
+        "section": "第十条",
+        "start_utf16": 321,
+        "end_utf16": 363,
+        "page_sha256": "da796af6a9c84f8cfc5f066745a1a1dcff2b4a70e3955a3400b814b455dd8d0f"
+      }
+    ],
+    "SEC_KEEP": [
+      {
+        "doc": "TL-SEC",
+        "page": 3,
+        "section": "第十一条",
+        "start_utf16": 416,
+        "end_utf16": 444,
+        "page_sha256": "da796af6a9c84f8cfc5f066745a1a1dcff2b4a70e3955a3400b814b455dd8d0f"
+      }
+    ],
+    "REP_ORDINARY_EXCLUDED": [
+      {
+        "doc": "FR-REP",
+        "page": 3,
+        "section": "第十条第（二）项",
+        "start_utf16": 307,
+        "end_utf16": 337,
+        "page_sha256": "b319b91fa85a2c32de4ce3a0a942bc403f2c59de86e97db49a6a774606cc181e"
+      }
+    ],
+    "REP_SWAP_IN": [
+      {
+        "doc": "FR-REP",
+        "page": 3,
+        "section": "第十条第（二）项",
+        "start_utf16": 365,
+        "end_utf16": 419,
+        "page_sha256": "b319b91fa85a2c32de4ce3a0a942bc403f2c59de86e97db49a6a774606cc181e"
+      }
+    ],
+    "SEC_NO_DISCLOSE": [
+      {
+        "doc": "TL-SEC",
+        "page": 2,
+        "section": "第六条",
+        "start_utf16": 127,
+        "end_utf16": 216,
+        "page_sha256": "d1fd2fe3559c6afb8d691d9dea0a481ee4b46974f1c74170129e57aa278a132f"
+      }
+    ],
+    "SEC_NO_ADVISE": [
+      {
+        "doc": "TL-SEC",
+        "page": 2,
+        "section": "第六条",
+        "start_utf16": 127,
+        "end_utf16": 216,
+        "page_sha256": "d1fd2fe3559c6afb8d691d9dea0a481ee4b46974f1c74170129e57aa278a132f"
+      }
+    ],
+    "SEC_NO_REPORT": [
+      {
+        "doc": "TL-SEC",
+        "page": 2,
+        "section": "第六条",
+        "start_utf16": 127,
+        "end_utf16": 216,
+        "page_sha256": "d1fd2fe3559c6afb8d691d9dea0a481ee4b46974f1c74170129e57aa278a132f"
+      }
+    ]
+  },
+  "modes": {
+    "A": {
+      "all_expected_facts": 9,
+      "all_context_facts": 9,
+      "cases": [
+        {
+          "case": "Q01",
+          "expected": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "context_facts": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "cited_context_facts": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "answer_status": "returned",
+          "citation_count": 2,
+          "source_chars": 4184,
+          "elapsed_ms": 71247,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q03",
+          "expected": [
+            "S1_LEAD"
+          ],
+          "context_facts": [
+            "S1_LEAD"
+          ],
+          "cited_context_facts": [
+            "S1_LEAD"
+          ],
+          "answer_status": "returned",
+          "citation_count": 2,
+          "source_chars": 2596,
+          "elapsed_ms": 26893,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q08",
+          "expected": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "context_facts": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "cited_context_facts": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "answer_status": "returned",
+          "citation_count": 2,
+          "source_chars": 4165,
+          "elapsed_ms": 45964,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q09",
+          "expected": [
+            "S1_LEAD",
+            "S1_OFFICE",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "context_facts": [
+            "S1_LEAD",
+            "S1_OFFICE",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "cited_context_facts": [
+            "S1_LEAD",
+            "S1_OFFICE",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "answer_status": "returned",
+          "citation_count": 2,
+          "source_chars": 2596,
+          "elapsed_ms": 11464,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q11",
+          "expected": [],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 0,
+          "source_chars": 2596,
+          "elapsed_ms": 3796,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q12",
+          "expected": [],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 0,
+          "source_chars": 4215,
+          "elapsed_ms": 43745,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        }
+      ]
+    },
+    "B": {
+      "all_expected_facts": 9,
+      "all_context_facts": 4,
+      "cases": [
+        {
+          "case": "Q01",
+          "expected": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 2,
+          "source_chars": 121,
+          "elapsed_ms": 34557,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q03",
+          "expected": [
+            "S1_LEAD"
+          ],
+          "context_facts": [
+            "S1_LEAD"
+          ],
+          "cited_context_facts": [
+            "S1_LEAD"
+          ],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 25,
+          "elapsed_ms": 6103,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q08",
+          "expected": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "context_facts": [
+            "F2_RETURN"
+          ],
+          "cited_context_facts": [
+            "F2_RETURN"
+          ],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 20,
+          "elapsed_ms": 5773,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q09",
+          "expected": [
+            "S1_LEAD",
+            "S1_OFFICE",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "context_facts": [
+            "S1_LEAD",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "cited_context_facts": [
+            "S1_LEAD",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 57,
+          "elapsed_ms": 8098,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q11",
+          "expected": [],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 0,
+          "source_chars": 42,
+          "elapsed_ms": 3535,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q12",
+          "expected": [],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 0,
+          "source_chars": 29,
+          "elapsed_ms": 2933,
+          "has_context_trace": true,
+          "direct_unchanged_vs_A": true
+        }
+      ]
+    },
+    "C": {
+      "all_expected_facts": 9,
+      "all_context_facts": 6,
+      "cases": [
+        {
+          "case": "Q01",
+          "expected": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "context_facts": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "cited_context_facts": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 1795,
+          "elapsed_ms": 32321,
+          "has_context_trace": true,
+          "mode": "article",
+          "targets": 1,
+          "covered": 1,
+          "fallback": "none",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q03",
+          "expected": [
+            "S1_LEAD"
+          ],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 113,
+          "elapsed_ms": 16014,
+          "has_context_trace": true,
+          "mode": "article",
+          "targets": 1,
+          "covered": 1,
+          "fallback": "none",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q08",
+          "expected": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "context_facts": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "cited_context_facts": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 427,
+          "elapsed_ms": 11381,
+          "has_context_trace": true,
+          "mode": "article",
+          "targets": 1,
+          "covered": 1,
+          "fallback": "none",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q09",
+          "expected": [
+            "S1_LEAD",
+            "S1_OFFICE",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "context_facts": [
+            "S2_NO_SUBSTITUTE"
+          ],
+          "cited_context_facts": [
+            "S2_NO_SUBSTITUTE"
+          ],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 173,
+          "elapsed_ms": 12808,
+          "has_context_trace": true,
+          "mode": "article",
+          "targets": 1,
+          "covered": 1,
+          "fallback": "none",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q11",
+          "expected": [],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 0,
+          "source_chars": 2596,
+          "elapsed_ms": 1628,
+          "has_context_trace": true,
+          "mode": "article",
+          "targets": 1,
+          "covered": 0,
+          "fallback": "weak_target_signal",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q12",
+          "expected": [],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 0,
+          "source_chars": 4215,
+          "elapsed_ms": 1896,
+          "has_context_trace": true,
+          "mode": "article",
+          "targets": 1,
+          "covered": 0,
+          "fallback": "weak_target_signal",
+          "direct_unchanged_vs_A": true
+        }
+      ]
+    },
+    "D": {
+      "all_expected_facts": 9,
+      "all_context_facts": 8,
+      "cases": [
+        {
+          "case": "Q01",
+          "expected": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "context_facts": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "cited_context_facts": [
+            "F1_APP",
+            "F1_LOG"
+          ],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 1795,
+          "elapsed_ms": 10064,
+          "has_context_trace": true,
+          "mode": "coverage",
+          "targets": 1,
+          "covered": 1,
+          "fallback": "none",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q03",
+          "expected": [
+            "S1_LEAD"
+          ],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 113,
+          "elapsed_ms": 5783,
+          "has_context_trace": true,
+          "mode": "coverage",
+          "targets": 1,
+          "covered": 1,
+          "fallback": "none",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q08",
+          "expected": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "context_facts": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "cited_context_facts": [
+            "F1_APP",
+            "F1_LOG",
+            "F2_RETURN"
+          ],
+          "answer_status": "returned",
+          "citation_count": 1,
+          "source_chars": 427,
+          "elapsed_ms": 32241,
+          "has_context_trace": true,
+          "mode": "coverage",
+          "targets": 2,
+          "covered": 2,
+          "fallback": "none",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q09",
+          "expected": [
+            "S1_LEAD",
+            "S1_OFFICE",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "context_facts": [
+            "S1_LEAD",
+            "S1_OFFICE",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "cited_context_facts": [
+            "S1_LEAD",
+            "S1_OFFICE",
+            "S2_NO_SUBSTITUTE"
+          ],
+          "answer_status": "returned",
+          "citation_count": 2,
+          "source_chars": 2596,
+          "elapsed_ms": 27581,
+          "has_context_trace": true,
+          "mode": "coverage",
+          "targets": 3,
+          "covered": 1,
+          "fallback": "weak_target_signal",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q11",
+          "expected": [],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 0,
+          "source_chars": 2596,
+          "elapsed_ms": 6465,
+          "has_context_trace": true,
+          "mode": "coverage",
+          "targets": 1,
+          "covered": 0,
+          "fallback": "weak_target_signal",
+          "direct_unchanged_vs_A": true
+        },
+        {
+          "case": "Q12",
+          "expected": [],
+          "context_facts": [],
+          "cited_context_facts": [],
+          "answer_status": "returned",
+          "citation_count": 0,
+          "source_chars": 4215,
+          "elapsed_ms": 3173,
+          "has_context_trace": true,
+          "mode": "coverage",
+          "targets": 1,
+          "covered": 0,
+          "fallback": "weak_target_signal",
+          "direct_unchanged_vs_A": true
+        }
+      ]
+    }
+  }
+}

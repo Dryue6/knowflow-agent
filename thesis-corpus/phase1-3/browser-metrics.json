@@ -1,0 +1,20 @@
+{
+  "Q09": {
+    "http": 200,
+    "completed": true,
+    "visible_citations": true,
+    "citation_count": 2,
+    "correct_refusal": null,
+    "complete_supported_answer": false,
+    "elapsed_ms": 54394
+  },
+  "Q11": {
+    "http": 200,
+    "completed": true,
+    "visible_citations": false,
+    "citation_count": 0,
+    "correct_refusal": true,
+    "complete_supported_answer": true,
+    "elapsed_ms": 5410
+  }
+}

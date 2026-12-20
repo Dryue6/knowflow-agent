@@ -91,6 +91,7 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--run-dir",type=Path)
     p.add_argument("--library",type=int,default=1)
+    p.add_argument("--holdout",action="store_true",help="用已冻结额外题的事实标注")
     a=p.parse_args()
     refs,public=build_refs(a.pages)
     if a.gold_only:
@@ -99,12 +100,13 @@ def main():
     raw=json.loads((a.base/f"chunks-{a.library}-private.json").read_text())
     sources={str(c["id"]):(d,c["chunkIndex"],c["content"]) for d,cs in raw.items() for c in cs}
     inputs={p.stem.split("-")[-1]:json.loads(p.read_text()) for p in sorted(a.run_dir.glob("api-*.json"))}
+    gold=({q["id"]:q["required"] for q in ANNOTATION["holdout"]} if a.holdout else ANNOTATION["pilot"])
     totals={}
     anchor=inputs.get("A",[])
     for mode,rows in inputs.items():
         cases=[]
         for row in rows:
-            key=ANNOTATION["pilot"][row["case"]]
+            key=gold[row["case"]]
             case=measure(row,sources,key,refs)
             one=next((x for x in anchor if x["case"]==row["case"]),None)
             case["direct_unchanged_vs_A"]= (one["trace"].get("direct")==row["trace"].get("direct")
