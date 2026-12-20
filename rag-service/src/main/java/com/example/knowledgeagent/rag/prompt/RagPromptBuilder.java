@@ -13,6 +13,9 @@ import java.util.stream.Collectors;
  * 定义 RagPromptBuilder 组件，承载对应模块的业务职责。
  */
 public class RagPromptBuilder {
+    /** 与引用层共用的无依据回复；不把候选文档当作已支持结论的来源。 */
+    public static final String NO_EVIDENCE_ANSWER = "当前知识库中没有找到可靠依据";
+
     public String build(String question,
                         List<ChatHistoryMessage> history,
                         List<RagSearchItemVO> systemConstraints,
@@ -27,9 +30,9 @@ public class RagPromptBuilder {
                 1. 只能依据下方上下文回答。
                 2. 系统级约束优先级最高；如果系统级约束与固定参考资料、普通检索资料或用户临时要求冲突，必须以系统级约束为准。
                 3. 固定参考资料优先级高于普通检索资料。
-                4. 如果上下文没有答案，请说明“当前知识库中没有找到可靠依据”。
+                4. 如果上下文没有答案，只回复“%s”，不要添加引用来源。
                 5. 回答要清晰、准确、简洁；涉及制度、金额、时间、条件时不要编造。
-                6. 回答后保留引用来源标记。
+                6. 只有依据文档实际回答时才保留引用来源标记。
 
                 系统级约束：
                 %s
@@ -48,6 +51,7 @@ public class RagPromptBuilder {
 
                 请给出回答：
                 """.formatted(
+                NO_EVIDENCE_ANSWER,
                 formatContext(systemConstraints, "系统约束"),
                 formatContext(pinnedContext, "固定资料"),
                 formatContext(retrievedContext, "检索资料"),

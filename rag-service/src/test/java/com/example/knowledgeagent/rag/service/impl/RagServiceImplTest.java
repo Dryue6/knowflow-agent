@@ -43,6 +43,40 @@ class RagServiceImplTest {
                 .containsExactly(101L, 102L, 103L);
     }
 
+    /** 模型明确缺少依据时，即使检索命中了候选，普通和 SSE 响应都不附候选引用。 */
+    @Test
+    void explicitAbstentionDropsCitationsInAskAndStream() {
+        var properties = properties();
+        var model = new StubChatModelService() {
+            @Override
+            public String chat(String prompt) {
+                return "根据提供的上下文，没有找到关于该问题的可靠依据。";
+            }
+
+            @Override
+            public void streamChat(String prompt, Consumer<String> tokenConsumer) {
+                tokenConsumer.accept("当前知识库中");
+                tokenConsumer.accept("没有找到可靠依据。");
+            }
+        };
+        var service = new RagServiceImpl(new FakeDocumentClient(), queryRewriteService(properties),
+                passthroughRerank(), properties, new RagPromptBuilder(), model,
+                new LocalFallbackChatService(properties, new ObjectMapper()));
+        var request = new RagAskRequest(1L, "Serial.cpp", null);
+        var shown = new StringBuilder();
+
+        assertThat(service.ask(request, List.of()).citations()).isEmpty();
+        assertThat(service.askStream(request, List.of(), shown::append).citations()).isEmpty();
+        assertThat(shown.toString()).isEqualTo("当前知识库中没有找到可靠依据。");
+    }
+
+    /** 否定事实或在后面提及其他资料缺失，不能误判成整段弃答。 */
+    @Test
+    void groundedNegativeStatementsKeepTheirSources() {
+        assertThat(RagServiceImpl.isExplicitAbstention("依据制度，不得用答记者问替代公告。")).isFalse();
+        assertThat(RagServiceImpl.isExplicitAbstention("财务部可以退回。当前知识库中没有找到其他依据。")).isFalse();
+    }
+
     private static QueryRewriteService queryRewriteService(RagProperties properties) {
         return new QueryRewriteService(properties, new ObjectMapper(), null);
     }

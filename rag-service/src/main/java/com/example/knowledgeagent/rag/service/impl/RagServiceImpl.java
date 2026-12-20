@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 @Service
@@ -46,6 +47,16 @@ import java.util.stream.Collectors;
  * 定义 RagServiceImpl 组件，承载对应模块的业务职责。
  */
 public class RagServiceImpl implements RagService {
+    // 只检查回答开头的明确整体弃答，不将正文中的局部缺失或否定事实当作弃答。
+    private static final int ANSWER_PREFIX_LIMIT = 256;
+    private static final Pattern NO_EVIDENCE = Pattern.compile(
+            "^(?:(?:根据|基于)(?:提供的|给定的)?(?:知识库|上下文|文档|资料)(?:上下文)?[，,:：]?)?"
+                    + "(?:当前(?:的)?知识库(?:中|内|里)?|(?:提供的)?上下文(?:中|内|里)?"
+                    + "|(?:提供的|现有的?|这些|当前的?)?(?:文档|资料)(?:中|内|里)?)?"
+                    + "(?:(?:没有|未)(?:找到|发现|提到|提及|提供|给出|包含|检索到)|找不到|未能找到)"
+                    + "(?:关于[^。！？]{1,90}的)?(?:任何|相关|可靠|明确|具体|直接|该问题的)*"
+                    + "(?:依据|信息|答案|资料|规定|说明|记录)");
+
     private final DocumentClient documentClient;
     private final QueryRewriteService queryRewriteService;
     private final RerankService rerankService;
@@ -111,7 +122,7 @@ public class RagServiceImpl implements RagService {
         traceContext(searchRequest, "ASK", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
         String answer = answerWithSelectedModel(prompt, context);
-        return new RagAnswerVO(answer, buildAnswerCitations(context));
+        return new RagAnswerVO(answer, buildAnswerCitations(context, answer));
     }
 
     @Override
@@ -124,8 +135,16 @@ public class RagServiceImpl implements RagService {
         RagContext context = buildContext(request.knowledgeBaseId(), chunks);
         traceContext(searchRequest, "SSE", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
-        streamWithSelectedModel(prompt, context, tokenConsumer);
-        return new RagStreamResult(buildAnswerCitations(context));
+        // SSE 增量照常转发，仅保留极短前缀供流结束时筛除明确弃答的引用。
+        var answerPrefix = new StringBuilder();
+        streamWithSelectedModel(prompt, context, delta -> {
+            int left = ANSWER_PREFIX_LIMIT - answerPrefix.length();
+            if (delta != null && left > 0) {
+                answerPrefix.append(delta, 0, Math.min(left, delta.length()));
+            }
+            tokenConsumer.accept(delta);
+        });
+        return new RagStreamResult(buildAnswerCitations(context, answerPrefix.toString()));
     }
 
     /**
@@ -394,11 +413,22 @@ public class RagServiceImpl implements RagService {
     /**
      * 基于召回切片生成引用来源，详细页码和段落后续可继续由 document-service 提供富化接口。
      */
-    private List<CitationVO> buildAnswerCitations(RagContext context) {
-        if (!context.hasAnswerContext()) {
+    private List<CitationVO> buildAnswerCitations(RagContext context, String answer) {
+        if (!context.hasAnswerContext() || isExplicitAbstention(answer)) {
             return List.of();
         }
         return buildCitations(context.allChunks());
+    }
+
+    /** 只抑制模型明确表示缺乏依据时的候选引用，不把该检测等同于事实核验。 */
+    static boolean isExplicitAbstention(String answer) {
+        if (answer == null || answer.isBlank()) {
+            return false;
+        }
+        String prefix = answer.substring(0, Math.min(ANSWER_PREFIX_LIMIT, answer.length()))
+                .replaceAll("[\\s\\p{Z}]+", "").replaceFirst("^[#*「“《‘『]+", "");
+        return prefix.startsWith(RagPromptBuilder.NO_EVIDENCE_ANSWER)
+                || NO_EVIDENCE.matcher(prefix).find();
     }
 
     /**

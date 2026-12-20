@@ -29,9 +29,15 @@ public class LocalRerankService implements RerankService {
                     .sorted(Comparator.comparingDouble(RagSearchItemVO::score).reversed())
                     .toList();
         }
+        // 先用未截顶分数排序，再保留原有 0~1 API 分数和阈值语义。
+        // 截顶后再排会把强弱不同的候选都变成 1.0，结果受入库时生成的 ID 迭代顺序影响。
         return candidates.stream()
-                .map(item -> withScore(item, rerankScore(item, rewrite)))
-                .sorted(Comparator.comparingDouble(RagSearchItemVO::score).reversed())
+                .map(item -> new RankedChunk(item, rerankScore(item, rewrite)))
+                .sorted(Comparator.comparingDouble(RankedChunk::rawScore).reversed()
+                        .thenComparing(e -> e.item().documentName(), Comparator.nullsLast(Comparator.naturalOrder()))
+                        .thenComparing(e -> e.item().chunkIndex(), Comparator.nullsLast(Comparator.naturalOrder()))
+                        .thenComparing(e -> e.item().chunkId(), Comparator.nullsLast(Comparator.naturalOrder())))
+                .map(e -> withScore(e.item(), Math.min(1.0, e.rawScore())))
                 .toList();
     }
 
@@ -70,8 +76,11 @@ public class LocalRerankService implements RerankService {
         if (item.chunkIndex() != null && item.chunkIndex() <= 2) {
             score += 0.03;
         }
-        return Math.min(1, score);
+        return score;
     }
+
+    /** 内部排序分与对外展示分分离；不新增检索阈值或扩大候选数量。 */
+    private record RankedChunk(RagSearchItemVO item, double rawScore) {}
 
     /**
      * 处理 withScore 方法对应的业务逻辑。
