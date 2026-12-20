@@ -70,6 +70,9 @@ public class RagServiceImpl implements RagService {
     // 小上下文模型可限制普通证据的总字符；0 保留原行为，不改变固定资料预算或检索 Top-K。
     @Value("${rag.ordinary-context-max-chars:0}")
     private int ordinaryContextMaxChars;
+    // 只对照普通证据表达：默认关闭，固定资料和既有召回路径均不受此实验开关影响。
+    @Value("${rag.sentence-evidence-enabled:false}")
+    private boolean sentenceEvidenceEnabled;
 
     @Override
     /**
@@ -121,7 +124,7 @@ public class RagServiceImpl implements RagService {
     public RagAnswerVO ask(RagAskRequest request, List<ChatHistoryMessage> history) {
         var searchRequest = new RagSearchRequest(request.knowledgeBaseId(), request.question(), ragProperties.maxContextChunks(), ragProperties.minScore());
         List<RagSearchItemVO> chunks = retrieve(searchRequest, "ASK").chunks();
-        RagContext context = buildContext(request.knowledgeBaseId(), chunks);
+        RagContext context = buildContext(request.knowledgeBaseId(), request.question(), chunks);
         traceContext(searchRequest, "ASK", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
         String answer = answerWithSelectedModel(prompt, context);
@@ -135,7 +138,7 @@ public class RagServiceImpl implements RagService {
     public RagStreamResult askStream(RagAskRequest request, List<ChatHistoryMessage> history, Consumer<String> tokenConsumer) {
         var searchRequest = new RagSearchRequest(request.knowledgeBaseId(), request.question(), ragProperties.maxContextChunks(), ragProperties.minScore());
         List<RagSearchItemVO> chunks = retrieve(searchRequest, "SSE").chunks();
-        RagContext context = buildContext(request.knowledgeBaseId(), chunks);
+        RagContext context = buildContext(request.knowledgeBaseId(), request.question(), chunks);
         traceContext(searchRequest, "SSE", chunks, context);
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
         // SSE 增量照常转发，仅保留极短前缀供流结束时筛除明确弃答的引用。
@@ -215,6 +218,14 @@ public class RagServiceImpl implements RagService {
         trace(request, path, "adjacent", ctx.retrievedContext().stream()
                 .filter(item -> !ids.contains(item.chunkId())).toList(), "");
         trace(request, path, "context", ctx.allChunks(), "");
+        if (sentenceEvidenceEnabled) {
+            // 只记录切片内偏移，不写入制度正文或伪造原 PDF 页码。
+            var ranges = ctx.sourceRanges().stream().map(range -> range.chunkId() + ":"
+                    + range.utf16Start() + ":" + range.utf16End()).toList();
+            trace(request, path, "sentence_evidence", ctx.retrievedContext(),
+                    "utf16ChunkRanges=" + ranges + ",ordinaryChars=" + ctx.retrievedContext().stream()
+                            .map(RagSearchItemVO::content).mapToInt(value -> value == null ? 0 : value.length()).sum());
+        }
     }
 
     /**
@@ -262,7 +273,7 @@ public class RagServiceImpl implements RagService {
     /**
      * 构建最终喂给模型的上下文，固定约束优先于普通召回内容。
      */
-    private RagContext buildContext(Long knowledgeBaseId, List<RagSearchItemVO> retrievedContext) {
+    private RagContext buildContext(Long knowledgeBaseId, String question, List<RagSearchItemVO> retrievedContext) {
         List<RagSearchItemVO> systemConstraints = fixedContext(knowledgeBaseId, "SYSTEM", ragProperties.systemConstraintMaxChunks());
         List<RagSearchItemVO> pinnedContext = fixedContext(knowledgeBaseId, "PINNED", ragProperties.pinnedMaxChunks());
         Set<Long> fixedChunkIds = new LinkedHashSet<>();
@@ -274,12 +285,16 @@ public class RagServiceImpl implements RagService {
                 .filter(item -> !fixedChunkIds.contains(item.chunkId()))
                 .toList();
         var directIds = retrievedContext.stream().map(RagSearchItemVO::chunkId).collect(Collectors.toSet());
-        List<RagSearchItemVO> normalContext = budgetOrdinaryContext(ordinary, directIds, ordinaryContextMaxChars);
+        List<RagSearchItemVO> budgeted = budgetOrdinaryContext(ordinary, directIds, ordinaryContextMaxChars);
+        var evidence = sentenceEvidenceEnabled
+                ? SentenceEvidenceSelector.select(question, budgeted)
+                : new SentenceEvidenceSelector.Selection(budgeted, List.of());
+        List<RagSearchItemVO> normalContext = evidence.items();
         List<RagSearchItemVO> allChunks = dedupe(systemConstraints, pinnedContext, normalContext);
         // 系统约束只限制模型行为，不代表当前问题找到了可引用资料；
         // 只有固定资料或普通检索资料命中时，才向前端返回 citations。
         boolean hasAnswerContext = !pinnedContext.isEmpty() || !normalContext.isEmpty();
-        return new RagContext(systemConstraints, pinnedContext, normalContext, allChunks, hasAnswerContext);
+        return new RagContext(systemConstraints, pinnedContext, normalContext, allChunks, hasAnswerContext, evidence.sourceRanges());
     }
 
     /**
@@ -522,7 +537,8 @@ public class RagServiceImpl implements RagService {
             List<RagSearchItemVO> pinnedContext,
             List<RagSearchItemVO> retrievedContext,
             List<RagSearchItemVO> allChunks,
-            boolean hasAnswerContext
+            boolean hasAnswerContext,
+            List<SentenceEvidenceSelector.SourceRange> sourceRanges
     ) {
     }
 }

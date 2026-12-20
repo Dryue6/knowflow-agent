@@ -100,6 +100,7 @@ rag:
   min-score: ${RAG_MIN_SCORE:0.8}
   max-context-chunks: ${RAG_MAX_CONTEXT_CHUNKS:6}
   ordinary-context-max-chars: ${RAG_ORDINARY_CONTEXT_MAX_CHARS:0}
+  sentence-evidence-enabled: ${RAG_SENTENCE_EVIDENCE_ENABLED:false}
   max-history-messages: ${RAG_MAX_HISTORY_MESSAGES:8}
   system-constraint-max-chunks: ${RAG_SYSTEM_CONSTRAINT_MAX_CHUNKS:12}
   pinned-max-chunks: ${RAG_PINNED_MAX_CHUNKS:8}
