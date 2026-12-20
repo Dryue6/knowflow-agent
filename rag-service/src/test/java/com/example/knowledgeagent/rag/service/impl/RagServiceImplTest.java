@@ -19,6 +19,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -75,6 +76,20 @@ class RagServiceImplTest {
     void groundedNegativeStatementsKeepTheirSources() {
         assertThat(RagServiceImpl.isExplicitAbstention("依据制度，不得用答记者问替代公告。")).isFalse();
         assertThat(RagServiceImpl.isExplicitAbstention("财务部可以退回。当前知识库中没有找到其他依据。")).isFalse();
+    }
+
+    /** 预算紧张时，位于前面的邻片不可挤掉完整的直接证据。 */
+    @Test
+    void ordinaryBudgetPrioritizesCompleteDirectChunks() {
+        var preceding = new RagSearchItemVO(1L, "制度", 1L, 0, "相邻内容较长", 0.6);
+        var directA = new RagSearchItemVO(1L, "制度", 2L, 1, "直接命中甲", 0.9);
+        var directB = new RagSearchItemVO(1L, "制度", 3L, 2, "直接命中乙", 0.8);
+        var all = List.of(preceding, directA, directB);
+
+        assertThat(RagServiceImpl.budgetOrdinaryContext(all, Set.of(2L, 3L), 10))
+                .containsExactly(directA, directB);
+        assertThat(RagServiceImpl.budgetOrdinaryContext(all, Set.of(2L, 3L), 1)).containsExactly(directA);
+        assertThat(RagServiceImpl.budgetOrdinaryContext(all, Set.of(2L, 3L), 0)).containsExactlyElementsOf(all);
     }
 
     private static QueryRewriteService queryRewriteService(RagProperties properties) {

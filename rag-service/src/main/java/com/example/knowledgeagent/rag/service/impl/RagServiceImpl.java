@@ -67,6 +67,9 @@ public class RagServiceImpl implements RagService {
     // 仅实验环境显式开启，避免日常记录候选信息；只输出编号、阶段和数值，不输出原文。
     @Value("${rag.evidence-trace:false}")
     private boolean evidenceTrace;
+    // 小上下文模型可限制普通证据的总字符；0 保留原行为，不改变固定资料预算或检索 Top-K。
+    @Value("${rag.ordinary-context-max-chars:0}")
+    private int ordinaryContextMaxChars;
 
     @Override
     /**
@@ -267,14 +270,50 @@ public class RagServiceImpl implements RagService {
         pinnedContext.forEach(item -> fixedChunkIds.add(item.chunkId()));
         // 普通召回中如果已经包含系统约束或固定资料，需要去重，避免模型上下文重复放大同一段内容。
         List<RagSearchItemVO> expandedRetrievedContext = expandRetrievedContext(knowledgeBaseId, retrievedContext);
-        List<RagSearchItemVO> normalContext = expandedRetrievedContext.stream()
+        List<RagSearchItemVO> ordinary = expandedRetrievedContext.stream()
                 .filter(item -> !fixedChunkIds.contains(item.chunkId()))
                 .toList();
+        var directIds = retrievedContext.stream().map(RagSearchItemVO::chunkId).collect(Collectors.toSet());
+        List<RagSearchItemVO> normalContext = budgetOrdinaryContext(ordinary, directIds, ordinaryContextMaxChars);
         List<RagSearchItemVO> allChunks = dedupe(systemConstraints, pinnedContext, normalContext);
         // 系统约束只限制模型行为，不代表当前问题找到了可引用资料；
         // 只有固定资料或普通检索资料命中时，才向前端返回 citations。
         boolean hasAnswerContext = !pinnedContext.isEmpty() || !normalContext.isEmpty();
         return new RagContext(systemConstraints, pinnedContext, normalContext, allChunks, hasAnswerContext);
+    }
+
+    /**
+     * 先给直接命中留容量，再补邻片，最后保持原有编排顺序。
+     * 不截断切片正文；若第一条直接证据自身超限，保留它作为软上限例外。
+     * 这个字符预算不是模型的 token 级上限，也不作用于 SYSTEM、PINNED 或聊天历史。
+     */
+    static List<RagSearchItemVO> budgetOrdinaryContext(List<RagSearchItemVO> ordinary, Set<Long> directIds, int cap) {
+        if (cap <= 0 || ordinary.isEmpty()) {
+            return ordinary;
+        }
+        var keep = new LinkedHashSet<Long>();
+        long used = 0;
+        for (var item : ordinary) {
+            if (!directIds.contains(item.chunkId())) {
+                continue;
+            }
+            int size = item.content() == null ? 0 : item.content().length();
+            if (keep.isEmpty() || used + size <= cap) {
+                keep.add(item.chunkId());
+                used += size;
+            }
+        }
+        for (var item : ordinary) {
+            if (directIds.contains(item.chunkId())) {
+                continue;
+            }
+            int size = item.content() == null ? 0 : item.content().length();
+            if (used + size <= cap) {
+                keep.add(item.chunkId());
+                used += size;
+            }
+        }
+        return ordinary.stream().filter(item -> keep.contains(item.chunkId())).toList();
     }
 
     /**
