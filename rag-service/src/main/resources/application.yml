@@ -103,6 +103,7 @@ rag:
   sentence-evidence-enabled: ${RAG_SENTENCE_EVIDENCE_ENABLED:false}
   article-evidence-mode: ${RAG_ARTICLE_EVIDENCE_MODE:off}
   grounded-enabled: ${RAG_GROUNDED_ENABLED:false}
+  server-evidence-enabled: ${RAG_SERVER_EVIDENCE_ENABLED:false}
   grounded-audit-dir: ${RAG_GROUNDED_AUDIT_DIR:}
   grounded-baseline-measure: ${RAG_GROUNDED_BASELINE_MEASURE:false}
   max-history-messages: ${RAG_MAX_HISTORY_MESSAGES:8}

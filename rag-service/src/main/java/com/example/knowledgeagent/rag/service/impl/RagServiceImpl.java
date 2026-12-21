@@ -39,6 +39,8 @@ import java.nio.file.attribute.PosixFilePermissions;
 import java.util.ArrayList;
 import java.util.UUID;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Objects;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -85,6 +87,9 @@ public class RagServiceImpl implements RagService {
     private String articleEvidenceMode;
     @Value("${rag.grounded-enabled:false}")
     private boolean groundedEnabled;
+    // Phase 1.5 仅做证据直出；默认关闭，不修改现有检索或模型行为。
+    @Value("${rag.server-evidence-enabled:false}")
+    private boolean serverEvidenceEnabled;
     @Value("${rag.grounded-audit-dir:}")
     private String groundedAuditDir;
     @Value("${rag.grounded-baseline-measure:false}")
@@ -144,6 +149,10 @@ public class RagServiceImpl implements RagService {
         List<RagSearchItemVO> chunks = retrieve(searchRequest, "ASK").chunks();
         RagContext context = buildContext(request.knowledgeBaseId(), request.question(), chunks);
         traceContext(searchRequest, "ASK", chunks, context);
+        if (useServerEvidence(context, history, request.question())) {
+            var selected = extractSourceEvidence(searchRequest, context, "ASK");
+            return new RagAnswerVO(selected.answer(), selected.citations());
+        }
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
         if (useGrounded(context, history, request.question())) {
             var output = grounded(request, context, "ASK");
@@ -169,6 +178,11 @@ public class RagServiceImpl implements RagService {
         List<RagSearchItemVO> chunks = retrieve(searchRequest, "SSE").chunks();
         RagContext context = buildContext(request.knowledgeBaseId(), request.question(), chunks);
         traceContext(searchRequest, "SSE", chunks, context);
+        if (useServerEvidence(context, history, request.question())) {
+            var selected = extractSourceEvidence(searchRequest, context, "SSE");
+            tokenConsumer.accept(selected.answer());
+            return new RagStreamResult(selected.citations());
+        }
         String prompt = promptBuilder.build(request.question(), history, context.systemConstraints(), context.pinnedContext(), context.retrievedContext());
         if (useGrounded(context, history, request.question())) {
             var output = grounded(request, context, "SSE");
@@ -187,6 +201,70 @@ public class RagServiceImpl implements RagService {
         });
         return new RagStreamResult(buildAnswerCitations(context, answerPrefix.toString()));
     }
+
+    /** 仅普通整块候选的新会话参与；真实历史、固定资料和旧实验保持原有路径。 */
+    private boolean useServerEvidence(RagContext context, List<ChatHistoryMessage> history, String question) {
+        return serverEvidenceEnabled && !groundedEnabled && hasNoEarlierExchange(history, question)
+                && context.systemConstraints().isEmpty() && context.pinnedContext().isEmpty()
+                && !sentenceEvidenceEnabled && !"article".equals(articleEvidenceMode) && !"coverage".equals(articleEvidenceMode);
+    }
+
+    /**
+     * 只发布原样核对过的普通候选范围。保留按子问的模糊与缺证据结果，
+     * 不调用模型，不将切片内位置伪装为 PDF 页码。
+     */
+    private ExtractedEvidence extractSourceEvidence(RagSearchRequest request, RagContext context, String entry) {
+        var candidates = context.retrievedContext();
+        var source = candidates.stream().collect(Collectors.toMap(RagSearchItemVO::chunkId, x -> x, (x, y) -> x));
+        var selected = ServerEvidenceSelector.select(request.query(), candidates);
+        var rangesByChunk = new LinkedHashMap<Long, List<ServerEvidenceSelector.Span>>();
+        List<String> details = new ArrayList<>();
+        List<String> answer = new ArrayList<>();
+        for (int i = 0; i < selected.items().size(); i++) {
+            var item = selected.items().get(i);
+            var accepted = item.state() == ServerEvidenceSelector.State.SUPPORTED ? item.spans().stream()
+                    .filter(span -> exactOrigin(span, source.get(span.chunkId()))).toList() : List.<ServerEvidenceSelector.Span>of();
+            String state;
+            String text;
+            if (!accepted.isEmpty()) {
+                state = "SUPPORTED";
+                text = accepted.stream().map(ServerEvidenceSelector.Span::text).distinct().collect(Collectors.joining("\n\n"));
+                for (var span : accepted) rangesByChunk.computeIfAbsent(span.chunkId(), ignored -> new ArrayList<>()).add(span);
+            } else if (item.state() == ServerEvidenceSelector.State.AMBIGUOUS) {
+                state = "AMBIGUOUS";
+                text = "这一项的证据有歧义，暂不引用。";
+            } else {
+                state = "NONE";
+                text = "这一项未找到可靠依据。";
+            }
+            details.add((i+1) + ":" + state + ":" + accepted.stream()
+                    .map(span -> span.chunkId() + ":" + span.start() + ":" + span.end()).collect(Collectors.joining("|")));
+            answer.add((selected.items().size() > 1 ? (i+1) + ". " : "") + text);
+        }
+        List<CitationVO> citations = new ArrayList<>();
+        for (var entryByChunk : rangesByChunk.entrySet()) {
+            var parent = source.get(entryByChunk.getKey());
+            var spans = entryByChunk.getValue().stream().distinct().toList();
+            var preview = spans.stream().map(ServerEvidenceSelector.Span::text).collect(Collectors.joining(" / "));
+            var ranges = spans.stream().map(span -> "[" + span.start() + "," + span.end() + ")").collect(Collectors.joining(", "));
+            citations.add(new CitationVO(parent.documentId(), parent.documentName(), parent.chunkId(), parent.chunkIndex(),
+                    preview(preview), parent.score(), null, null, null, "切片内 UTF-16 " + ranges));
+        }
+        trace(request, entry, "server_evidence", candidates,
+                "modelCalls=0,items=" + String.join(";", details));
+        String body = citations.isEmpty() && details.stream().noneMatch(x -> x.contains(":AMBIGUOUS:"))
+                ? RagGroundedSubanswers.NO_EVIDENCE : String.join("\n\n", answer);
+        return new ExtractedEvidence(body, citations);
+    }
+
+    /** 防止开发阶段偏移或关联错误：只认同一个候选的真实连续原文。 */
+    private static boolean exactOrigin(ServerEvidenceSelector.Span span, RagSearchItemVO parent) {
+        return parent != null && Objects.equals(span.documentId(), parent.documentId()) && parent.content() != null
+                && span.start() >= 0 && span.end() > span.start() && span.end() <= parent.content().length()
+                && parent.content().substring(span.start(), span.end()).equals(span.text());
+    }
+
+    private record ExtractedEvidence(String answer, List<CitationVO> citations) {}
 
     /** 仅用于无历史、无固定资料的新会话；否则完整保留原 Prompt 与行为。 */
     private boolean useGrounded(RagContext context, List<ChatHistoryMessage> history, String question) {
