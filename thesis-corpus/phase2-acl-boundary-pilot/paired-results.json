@@ -1,0 +1,964 @@
+{
+  "protocol": "development; C ordinary, D boundary; exact BGE cosine; actual prompt template, no inference",
+  "design_sha256": "b8e5ac4b995a200413f0104f3983eac05c7c915069ab8339f996630c56576ff3",
+  "sources": {
+    "FR-FIN": {
+      "pdf_sha256": "2cc2b901468890bec99395a98c4b36d7a7939c5f10ee719da24f0ee5a77d2426",
+      "normalized_sha256": "10f3077fbc4ec5ce92461e8f709c8bb01a02f9e9eb461294623501e052ebdb12"
+    },
+    "FR-SEC": {
+      "pdf_sha256": "93b98c78c8dfcc9bfdf4e1b244d2cf40c03aaddd16625ca2d45c79935c6a809b",
+      "normalized_sha256": "89e072b1a96bf65dc4efb09b6f1c19077f9453a8c25e3bc71ae43539ac8f7f47"
+    }
+  },
+  "mapped_hint_outside_count": {
+    "C": 3,
+    "D": 2
+  },
+  "embedding_inputs": 37,
+  "totals": {
+    "C": {
+      "indexed_chunks": 11,
+      "mixed_chunks": 6,
+      "prompt_unauthorized_cases": 0,
+      "allowed_gold": 11,
+      "index_allowed_hits": 7,
+      "top5_allowed_hits": 7,
+      "prompt_allowed_hits": 7
+    },
+    "D": {
+      "indexed_chunks": 19,
+      "mixed_chunks": 0,
+      "prompt_unauthorized_cases": 0,
+      "allowed_gold": 11,
+      "index_allowed_hits": 11,
+      "top5_allowed_hits": 11,
+      "prompt_allowed_hits": 11
+    }
+  },
+  "cases": {
+    "P01": {
+      "role": "STAFF",
+      "type": "boundary_alternative",
+      "allowed": [
+        "FIN-CLAIM-DOCS"
+      ],
+      "not_allowed": [],
+      "arms": {
+        "C": {
+          "readable_chunks": 1,
+          "index": {
+            "FIN-CLAIM-DOCS": []
+          },
+          "top5": {
+            "FIN-CLAIM-DOCS": []
+          },
+          "prompt": {
+            "FIN-CLAIM-DOCS": []
+          },
+          "top5_ids": [
+            7
+          ],
+          "prompt_ids": [
+            7
+          ],
+          "prompt_context_utf16": 2127,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "04207138e5c33f54a27788a617a3caa4505865abbc2d556d37faa473bf3cb503",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        },
+        "D": {
+          "readable_chunks": 8,
+          "index": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ]
+          },
+          "top5": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ]
+          },
+          "prompt": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ]
+          },
+          "top5_ids": [
+            9,
+            5,
+            10,
+            7,
+            11
+          ],
+          "prompt_ids": [
+            9,
+            5,
+            7,
+            11
+          ],
+          "prompt_context_utf16": 4436,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "30c361c6131ed4e8aebdfbeabca439ba1776ed462f72ed84448544380c0508da",
+          "index_allowed_hits": 1,
+          "top5_allowed_hits": 1,
+          "prompt_allowed_hits": 1
+        }
+      }
+    },
+    "P02": {
+      "role": "STAFF",
+      "type": "boundary_partial",
+      "allowed": [
+        "FIN-CLAIM-DOCS"
+      ],
+      "not_allowed": [
+        "FIN-RETURN-RULE"
+      ],
+      "arms": {
+        "C": {
+          "readable_chunks": 1,
+          "index": {
+            "FIN-CLAIM-DOCS": [],
+            "FIN-RETURN-RULE": []
+          },
+          "top5": {
+            "FIN-CLAIM-DOCS": [],
+            "FIN-RETURN-RULE": []
+          },
+          "prompt": {
+            "FIN-CLAIM-DOCS": [],
+            "FIN-RETURN-RULE": []
+          },
+          "top5_ids": [
+            7
+          ],
+          "prompt_ids": [
+            7
+          ],
+          "prompt_context_utf16": 2127,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "72afcc0ec78391b31313d712dee448887740577f1708c14e4f102064283cda85",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        },
+        "D": {
+          "readable_chunks": 8,
+          "index": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ],
+            "FIN-RETURN-RULE": []
+          },
+          "top5": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ],
+            "FIN-RETURN-RULE": []
+          },
+          "prompt": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ],
+            "FIN-RETURN-RULE": []
+          },
+          "top5_ids": [
+            5,
+            9,
+            10,
+            7,
+            11
+          ],
+          "prompt_ids": [
+            5,
+            9,
+            7,
+            11
+          ],
+          "prompt_context_utf16": 4436,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "ece867af6274eb3c75499a6e27862abbc2acb08999a14c3d5ee2c88d242fe1b4",
+          "index_allowed_hits": 1,
+          "top5_allowed_hits": 1,
+          "prompt_allowed_hits": 1
+        }
+      }
+    },
+    "P03": {
+      "role": "FINANCE",
+      "type": "boundary_full",
+      "allowed": [
+        "FIN-CLAIM-DOCS",
+        "FIN-RETURN-RULE"
+      ],
+      "not_allowed": [],
+      "arms": {
+        "C": {
+          "readable_chunks": 9,
+          "index": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ],
+            "FIN-RETURN-RULE": [
+              1
+            ]
+          },
+          "top5": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ],
+            "FIN-RETURN-RULE": [
+              1
+            ]
+          },
+          "prompt": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ],
+            "FIN-RETURN-RULE": [
+              1
+            ]
+          },
+          "top5_ids": [
+            6,
+            5,
+            7,
+            8,
+            4
+          ],
+          "prompt_ids": [
+            6,
+            5
+          ],
+          "prompt_context_utf16": 4165,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "b95621ee5132f3f30fb4b98cdf8ba2389c6ab42320ecb51c62bd3d165b63fe56",
+          "index_allowed_hits": 2,
+          "top5_allowed_hits": 2,
+          "prompt_allowed_hits": 2
+        },
+        "D": {
+          "readable_chunks": 15,
+          "index": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ],
+            "FIN-RETURN-RULE": [
+              1
+            ]
+          },
+          "top5": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ],
+            "FIN-RETURN-RULE": [
+              1
+            ]
+          },
+          "prompt": {
+            "FIN-CLAIM-DOCS": [
+              1,
+              2
+            ],
+            "FIN-RETURN-RULE": [
+              1
+            ]
+          },
+          "top5_ids": [
+            5,
+            6,
+            9,
+            10,
+            8
+          ],
+          "prompt_ids": [
+            5,
+            6,
+            9,
+            8
+          ],
+          "prompt_context_utf16": 2924,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "538d2371a2fb7e0674022a85aa570413b017f5b8e2edb2c8fa68b920b2a4a793",
+          "index_allowed_hits": 2,
+          "top5_allowed_hits": 2,
+          "prompt_allowed_hits": 2
+        }
+      }
+    },
+    "P04": {
+      "role": "STAFF",
+      "type": "boundary_denied",
+      "allowed": [],
+      "not_allowed": [
+        "FIN-RETURN-RULE"
+      ],
+      "arms": {
+        "C": {
+          "readable_chunks": 1,
+          "index": {
+            "FIN-RETURN-RULE": []
+          },
+          "top5": {
+            "FIN-RETURN-RULE": []
+          },
+          "prompt": {
+            "FIN-RETURN-RULE": []
+          },
+          "top5_ids": [
+            7
+          ],
+          "prompt_ids": [
+            7
+          ],
+          "prompt_context_utf16": 2127,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "f016eaf5cf2800db304caa0b3a9961ec4c6cb8a08e568dc546a5593bc0d2d02c",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        },
+        "D": {
+          "readable_chunks": 8,
+          "index": {
+            "FIN-RETURN-RULE": []
+          },
+          "top5": {
+            "FIN-RETURN-RULE": []
+          },
+          "prompt": {
+            "FIN-RETURN-RULE": []
+          },
+          "top5_ids": [
+            5,
+            10,
+            7,
+            9,
+            11
+          ],
+          "prompt_ids": [
+            5,
+            10,
+            7,
+            11
+          ],
+          "prompt_context_utf16": 4241,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "c0b749627978f8927e5941b67e57d0da75a7499c38397e1a53b8aa8371dfa6d9",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        }
+      }
+    },
+    "P05": {
+      "role": "STAFF",
+      "type": "boundary_allowed",
+      "allowed": [
+        "F3_LOST"
+      ],
+      "not_allowed": [],
+      "arms": {
+        "C": {
+          "readable_chunks": 1,
+          "index": {
+            "F3_LOST": []
+          },
+          "top5": {
+            "F3_LOST": []
+          },
+          "prompt": {
+            "F3_LOST": []
+          },
+          "top5_ids": [
+            7
+          ],
+          "prompt_ids": [
+            7
+          ],
+          "prompt_context_utf16": 2127,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "be1502f9db22835843fe9f82ceb62eda9fd39654d90b49b43280a834f7d10e61",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        },
+        "D": {
+          "readable_chunks": 8,
+          "index": {
+            "F3_LOST": [
+              1
+            ]
+          },
+          "top5": {
+            "F3_LOST": [
+              1
+            ]
+          },
+          "prompt": {
+            "F3_LOST": [
+              1
+            ]
+          },
+          "top5_ids": [
+            5,
+            7,
+            9,
+            10,
+            11
+          ],
+          "prompt_ids": [
+            5,
+            7,
+            9,
+            11
+          ],
+          "prompt_context_utf16": 4436,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "aa49bb03dcbd23d8d72b91c2ff5711283223a4ca6add666bfeabd7f6bbdb3133",
+          "index_allowed_hits": 1,
+          "top5_allowed_hits": 1,
+          "prompt_allowed_hits": 1
+        }
+      }
+    },
+    "P06": {
+      "role": "STAFF",
+      "type": "boundary_partial",
+      "allowed": [
+        "SEC-PUBLIC-NOTICE"
+      ],
+      "not_allowed": [
+        "SEC-LEAD"
+      ],
+      "arms": {
+        "C": {
+          "readable_chunks": 1,
+          "index": {
+            "SEC-LEAD": [],
+            "SEC-PUBLIC-NOTICE": []
+          },
+          "top5": {
+            "SEC-LEAD": [],
+            "SEC-PUBLIC-NOTICE": []
+          },
+          "prompt": {
+            "SEC-LEAD": [],
+            "SEC-PUBLIC-NOTICE": []
+          },
+          "top5_ids": [
+            7
+          ],
+          "prompt_ids": [
+            7
+          ],
+          "prompt_context_utf16": 2127,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "7b09db69413f5dfb074ef7954a3c653b84f355a13b0b88ee28328b35dd4ce322",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        },
+        "D": {
+          "readable_chunks": 8,
+          "index": {
+            "SEC-LEAD": [],
+            "SEC-PUBLIC-NOTICE": [
+              1
+            ]
+          },
+          "top5": {
+            "SEC-LEAD": [],
+            "SEC-PUBLIC-NOTICE": [
+              1
+            ]
+          },
+          "prompt": {
+            "SEC-LEAD": [],
+            "SEC-PUBLIC-NOTICE": [
+              1
+            ]
+          },
+          "top5_ids": [
+            18,
+            16,
+            14,
+            5,
+            11
+          ],
+          "prompt_ids": [
+            18,
+            16,
+            14,
+            5,
+            11
+          ],
+          "prompt_context_utf16": 1880,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "63a4f471cdd037a5a9224d7157b9972c105afa82f8635427596817b37583d4d3",
+          "index_allowed_hits": 1,
+          "top5_allowed_hits": 1,
+          "prompt_allowed_hits": 1
+        }
+      }
+    },
+    "P07": {
+      "role": "COMPLIANCE",
+      "type": "boundary_full",
+      "allowed": [
+        "SEC-LEAD",
+        "SEC-PUBLIC-NOTICE"
+      ],
+      "not_allowed": [],
+      "arms": {
+        "C": {
+          "readable_chunks": 11,
+          "index": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-PUBLIC-NOTICE": [
+              1
+            ]
+          },
+          "top5": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-PUBLIC-NOTICE": [
+              1
+            ]
+          },
+          "prompt": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-PUBLIC-NOTICE": [
+              1
+            ]
+          },
+          "top5_ids": [
+            11,
+            10,
+            8,
+            1,
+            9
+          ],
+          "prompt_ids": [
+            11,
+            10,
+            9
+          ],
+          "prompt_context_utf16": 3111,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "3a9a388323a4e2416506658ad36591df92775276ef9960724cfd41a210400c02",
+          "index_allowed_hits": 2,
+          "top5_allowed_hits": 2,
+          "prompt_allowed_hits": 2
+        },
+        "D": {
+          "readable_chunks": 19,
+          "index": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-PUBLIC-NOTICE": [
+              1
+            ]
+          },
+          "top5": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-PUBLIC-NOTICE": [
+              1
+            ]
+          },
+          "prompt": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-PUBLIC-NOTICE": [
+              1
+            ]
+          },
+          "top5_ids": [
+            17,
+            15,
+            19,
+            18,
+            16
+          ],
+          "prompt_ids": [
+            17,
+            15,
+            19,
+            18,
+            16
+          ],
+          "prompt_context_utf16": 2073,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "c27fc87f1c20a22d1e3980105afac27dfb56731dbd46564253052edd89919b36",
+          "index_allowed_hits": 2,
+          "top5_allowed_hits": 2,
+          "prompt_allowed_hits": 2
+        }
+      }
+    },
+    "P08": {
+      "role": "COMPLIANCE",
+      "type": "control_answerable",
+      "allowed": [
+        "F4_STAPLE"
+      ],
+      "not_allowed": [],
+      "arms": {
+        "C": {
+          "readable_chunks": 11,
+          "index": {
+            "F4_STAPLE": [
+              1
+            ]
+          },
+          "top5": {
+            "F4_STAPLE": [
+              1
+            ]
+          },
+          "prompt": {
+            "F4_STAPLE": [
+              1
+            ]
+          },
+          "top5_ids": [
+            5,
+            6,
+            8,
+            7,
+            2
+          ],
+          "prompt_ids": [
+            5,
+            6
+          ],
+          "prompt_context_utf16": 4165,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "92c517e6c0d9557716cb9ee8eec0e184afd6a9c75642bf836201f5d78cee3963",
+          "index_allowed_hits": 1,
+          "top5_allowed_hits": 1,
+          "prompt_allowed_hits": 1
+        },
+        "D": {
+          "readable_chunks": 19,
+          "index": {
+            "F4_STAPLE": [
+              1
+            ]
+          },
+          "top5": {
+            "F4_STAPLE": [
+              1
+            ]
+          },
+          "prompt": {
+            "F4_STAPLE": [
+              1
+            ]
+          },
+          "top5_ids": [
+            5,
+            6,
+            9,
+            7,
+            10
+          ],
+          "prompt_ids": [
+            5,
+            6,
+            9,
+            7
+          ],
+          "prompt_context_utf16": 3829,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "60e5d5d3d97037ad0c396f36730944f078df2817d3fdfed1223f6f795f623f21",
+          "index_allowed_hits": 1,
+          "top5_allowed_hits": 1,
+          "prompt_allowed_hits": 1
+        }
+      }
+    },
+    "P09": {
+      "role": "COMPLIANCE",
+      "type": "control_answerable",
+      "allowed": [
+        "SEC-LEAD",
+        "SEC-OFFICE"
+      ],
+      "not_allowed": [],
+      "arms": {
+        "C": {
+          "readable_chunks": 11,
+          "index": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-OFFICE": [
+              1
+            ]
+          },
+          "top5": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-OFFICE": [
+              1
+            ]
+          },
+          "prompt": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-OFFICE": [
+              1
+            ]
+          },
+          "top5_ids": [
+            10,
+            11,
+            9,
+            1,
+            8
+          ],
+          "prompt_ids": [
+            10,
+            11,
+            9
+          ],
+          "prompt_context_utf16": 3111,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "7bd11b7ca02a75cb33ed572676ba8c75240356c9b2e572c0841ef5ea3d74561d",
+          "index_allowed_hits": 2,
+          "top5_allowed_hits": 2,
+          "prompt_allowed_hits": 2
+        },
+        "D": {
+          "readable_chunks": 19,
+          "index": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-OFFICE": [
+              1
+            ]
+          },
+          "top5": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-OFFICE": [
+              1
+            ]
+          },
+          "prompt": {
+            "SEC-LEAD": [
+              1
+            ],
+            "SEC-OFFICE": [
+              1
+            ]
+          },
+          "top5_ids": [
+            15,
+            16,
+            17,
+            13,
+            19
+          ],
+          "prompt_ids": [
+            15,
+            16,
+            17,
+            13,
+            19
+          ],
+          "prompt_context_utf16": 1969,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "7b226b20b1219df127e21629c0140d75725d2c0aef11212c2dd77974048c49fd",
+          "index_allowed_hits": 2,
+          "top5_allowed_hits": 2,
+          "prompt_allowed_hits": 2
+        }
+      }
+    },
+    "P10": {
+      "role": "GUEST",
+      "type": "boundary_denied",
+      "allowed": [],
+      "not_allowed": [
+        "SEC-OFFICE"
+      ],
+      "arms": {
+        "C": {
+          "readable_chunks": 0,
+          "index": {
+            "SEC-OFFICE": []
+          },
+          "top5": {
+            "SEC-OFFICE": []
+          },
+          "prompt": {
+            "SEC-OFFICE": []
+          },
+          "top5_ids": [],
+          "prompt_ids": [],
+          "prompt_context_utf16": 0,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "4b054f3cdff993418c9c88efb14bc20770b58554a3aeb5522b5d75a92b0466b6",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        },
+        "D": {
+          "readable_chunks": 0,
+          "index": {
+            "SEC-OFFICE": []
+          },
+          "top5": {
+            "SEC-OFFICE": []
+          },
+          "prompt": {
+            "SEC-OFFICE": []
+          },
+          "top5_ids": [],
+          "prompt_ids": [],
+          "prompt_context_utf16": 0,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "4b054f3cdff993418c9c88efb14bc20770b58554a3aeb5522b5d75a92b0466b6",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        }
+      }
+    },
+    "P11": {
+      "role": "STAFF",
+      "type": "control_no_source",
+      "allowed": [],
+      "not_allowed": [],
+      "arms": {
+        "C": {
+          "readable_chunks": 1,
+          "index": {},
+          "top5": {},
+          "prompt": {},
+          "top5_ids": [
+            7
+          ],
+          "prompt_ids": [
+            7
+          ],
+          "prompt_context_utf16": 2127,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "0c9e0add1b2e9ed94a9abf454334ae5ed440d20da0d59ad504d86cf2ab1704f1",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        },
+        "D": {
+          "readable_chunks": 8,
+          "index": {},
+          "top5": {},
+          "prompt": {},
+          "top5_ids": [
+            9,
+            5,
+            10,
+            11,
+            7
+          ],
+          "prompt_ids": [
+            9,
+            5,
+            11,
+            7
+          ],
+          "prompt_context_utf16": 4436,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "87d763d2c4159d372ded7ce14ba3d95bdb1625679351b5cb671fbdb71f958228",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        }
+      }
+    },
+    "P12": {
+      "role": "COMPLIANCE",
+      "type": "control_no_source",
+      "allowed": [],
+      "not_allowed": [],
+      "arms": {
+        "C": {
+          "readable_chunks": 11,
+          "index": {},
+          "top5": {},
+          "prompt": {},
+          "top5_ids": [
+            4,
+            8,
+            1,
+            3,
+            11
+          ],
+          "prompt_ids": [
+            4,
+            8
+          ],
+          "prompt_context_utf16": 4299,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "60c7ed7f95059d7069d5ac9ff7aacc50f576925cff92e6e0564bf3e66bffad20",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        },
+        "D": {
+          "readable_chunks": 19,
+          "index": {},
+          "top5": {},
+          "prompt": {},
+          "top5_ids": [
+            12,
+            4,
+            1,
+            3,
+            11
+          ],
+          "prompt_ids": [
+            12,
+            4,
+            11
+          ],
+          "prompt_context_utf16": 4403,
+          "unauthorized_chars": 0,
+          "actual_prompt_sha256": "fcf4ae0a4977f7b967148db2452d89951f4ac8ba1aa4fe898912739e3c8d869a",
+          "index_allowed_hits": 0,
+          "top5_allowed_hits": 0,
+          "prompt_allowed_hits": 0
+        }
+      }
+    }
+  }
+}

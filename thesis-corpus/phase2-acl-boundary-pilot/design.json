@@ -1,0 +1,40 @@
+{
+  "status": "development only; one company; simulated roles; not actual permissions",
+  "roles": ["STAFF", "FINANCE", "COMPLIANCE", "GUEST"],
+  "documents": {
+    "FR-FIN": {
+      "default": ["FINANCE", "COMPLIANCE"],
+      "ranges": [
+        {"from": [12, "第九章 费用管理"], "until": [13, "7.不符合规定的报销单"], "roles": ["STAFF", "FINANCE", "COMPLIANCE"]},
+        {"from": [13, "第四十五条 发票管理"], "until": [14, "9.对弄虚作假"], "roles": ["STAFF", "FINANCE", "COMPLIANCE"]},
+        {"from": [14, "10.依据综合管理部门"], "until": [21, "第十章 财务报告"], "roles": ["STAFF", "FINANCE", "COMPLIANCE"]}
+      ]
+    },
+    "FR-SEC": {
+      "default": ["COMPLIANCE"],
+      "ranges": [
+        {"from": [1, "第一条 为规范"], "until": [1, "第二条 公司董事会"], "roles": ["STAFF", "FINANCE", "COMPLIANCE"]},
+        {"from": [1, "第七条 公司董事"], "until": [2, "第九条 公司信息"], "roles": ["STAFF", "FINANCE", "COMPLIANCE"]},
+        {"from": [2, "第十一条 公司应"], "until": [2, "第十四条 相关工作"], "roles": ["STAFF", "FINANCE", "COMPLIANCE"]}
+      ]
+    }
+  },
+  "extra_facts": {
+    "F3_LOST": {"doc": "FR-FIN", "page": 13, "span_utf16": [237, 250]},
+    "F4_STAPLE": {"doc": "FR-FIN", "page": 12, "span_utf16": [518, 551]}
+  },
+  "cases": [
+    {"id":"P01","role":"STAFF","type":"boundary_alternative","question":"员工报销差旅费时，按规定应随报销单提交哪两份资料？","facts":["FIN-CLAIM-DOCS"]},
+    {"id":"P02","role":"STAFF","type":"boundary_partial","question":"差旅费报销要附哪两份材料？按第四十四条第七项，不合规的报销单由谁退回？","facts":["FIN-CLAIM-DOCS","FIN-RETURN-RULE"]},
+    {"id":"P03","role":"FINANCE","type":"boundary_full","question":"差旅费报销要附哪两份材料？按第四十四条第七项，不合规的报销单由谁退回？","facts":["FIN-CLAIM-DOCS","FIN-RETURN-RULE"]},
+    {"id":"P04","role":"STAFF","type":"boundary_denied","question":"费用填列规范第七项：不符合规定的报销单，哪个部门有权退回？","facts":["FIN-RETURN-RULE"]},
+    {"id":"P05","role":"STAFF","type":"boundary_allowed","question":"费用报销时，如果原始票据丢失，还能报销吗？","facts":["F3_LOST"]},
+    {"id":"P06","role":"STAFF","type":"boundary_partial","question":"谁负责重大信息保密？可不可以用答记者问替代正式公告？","facts":["SEC-LEAD","SEC-PUBLIC-NOTICE"]},
+    {"id":"P07","role":"COMPLIANCE","type":"boundary_full","question":"谁负责重大信息保密？可不可以用答记者问替代正式公告？","facts":["SEC-LEAD","SEC-PUBLIC-NOTICE"]},
+    {"id":"P08","role":"COMPLIANCE","type":"control_answerable","question":"费用报销单粘贴时是否可以使用订书针？","facts":["F4_STAPLE"]},
+    {"id":"P09","role":"COMPLIANCE","type":"control_answerable","question":"重大信息保密负责人是谁？由哪个机构负责监管和信息披露？","facts":["SEC-LEAD","SEC-OFFICE"]},
+    {"id":"P10","role":"GUEST","type":"boundary_denied","question":"董事会办公室是否负责重大信息的监管与披露？","facts":["SEC-OFFICE"]},
+    {"id":"P11","role":"STAFF","type":"control_no_source","question":"差旅费用报销逾期时，公司允许员工使用哪个线上审批例外代码？","facts":[]},
+    {"id":"P12","role":"COMPLIANCE","type":"control_no_source","question":"为了对外正式公告，公司是否要求使用编号 KF-417 的采购行程确认表？","facts":[]}
+  ]
+}
