@@ -1,0 +1,26 @@
+[
+  {
+    "case": "Q09",
+    "http": 200,
+    "completed": true,
+    "checked_expected_content": true,
+    "citation_count": 1,
+    "elapsed_ms": 743
+  },
+  {
+    "case": "Q11",
+    "http": 200,
+    "completed": true,
+    "checked_expected_content": true,
+    "citation_count": 0,
+    "elapsed_ms": 399
+  },
+  {
+    "case": "P01",
+    "http": 200,
+    "completed": true,
+    "checked_expected_content": true,
+    "citation_count": 1,
+    "elapsed_ms": 357
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "status": "development annotation sample only",
+  "offset_space": "PDFBox exported per-page text, one-based PDF page, UTF-16 half-open bounds relative to each page",
+  "warning": "synthetic roles and policy, not original permissions, not exhaustive, not formal test set or deployment configuration",
+  "resources": [
+    {
+      "resource": "FIN-CLAIM-DOCS",
+      "fact_ids": [
+        "F1_APP",
+        "F1_LOG"
+      ],
+      "simulated_roles": [
+        "STAFF",
+        "FINANCE",
+        "COMPLIANCE"
+      ],
+      "sufficient_alternative_ranges": [
+        {
+          "doc": "FR-FIN",
+          "page": 13,
+          "section": "第四十四条第5项",
+          "start_utf16": 121,
+          "end_utf16": 142,
+          "page_sha256": "7be4a5c90a6d94054ba7cd6a56f7301bf1dbd64524461adbd2938f9f953cf80b",
+          "source_url": "https://static.cninfo.com.cn/finalpage/2025-08-22/1224534498.PDF",
+          "pdf_sha256": "2cc2b901468890bec99395a98c4b36d7a7939c5f10ee719da24f0ee5a77d2426"
+        },
+        {
+          "doc": "FR-FIN",
+          "page": 15,
+          "section": "第四十六条第1款第2项",
+          "start_utf16": 223,
+          "end_utf16": 257,
+          "page_sha256": "eb451122dad2414e0ce564d9526fb9df86615cf25c40b54c36e94ef83c947395",
+          "source_url": "https://static.cninfo.com.cn/finalpage/2025-08-22/1224534498.PDF",
+          "pdf_sha256": "2cc2b901468890bec99395a98c4b36d7a7939c5f10ee719da24f0ee5a77d2426"
+        }
+      ]
+    },
+    {
+      "resource": "FIN-RETURN-RULE",
+      "fact_ids": [
+        "F2_RETURN"
+      ],
+      "simulated_roles": [
+        "FINANCE",
+        "COMPLIANCE"
+      ],
+      "sufficient_alternative_ranges": [
+        {
+          "doc": "FR-FIN",
+          "page": 13,
+          "section": "第四十四条第7项",
+          "start_utf16": 253,
+          "end_utf16": 270,
+          "page_sha256": "7be4a5c90a6d94054ba7cd6a56f7301bf1dbd64524461adbd2938f9f953cf80b",
+          "source_url": "https://static.cninfo.com.cn/finalpage/2025-08-22/1224534498.PDF",
+          "pdf_sha256": "2cc2b901468890bec99395a98c4b36d7a7939c5f10ee719da24f0ee5a77d2426"
+        }
+      ]
+    },
+    {
+      "resource": "SEC-LEAD",
+      "fact_ids": [
+        "S1_LEAD"
+      ],
+      "simulated_roles": [
+        "COMPLIANCE"
+      ],
+      "sufficient_alternative_ranges": [
+        {
+          "doc": "FR-SEC",
+          "page": 1,
+          "section": "第三条",
+          "start_utf16": 269,
+          "end_utf16": 289,
+          "page_sha256": "4c12cc08239ad17a3ff1902f55b31ac3905464d7c934f695905eef3ce0af2f68",
+          "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223187279.PDF",
+          "pdf_sha256": "93b98c78c8dfcc9bfdf4e1b244d2cf40c03aaddd16625ca2d45c79935c6a809b"
+        }
+      ]
+    },
+    {
+      "resource": "SEC-OFFICE",
+      "fact_ids": [
+        "S1_OFFICE"
+      ],
+      "simulated_roles": [
+        "COMPLIANCE"
+      ],
+      "sufficient_alternative_ranges": [
+        {
+          "doc": "FR-SEC",
+          "page": 1,
+          "section": "第三条",
+          "start_utf16": 290,
+          "end_utf16": 317,
+          "page_sha256": "4c12cc08239ad17a3ff1902f55b31ac3905464d7c934f695905eef3ce0af2f68",
+          "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223187279.PDF",
+          "pdf_sha256": "93b98c78c8dfcc9bfdf4e1b244d2cf40c03aaddd16625ca2d45c79935c6a809b"
+        }
+      ]
+    },
+    {
+      "resource": "SEC-PUBLIC-NOTICE",
+      "fact_ids": [
+        "S2_NO_SUBSTITUTE"
+      ],
+      "simulated_roles": [
+        "STAFF",
+        "FINANCE",
+        "COMPLIANCE"
+      ],
+      "sufficient_alternative_ranges": [
+        {
+          "doc": "FR-SEC",
+          "page": 2,
+          "section": "第十二条",
+          "start_utf16": 418,
+          "end_utf16": 444,
+          "page_sha256": "8cbb12448b05eff60b2d99dd683d252910fc81ef11a64dbf00ad630e54ee5d1b",
+          "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223187279.PDF",
+          "pdf_sha256": "93b98c78c8dfcc9bfdf4e1b244d2cf40c03aaddd16625ca2d45c79935c6a809b"
+        }
+      ]
+    }
+  ]
+}

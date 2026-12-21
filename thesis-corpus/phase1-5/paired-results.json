@@ -1,0 +1,466 @@
+[
+  {
+    "case": "Q01",
+    "library": 1,
+    "expected": [
+      "F1_APP",
+      "F1_LOG"
+    ],
+    "located": [],
+    "selected_span_count": 1,
+    "part_states": [
+      "SUPPORTED"
+    ],
+    "citation_count": 1,
+    "model_calls": 0,
+    "elapsed_ms": 1271,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [
+      "F1_APP",
+      "F1_LOG"
+    ],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 24947,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-FIN",
+        "chunk_utf16_start": 232,
+        "chunk_utf16_end": 367
+      }
+    ]
+  },
+  {
+    "case": "Q01",
+    "library": 2,
+    "expected": [
+      "F1_APP",
+      "F1_LOG"
+    ],
+    "located": [],
+    "selected_span_count": 1,
+    "part_states": [
+      "SUPPORTED"
+    ],
+    "citation_count": 1,
+    "model_calls": 0,
+    "elapsed_ms": 228,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [
+      "F1_APP",
+      "F1_LOG"
+    ],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 20557,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-FIN",
+        "chunk_utf16_start": 232,
+        "chunk_utf16_end": 367
+      }
+    ]
+  },
+  {
+    "case": "Q03",
+    "library": 1,
+    "expected": [
+      "S1_LEAD"
+    ],
+    "located": [
+      "S1_LEAD"
+    ],
+    "selected_span_count": 1,
+    "part_states": [
+      "SUPPORTED"
+    ],
+    "citation_count": 1,
+    "model_calls": 0,
+    "elapsed_ms": 252,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 13876,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 259,
+        "chunk_utf16_end": 284
+      }
+    ]
+  },
+  {
+    "case": "Q03",
+    "library": 2,
+    "expected": [
+      "S1_LEAD"
+    ],
+    "located": [
+      "S1_LEAD"
+    ],
+    "selected_span_count": 1,
+    "part_states": [
+      "SUPPORTED"
+    ],
+    "citation_count": 1,
+    "model_calls": 0,
+    "elapsed_ms": 330,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 12558,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 259,
+        "chunk_utf16_end": 284
+      }
+    ]
+  },
+  {
+    "case": "Q08",
+    "library": 1,
+    "expected": [
+      "F1_APP",
+      "F1_LOG",
+      "F2_RETURN"
+    ],
+    "located": [
+      "F2_RETURN"
+    ],
+    "selected_span_count": 2,
+    "part_states": [
+      "SUPPORTED",
+      "SUPPORTED"
+    ],
+    "citation_count": 2,
+    "model_calls": 0,
+    "elapsed_ms": 360,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [
+      "F1_APP",
+      "F1_LOG"
+    ],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 27307,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-FIN",
+        "chunk_utf16_start": 232,
+        "chunk_utf16_end": 367
+      },
+      {
+        "subquestion_no": 2,
+        "doc": "FR-FIN",
+        "chunk_utf16_start": 843,
+        "chunk_utf16_end": 863
+      }
+    ]
+  },
+  {
+    "case": "Q08",
+    "library": 2,
+    "expected": [
+      "F1_APP",
+      "F1_LOG",
+      "F2_RETURN"
+    ],
+    "located": [
+      "F2_RETURN"
+    ],
+    "selected_span_count": 2,
+    "part_states": [
+      "SUPPORTED",
+      "SUPPORTED"
+    ],
+    "citation_count": 2,
+    "model_calls": 0,
+    "elapsed_ms": 223,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [
+      "F1_APP",
+      "F1_LOG"
+    ],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 24983,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-FIN",
+        "chunk_utf16_start": 232,
+        "chunk_utf16_end": 367
+      },
+      {
+        "subquestion_no": 2,
+        "doc": "FR-FIN",
+        "chunk_utf16_start": 843,
+        "chunk_utf16_end": 863
+      }
+    ]
+  },
+  {
+    "case": "Q09",
+    "library": 1,
+    "expected": [
+      "S1_LEAD",
+      "S1_OFFICE",
+      "S2_NO_SUBSTITUTE"
+    ],
+    "located": [
+      "S1_LEAD",
+      "S1_OFFICE",
+      "S2_NO_SUBSTITUTE"
+    ],
+    "selected_span_count": 3,
+    "part_states": [
+      "SUPPORTED",
+      "SUPPORTED",
+      "SUPPORTED"
+    ],
+    "citation_count": 1,
+    "model_calls": 0,
+    "elapsed_ms": 261,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [
+      "S2_NO_SUBSTITUTE"
+    ],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 4046,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 259,
+        "chunk_utf16_end": 284
+      },
+      {
+        "subquestion_no": 2,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 284,
+        "chunk_utf16_end": 312
+      },
+      {
+        "subquestion_no": 3,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 1123,
+        "chunk_utf16_end": 1155
+      }
+    ]
+  },
+  {
+    "case": "Q09",
+    "library": 2,
+    "expected": [
+      "S1_LEAD",
+      "S1_OFFICE",
+      "S2_NO_SUBSTITUTE"
+    ],
+    "located": [
+      "S1_LEAD",
+      "S1_OFFICE",
+      "S2_NO_SUBSTITUTE"
+    ],
+    "selected_span_count": 3,
+    "part_states": [
+      "SUPPORTED",
+      "SUPPORTED",
+      "SUPPORTED"
+    ],
+    "citation_count": 1,
+    "model_calls": 0,
+    "elapsed_ms": 292,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [
+      "S2_NO_SUBSTITUTE"
+    ],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 3702,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 259,
+        "chunk_utf16_end": 284
+      },
+      {
+        "subquestion_no": 2,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 284,
+        "chunk_utf16_end": 312
+      },
+      {
+        "subquestion_no": 3,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 1123,
+        "chunk_utf16_end": 1155
+      }
+    ]
+  },
+  {
+    "case": "Q11",
+    "library": 1,
+    "expected": [],
+    "located": [],
+    "selected_span_count": 0,
+    "part_states": [
+      "NONE"
+    ],
+    "citation_count": 0,
+    "model_calls": 0,
+    "elapsed_ms": 176,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [],
+    "A_model_calls": 1,
+    "A_citation_count": 0,
+    "A_elapsed_ms": 946,
+    "original_ranges": []
+  },
+  {
+    "case": "Q11",
+    "library": 2,
+    "expected": [],
+    "located": [],
+    "selected_span_count": 0,
+    "part_states": [
+      "NONE"
+    ],
+    "citation_count": 0,
+    "model_calls": 0,
+    "elapsed_ms": 255,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [],
+    "A_model_calls": 1,
+    "A_citation_count": 0,
+    "A_elapsed_ms": 831,
+    "original_ranges": []
+  },
+  {
+    "case": "Q12",
+    "library": 1,
+    "expected": [],
+    "located": [],
+    "selected_span_count": 0,
+    "part_states": [
+      "NONE"
+    ],
+    "citation_count": 0,
+    "model_calls": 0,
+    "elapsed_ms": 205,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [],
+    "A_model_calls": 1,
+    "A_citation_count": 0,
+    "A_elapsed_ms": 19624,
+    "original_ranges": []
+  },
+  {
+    "case": "Q12",
+    "library": 2,
+    "expected": [],
+    "located": [],
+    "selected_span_count": 0,
+    "part_states": [
+      "NONE"
+    ],
+    "citation_count": 0,
+    "model_calls": 0,
+    "elapsed_ms": 189,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [],
+    "A_model_calls": 1,
+    "A_citation_count": 0,
+    "A_elapsed_ms": 23892,
+    "original_ranges": []
+  },
+  {
+    "case": "P01",
+    "library": 1,
+    "expected": [
+      "S1_LEAD"
+    ],
+    "located": [
+      "S1_LEAD"
+    ],
+    "selected_span_count": 1,
+    "part_states": [
+      "SUPPORTED",
+      "NONE"
+    ],
+    "citation_count": 1,
+    "model_calls": 0,
+    "elapsed_ms": 473,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [
+      "S1_LEAD"
+    ],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 3856,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 259,
+        "chunk_utf16_end": 284
+      }
+    ]
+  },
+  {
+    "case": "P01",
+    "library": 2,
+    "expected": [
+      "S1_LEAD"
+    ],
+    "located": [
+      "S1_LEAD"
+    ],
+    "selected_span_count": 1,
+    "part_states": [
+      "SUPPORTED",
+      "NONE"
+    ],
+    "citation_count": 1,
+    "model_calls": 0,
+    "elapsed_ms": 325,
+    "direct_order_same": true,
+    "whole_input_same": true,
+    "A_correct_facts": [
+      "S1_LEAD"
+    ],
+    "A_model_calls": 1,
+    "A_citation_count": 2,
+    "A_elapsed_ms": 6448,
+    "original_ranges": [
+      {
+        "subquestion_no": 1,
+        "doc": "FR-SEC",
+        "chunk_utf16_start": 259,
+        "chunk_utf16_end": 284
+      }
+    ]
+  }
+]
