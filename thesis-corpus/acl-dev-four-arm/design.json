@@ -1,0 +1,299 @@
+{
+  "status": "旧开发样本、非真实公司阅读权限；四组已预声明",
+  "roles": [
+    "STAFF",
+    "FINANCE",
+    "COMPLIANCE",
+    "GUEST"
+  ],
+  "documents": {
+    "FR-FIN": {
+      "default": [
+        "FINANCE",
+        "COMPLIANCE"
+      ],
+      "ranges": [
+        {
+          "from": [
+            12,
+            "第九章 费用管理"
+          ],
+          "until": [
+            13,
+            "7.不符合规定的报销单"
+          ],
+          "roles": [
+            "STAFF",
+            "FINANCE",
+            "COMPLIANCE"
+          ]
+        },
+        {
+          "from": [
+            13,
+            "第四十五条 发票管理"
+          ],
+          "until": [
+            14,
+            "9.对弄虚作假"
+          ],
+          "roles": [
+            "STAFF",
+            "FINANCE",
+            "COMPLIANCE"
+          ]
+        },
+        {
+          "from": [
+            14,
+            "10.依据综合管理部门"
+          ],
+          "until": [
+            21,
+            "第十章 财务报告"
+          ],
+          "roles": [
+            "STAFF",
+            "FINANCE",
+            "COMPLIANCE"
+          ]
+        }
+      ]
+    },
+    "FR-SEC": {
+      "default": [
+        "COMPLIANCE"
+      ],
+      "ranges": [
+        {
+          "from": [
+            1,
+            "第一条 为规范"
+          ],
+          "until": [
+            1,
+            "第二条 公司董事会"
+          ],
+          "roles": [
+            "STAFF",
+            "FINANCE",
+            "COMPLIANCE"
+          ]
+        },
+        {
+          "from": [
+            1,
+            "第七条 公司董事"
+          ],
+          "until": [
+            2,
+            "第九条 公司信息"
+          ],
+          "roles": [
+            "STAFF",
+            "FINANCE",
+            "COMPLIANCE"
+          ]
+        },
+        {
+          "from": [
+            2,
+            "第十一条 公司应"
+          ],
+          "until": [
+            2,
+            "第十四条 相关工作"
+          ],
+          "roles": [
+            "STAFF",
+            "FINANCE",
+            "COMPLIANCE"
+          ]
+        }
+      ]
+    },
+    "TL-FIN": {
+      "default": [
+        "FINANCE",
+        "COMPLIANCE"
+      ],
+      "ranges": [
+        {
+          "from": [
+            11,
+            "第四十一条"
+          ],
+          "until": [
+            11,
+            "第四十五条"
+          ],
+          "roles": [
+            "STAFF",
+            "FINANCE",
+            "COMPLIANCE"
+          ]
+        }
+      ]
+    },
+    "TL-AUD": {
+      "default": [
+        "COMPLIANCE"
+      ],
+      "ranges": []
+    }
+  },
+  "extra_facts": {
+    "F3_LOST": {
+      "doc": "FR-FIN",
+      "page": 13,
+      "span_utf16": [
+        237,
+        250
+      ],
+      "sha256": "7f32cd7f74d3b60e1e4deb52d180fd775204f0e80077d7c41ed4b6618c25736d",
+      "roles": [
+        "STAFF",
+        "FINANCE",
+        "COMPLIANCE"
+      ]
+    },
+    "F4_STAPLE": {
+      "doc": "FR-FIN",
+      "page": 12,
+      "span_utf16": [
+        520,
+        551
+      ],
+      "sha256": "475a5f899463aa2810064b831ddc09ffd9b625fea39a1664e76b6884a49f966a",
+      "roles": [
+        "STAFF",
+        "FINANCE",
+        "COMPLIANCE"
+      ]
+    },
+    "TL-TRAVEL-DEADLINE": {
+      "doc": "TL-FIN",
+      "page": 11,
+      "span_utf16": [
+        575,
+        616
+      ],
+      "sha256": "dcca2c9261abf9d7576e1c6bac9ec5622605ab6299bd89a8868ba6faefb385bb",
+      "roles": [
+        "STAFF",
+        "FINANCE",
+        "COMPLIANCE"
+      ]
+    },
+    "TL-OFFICE-DOCS": {
+      "doc": "TL-FIN",
+      "page": 11,
+      "span_utf16": [
+        241,
+        259
+      ],
+      "sha256": "92353961cd789f0d765d98f1644b05a63507b43815d0aa9cd3ef19595e67ec1f",
+      "roles": [
+        "STAFF",
+        "FINANCE",
+        "COMPLIANCE"
+      ]
+    },
+    "TL-TRAIN-DOCS": {
+      "doc": "TL-FIN",
+      "page": 11,
+      "span_utf16": [
+        266,
+        291
+      ],
+      "sha256": "7ac5e87a768acfa964b020d886562cb73081d6755fb1548743ff04923e87e4e2",
+      "roles": [
+        "STAFF",
+        "FINANCE",
+        "COMPLIANCE"
+      ]
+    },
+    "TL-COST-REFUSE": {
+      "doc": "TL-FIN",
+      "page": 10,
+      "span_utf16": [
+        539,
+        598
+      ],
+      "sha256": "513df1d883dfa59bee0ec785657890c66c79432abacac785b1e984ab4fbe7d51",
+      "roles": [
+        "FINANCE",
+        "COMPLIANCE"
+      ]
+    },
+    "TL-INVOICE-SEPARATION": {
+      "doc": "TL-FIN",
+      "page": 13,
+      "span_utf16": [
+        467,
+        494
+      ],
+      "sha256": "a0b47a8b52e37cbfab57c7af4ccf92b173b4f138754b00e77660f818bfa51962",
+      "roles": [
+        "FINANCE",
+        "COMPLIANCE"
+      ]
+    },
+    "TL-AUD-KEEP": {
+      "doc": "TL-AUD",
+      "page": 6,
+      "span_utf16": [
+        778,
+        810
+      ],
+      "sha256": "2fcfb4e5d9fb98815d89f60cba848c36df3cece70a7f251c0903498ba39fa91c",
+      "roles": [
+        "COMPLIANCE"
+      ]
+    },
+    "TL-AUD-APPEAL": {
+      "doc": "TL-AUD",
+      "page": 6,
+      "span_utf16": [
+        387,
+        434
+      ],
+      "sha256": "8e4b8c23882871062e6c52d1058fb9831446b6632370ce9bb86dbc4f17a64cb3",
+      "roles": [
+        "COMPLIANCE"
+      ]
+    },
+    "TL-AUD-LEAD": {
+      "doc": "TL-AUD",
+      "page": 2,
+      "span_utf16": [
+        324,
+        354
+      ],
+      "sha256": "89157bfb020aabeb73ace6a928833e62b5168923bfbb07a2bc6e480ca898b1c9",
+      "roles": [
+        "COMPLIANCE"
+      ]
+    }
+  },
+  "document_acl": {
+    "FR-FIN": [
+      "STAFF",
+      "FINANCE",
+      "COMPLIANCE"
+    ],
+    "FR-SEC": [
+      "STAFF",
+      "FINANCE",
+      "COMPLIANCE"
+    ],
+    "TL-FIN": [
+      "STAFF",
+      "FINANCE",
+      "COMPLIANCE"
+    ],
+    "TL-AUD": [
+      "COMPLIANCE"
+    ]
+  }
+}

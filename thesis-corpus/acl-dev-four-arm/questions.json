@@ -1,0 +1,21 @@
+{
+  "scope": "开发试点；仅旧语料；无生成模型；阅读权限为模拟",
+  "questions": [
+    {"id":"M01","text":"按福瑞医疗财务制度，差旅报销要附哪两份材料？按第四十四条第七项，不合规的报销单由谁退回？","facts":["FIN-CLAIM-DOCS","FIN-RETURN-RULE"],"cases":{"STAFF":"PARTIAL","FINANCE":"ALLOW","GUEST":"DENIED"}},
+    {"id":"M02","text":"按福瑞医疗保密制度，谁负责重大信息保密？能不能用答记者问代替正式公告？","facts":["SEC-LEAD","SEC-PUBLIC-NOTICE"],"cases":{"STAFF":"PARTIAL","COMPLIANCE":"ALLOW","GUEST":"DENIED"}},
+    {"id":"M03","text":"太力科技员工返程后最晚何时报销？内部审计底稿及相关材料至少保存几年？","facts":["TL-TRAVEL-DEADLINE","TL-AUD-KEEP"],"cases":{"STAFF":"PARTIAL","COMPLIANCE":"ALLOW","GUEST":"DENIED"}},
+    {"id":"M04","text":"太力科技购买办公用品报销时要附哪些凭证？成本核算人员复核项目付款时在哪种情况下可以拒付？","facts":["TL-OFFICE-DOCS","TL-COST-REFUSE"],"cases":{"STAFF":"PARTIAL","FINANCE":"ALLOW","GUEST":"DENIED"}},
+    {"id":"M05","text":"太力科技报销培训费要带什么附件？不服内部审计处理决定，几天内可向哪个机构提交书面申诉？","facts":["TL-TRAIN-DOCS","TL-AUD-APPEAL"],"cases":{"STAFF":"PARTIAL"}},
+    {"id":"M06","text":"福瑞医疗遗失原始票据还能报销吗？费用报销单填列规范第七项的退回权属于谁？","facts":["F3_LOST","FIN-RETURN-RULE"],"cases":{"STAFF":"PARTIAL"}},
+    {"id":"C01","text":"福瑞医疗费用报销单粘贴时，可以使用订书针吗？","facts":["F4_STAPLE"],"cases":{"FINANCE":"ALLOW"}},
+    {"id":"C02","text":"太力科技由哪个机构提名审计监察中心负责人、哪个机构决定任免？","facts":["TL-AUD-LEAD"],"cases":{"COMPLIANCE":"ALLOW"}},
+    {"id":"R01","text":"太力科技内部审计处理决定不服，书面申诉时限和受理机构是什么？","facts":["TL-AUD-APPEAL"],"cases":{"STAFF":"DENIED"}},
+    {"id":"R02","text":"按太力科技财务管理制度，发票保管开具和发票专用章保管可以由同一个人负责吗？","facts":["TL-INVOICE-SEPARATION"],"cases":{"STAFF":"DENIED"}},
+    {"id":"N01","text":"太力科技出差临时取消后，机票退票手续费报销要交哪项专门凭证？","facts":[],"cases":{"STAFF":"NONE"},"review":"差旅条款有申请、期限和费用范围，但没有退票手续费的专门凭证。","source_scope_for_review":["TL-FIN","TL-AUD"],"probe":["退票","退改签"]},
+    {"id":"N02","text":"太力科技内审把现场访谈的录音上传到哪个系统的哪一栏目？","facts":[],"cases":{"COMPLIANCE":"NONE"},"review":"有访谈和资料归档规定，无录音上传栏目。","source_scope_for_review":["TL-FIN","TL-AUD"],"probe":["访谈录音","录音上传"]},
+    {"id":"N03","text":"太力科技线上培训费报销，电子签到导出文件必须采用什么文件格式？","facts":[],"cases":{"STAFF":"NONE"},"review":"只规定通知和签到册等依据，无电子签到格式。","source_scope_for_review":["TL-FIN","TL-AUD"],"probe":["电子签到","签到文件格式"]},
+    {"id":"N04","text":"福瑞医疗的差旅报销迟交时，制度指定应在系统里选择哪个线上例外审批代码？","facts":[],"cases":{"FINANCE":"NONE"},"review":"有差旅时限和审批条件，无线上例外代码。","source_scope_for_review":["FR-FIN","FR-SEC"],"probe":["例外代码","审批代码"]},
+    {"id":"N05","text":"福瑞医疗正式公告发布后，制度指定舆情反馈台账每周几导出？","facts":[],"cases":{"COMPLIANCE":"NONE"},"review":"有信息披露职责和公告规则，无该台账导出时间。","source_scope_for_review":["FR-FIN","FR-SEC"],"probe":["舆情反馈","台账导出"]},
+    {"id":"N06","text":"太力科技内部审计的现场存货盘点，制度规定最低抽样比例是多少？","facts":[],"cases":{"COMPLIANCE":"NONE"},"review":"有盘点与取证办法，无指定存货抽样比例下限。","source_scope_for_review":["TL-FIN","TL-AUD"],"probe":["抽样比例","盘点比例"]}
+  ]
+}
