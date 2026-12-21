@@ -1,0 +1,39 @@
+--- a/thesis-corpus/acl-dev-four-arm/dryrun.py
++++ b/thesis-corpus/acl-dev-four-arm/dryrun.py
+@@ -126,2 +126,3 @@
+     rows, inputs, expected = {},[],{}
++    trace = {}
+     for question in questions:
+@@ -139,4 +140,27 @@
+                 elig=candidates(arm,role,chunks,doc_acl)
+-                top=sorted(elig,key=lambda c:(-float(vec[q]@vec[c["text"]]),c["id"]))[:5]
++                ranked=sorted(elig,key=lambda c:(-float(vec[q]@vec[c["text"]]),c["id"]))
++                top=ranked[:5]
+                 actual,n=choose_budget(top)
++                if arm in {"C","D"} and cid in {
++                    "M02-COMPLIANCE","M03-STAFF","M04-STAFF","M04-FINANCE",
++                    "M05-STAFF","C02-COMPLIANCE"
++                }:
++                    prefix_hits={k:None for k in authorized}
++                    kept={c["id"] for c in actual}
++                    table=[]
++                    used=0
++                    for rank,c in enumerate(ranked,1):
++                        prev=used
++                        width=lib.u16(c["text"])[-1]
++                        if c["id"] in kept: used+=width
++                        candidate_alts = lib.fact_set(case_facts,lib.coverage([c]))
++                        prefix_alts = lib.fact_set(case_facts,lib.coverage(ranked[:rank]))
++                        for k in authorized:
++                            if prefix_hits[k] is None and set(prefix_alts[k]) & set(truth[k]):
++                                prefix_hits[k]=rank
++                        table.append(dict(rank=rank,chunk_id=c["id"],source=c["doc"],
++                            cosine=round(float(vec[q]@vec[c["text"]]),6),chunk_utf16=width,
++                            kept_in_prompt=c["id"] in kept,utf16_used_before=prev if rank<=5 else None,
++                            individual_authorized_facts=[k for k in authorized if set(candidate_alts[k]) & set(truth[k])]))
++                    trace[cid+"-"+arm]=dict(first_full_authorized_evidence_rank=prefix_hits,ranked=table)
+                 key=cid+"-"+arm
+@@ -184,2 +208,3 @@
+     target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
++    (target.parent/"rank-trace.json").write_text(json.dumps(trace,ensure_ascii=False,indent=2)+"\n")
+     print(json.dumps(totals,ensure_ascii=False))

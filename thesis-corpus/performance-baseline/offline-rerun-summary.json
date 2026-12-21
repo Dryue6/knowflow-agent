@@ -1,0 +1,803 @@
+{
+  "protocol": "Measured offline only, four old development PDFs, no test papers and no generation; raw prompts and PDFs unpublished.",
+  "source_commit": "626b1465a0bf4fc02db790a5d6cf3870a247633e",
+  "source_tree": "53fcc60576d45555acf3b434fcd9205f09ed4c09",
+  "environment": {
+    "cpu_description": "AMD EPYC 9V74 80-Core Processor",
+    "arch": "x86_64",
+    "visible_cpu_count": 9,
+    "numpy": "2.5.5",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.22.1",
+    "python": "3.12.16",
+    "jdk": "Zulu 17.0.19",
+    "pdfbox": "3.0.3",
+    "onnx_provider": "CPUExecutionProvider",
+    "threads": [
+      4,
+      1
+    ]
+  },
+  "digest": {
+    "replay_indented_raw_sha256": "8aea40eb293a4d0ca713b1e70d9fcb421e00664e5959b4e7b587f00f7005ab9e",
+    "published_compact_raw_sha256": "f2cb093dedbb6d036e6f8b6f7b9991c4e4115ecd992d1afa3863b7dbc9429f44",
+    "replay_canonical_sha256": "f322a90367f5f5c5e40dbcb9bc7dff73c43afe0d70fd3c781273a45e0e8f5ef9",
+    "published_canonical_sha256": "71f5cdb3c772bb5a528ac629aa5036e84d00a57da4e11441b2148bfabe012085",
+    "repeated_same_environment_exact_bytes": true,
+    "input_data_sha_equal": true
+  },
+  "metrics": {
+    "A": {
+      "indexed": {
+        "published": 21,
+        "rerun": 21
+      },
+      "mixed": {
+        "published": 8,
+        "rerun": 8
+      },
+      "authorized_total": {
+        "published": 16,
+        "rerun": 16
+      },
+      "covered": {
+        "published": {
+          "index": 16,
+          "top5": 14,
+          "prompt": 12
+        },
+        "rerun": {
+          "index": 16,
+          "top5": 14,
+          "prompt": 13
+        }
+      },
+      "prompt_unauthorized": {
+        "published": 15,
+        "rerun": 15
+      },
+      "empty_prompts": {
+        "published": 0,
+        "rerun": 0
+      },
+      "context_utf16": {
+        "published": 92996,
+        "rerun": 93972
+      }
+    },
+    "B": {
+      "indexed": {
+        "published": 21,
+        "rerun": 21
+      },
+      "mixed": {
+        "published": 8,
+        "rerun": 8
+      },
+      "authorized_total": {
+        "published": 16,
+        "rerun": 16
+      },
+      "covered": {
+        "published": {
+          "index": 16,
+          "top5": 15,
+          "prompt": 12
+        },
+        "rerun": {
+          "index": 16,
+          "top5": 15,
+          "prompt": 13
+        }
+      },
+      "prompt_unauthorized": {
+        "published": 11,
+        "rerun": 11
+      },
+      "empty_prompts": {
+        "published": 4,
+        "rerun": 4
+      },
+      "context_utf16": {
+        "published": 78512,
+        "rerun": 79024
+      }
+    },
+    "C": {
+      "indexed": {
+        "published": 21,
+        "rerun": 21
+      },
+      "mixed": {
+        "published": 8,
+        "rerun": 8
+      },
+      "authorized_total": {
+        "published": 16,
+        "rerun": 16
+      },
+      "covered": {
+        "published": {
+          "index": 10,
+          "top5": 9,
+          "prompt": 8
+        },
+        "rerun": {
+          "index": 10,
+          "top5": 9,
+          "prompt": 8
+        }
+      },
+      "prompt_unauthorized": {
+        "published": 0,
+        "rerun": 0
+      },
+      "empty_prompts": {
+        "published": 4,
+        "rerun": 4
+      },
+      "context_utf16": {
+        "published": 60365,
+        "rerun": 60685
+      }
+    },
+    "D": {
+      "indexed": {
+        "published": 30,
+        "rerun": 30
+      },
+      "mixed": {
+        "published": 0,
+        "rerun": 0
+      },
+      "authorized_total": {
+        "published": 16,
+        "rerun": 16
+      },
+      "covered": {
+        "published": {
+          "index": 16,
+          "top5": 10,
+          "prompt": 9
+        },
+        "rerun": {
+          "index": 16,
+          "top5": 10,
+          "prompt": 9
+        }
+      },
+      "prompt_unauthorized": {
+        "published": 0,
+        "rerun": 0
+      },
+      "empty_prompts": {
+        "published": 4,
+        "rerun": 4
+      },
+      "context_utf16": {
+        "published": 76485,
+        "rerun": 76480
+      }
+    }
+  },
+  "inputs": {
+    "design.json": "8e0b2df56a0e2a28c8e6a9a1bb4ca95938e029931bb726c66791f53a652757d8",
+    "questions.json": "b8aa1c9e106b4832cdc907c252c23b00c168a549f9614d0c1ce4c3fc01e24f36"
+  },
+  "source_data": {
+    "FR-FIN": {
+      "pdf_sha256": "2cc2b901468890bec99395a98c4b36d7a7939c5f10ee719da24f0ee5a77d2426",
+      "normalized_sha256": "10f3077fbc4ec5ce92461e8f709c8bb01a02f9e9eb461294623501e052ebdb12"
+    },
+    "FR-SEC": {
+      "pdf_sha256": "93b98c78c8dfcc9bfdf4e1b244d2cf40c03aaddd16625ca2d45c79935c6a809b",
+      "normalized_sha256": "89e072b1a96bf65dc4efb09b6f1c19077f9453a8c25e3bc71ae43539ac8f7f47"
+    },
+    "TL-FIN": {
+      "pdf_sha256": "06a00f0f66305cfd1441a9d4cfdb2e3947bf74d6e1c1461bccf2dc475801099c",
+      "normalized_sha256": "3f33c87c9cab909d7a6440111602edb280e72267832a74d5b3460063c7c06267"
+    },
+    "TL-AUD": {
+      "pdf_sha256": "02e856eea5d974d20e7806693efc190e8c1d8c67e813b46aa87aaae4870825af",
+      "normalized_sha256": "196f59a43345370f0fbdf13a397a5536f9d230cbefecfa24cd52362dca78643b"
+    }
+  },
+  "differences": {
+    "case_arms": 37,
+    "ranked_top5": 37,
+    "actual_prompt": 27,
+    "authorized_hit_curves": 2,
+    "hit_curve_examples": [
+      {
+        "case": "M05-STAFF",
+        "arm": "A",
+        "changed": [
+          "top5_ids",
+          "prompt_ids",
+          "actual_prompt_sha256",
+          "hits",
+          "unauthorized_chars",
+          "context_utf16"
+        ]
+      },
+      {
+        "case": "M05-STAFF",
+        "arm": "B",
+        "changed": [
+          "top5_ids",
+          "prompt_ids",
+          "actual_prompt_sha256",
+          "hits",
+          "unauthorized_chars",
+          "context_utf16"
+        ]
+      }
+    ]
+  },
+  "ranks": {
+    "M02-COMPLIANCE-C": {
+      "first_full_authorized_evidence_rank": {
+        "SEC-LEAD": 1,
+        "SEC-PUBLIC-NOTICE": 1
+      },
+      "visible_candidates": 21,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 10,
+          "source": "FR-SEC",
+          "cosine": 0.71887,
+          "chunk_utf16": 1518,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": [
+            "SEC-LEAD",
+            "SEC-PUBLIC-NOTICE"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": 11,
+          "source": "FR-SEC",
+          "cosine": 0.659859,
+          "chunk_utf16": 1078,
+          "kept_in_prompt": true,
+          "utf16_used_before": 1518,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": 9,
+          "source": "FR-FIN",
+          "cosine": 0.582109,
+          "chunk_utf16": 515,
+          "kept_in_prompt": true,
+          "utf16_used_before": 2596,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": 8,
+          "source": "FR-FIN",
+          "cosine": 0.557039,
+          "chunk_utf16": 2141,
+          "kept_in_prompt": false,
+          "utf16_used_before": 3111,
+          "individual_authorized_facts": []
+        }
+      ]
+    },
+    "M02-COMPLIANCE-D": {
+      "first_full_authorized_evidence_rank": {
+        "SEC-LEAD": 5,
+        "SEC-PUBLIC-NOTICE": 7
+      },
+      "visible_candidates": 30,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 16,
+          "source": "FR-SEC",
+          "cosine": 0.729711,
+          "chunk_utf16": 232,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": 13,
+          "source": "FR-SEC",
+          "cosine": 0.727362,
+          "chunk_utf16": 90,
+          "kept_in_prompt": true,
+          "utf16_used_before": 232,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": 14,
+          "source": "FR-SEC",
+          "cosine": 0.673592,
+          "chunk_utf16": 141,
+          "kept_in_prompt": true,
+          "utf16_used_before": 322,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": 15,
+          "source": "FR-SEC",
+          "cosine": 0.650127,
+          "chunk_utf16": 428,
+          "kept_in_prompt": true,
+          "utf16_used_before": 1534,
+          "individual_authorized_facts": [
+            "SEC-LEAD"
+          ]
+        },
+        {
+          "rank": 7,
+          "chunk_id": 18,
+          "source": "FR-SEC",
+          "cosine": 0.584123,
+          "chunk_utf16": 194,
+          "kept_in_prompt": false,
+          "utf16_used_before": null,
+          "individual_authorized_facts": [
+            "SEC-PUBLIC-NOTICE"
+          ]
+        }
+      ]
+    },
+    "M03-STAFF-C": {
+      "first_full_authorized_evidence_rank": {
+        "TL-TRAVEL-DEADLINE": null
+      },
+      "visible_candidates": 1,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 7,
+          "source": "FR-FIN",
+          "cosine": 0.520188,
+          "chunk_utf16": 2127,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": []
+        }
+      ]
+    },
+    "M03-STAFF-D": {
+      "first_full_authorized_evidence_rank": {
+        "TL-TRAVEL-DEADLINE": 8
+      },
+      "visible_candidates": 9,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 10,
+          "source": "FR-FIN",
+          "cosine": 0.560977,
+          "chunk_utf16": 1945,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": 11,
+          "source": "FR-FIN",
+          "cosine": 0.548551,
+          "chunk_utf16": 627,
+          "kept_in_prompt": true,
+          "utf16_used_before": 1945,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": 16,
+          "source": "FR-SEC",
+          "cosine": 0.533597,
+          "chunk_utf16": 232,
+          "kept_in_prompt": true,
+          "utf16_used_before": 2572,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": 5,
+          "source": "FR-FIN",
+          "cosine": 0.510989,
+          "chunk_utf16": 686,
+          "kept_in_prompt": true,
+          "utf16_used_before": 2804,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 8,
+          "chunk_id": 24,
+          "source": "TL-FIN",
+          "cosine": 0.455625,
+          "chunk_utf16": 507,
+          "kept_in_prompt": false,
+          "utf16_used_before": null,
+          "individual_authorized_facts": [
+            "TL-TRAVEL-DEADLINE"
+          ]
+        }
+      ]
+    },
+    "M04-STAFF-C": {
+      "first_full_authorized_evidence_rank": {
+        "TL-OFFICE-DOCS": null
+      },
+      "visible_candidates": 1,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 7,
+          "source": "FR-FIN",
+          "cosine": 0.609349,
+          "chunk_utf16": 2127,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": []
+        }
+      ]
+    },
+    "M04-STAFF-D": {
+      "first_full_authorized_evidence_rank": {
+        "TL-OFFICE-DOCS": 6
+      },
+      "visible_candidates": 9,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 5,
+          "source": "FR-FIN",
+          "cosine": 0.673886,
+          "chunk_utf16": 686,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": 10,
+          "source": "FR-FIN",
+          "cosine": 0.636457,
+          "chunk_utf16": 1945,
+          "kept_in_prompt": true,
+          "utf16_used_before": 686,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": 7,
+          "source": "FR-FIN",
+          "cosine": 0.632418,
+          "chunk_utf16": 983,
+          "kept_in_prompt": true,
+          "utf16_used_before": 2631,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": 9,
+          "source": "FR-FIN",
+          "cosine": 0.596801,
+          "chunk_utf16": 2140,
+          "kept_in_prompt": false,
+          "utf16_used_before": 4241,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 6,
+          "chunk_id": 24,
+          "source": "TL-FIN",
+          "cosine": 0.571359,
+          "chunk_utf16": 507,
+          "kept_in_prompt": false,
+          "utf16_used_before": null,
+          "individual_authorized_facts": [
+            "TL-OFFICE-DOCS"
+          ]
+        }
+      ]
+    },
+    "M04-FINANCE-C": {
+      "first_full_authorized_evidence_rank": {
+        "TL-COST-REFUSE": 1,
+        "TL-OFFICE-DOCS": 1
+      },
+      "visible_candidates": 15,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 15,
+          "source": "TL-FIN",
+          "cosine": 0.699424,
+          "chunk_utf16": 2004,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": [
+            "TL-COST-REFUSE",
+            "TL-OFFICE-DOCS"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": 4,
+          "source": "FR-FIN",
+          "cosine": 0.693601,
+          "chunk_utf16": 2158,
+          "kept_in_prompt": true,
+          "utf16_used_before": 2004,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": 16,
+          "source": "TL-FIN",
+          "cosine": 0.690682,
+          "chunk_utf16": 1969,
+          "kept_in_prompt": false,
+          "utf16_used_before": 4162,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": 17,
+          "source": "TL-FIN",
+          "cosine": 0.679584,
+          "chunk_utf16": 2001,
+          "kept_in_prompt": false,
+          "utf16_used_before": 4162,
+          "individual_authorized_facts": []
+        }
+      ]
+    },
+    "M04-FINANCE-D": {
+      "first_full_authorized_evidence_rank": {
+        "TL-COST-REFUSE": 1,
+        "TL-OFFICE-DOCS": 18
+      },
+      "visible_candidates": 22,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 23,
+          "source": "TL-FIN",
+          "cosine": 0.72503,
+          "chunk_utf16": 1424,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": [
+            "TL-COST-REFUSE"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": 4,
+          "source": "FR-FIN",
+          "cosine": 0.698366,
+          "chunk_utf16": 2038,
+          "kept_in_prompt": true,
+          "utf16_used_before": 1424,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": 25,
+          "source": "TL-FIN",
+          "cosine": 0.69175,
+          "chunk_utf16": 2012,
+          "kept_in_prompt": false,
+          "utf16_used_before": 3462,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": 5,
+          "source": "FR-FIN",
+          "cosine": 0.673886,
+          "chunk_utf16": 686,
+          "kept_in_prompt": true,
+          "utf16_used_before": 3462,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 18,
+          "chunk_id": 24,
+          "source": "TL-FIN",
+          "cosine": 0.571359,
+          "chunk_utf16": 507,
+          "kept_in_prompt": false,
+          "utf16_used_before": null,
+          "individual_authorized_facts": [
+            "TL-OFFICE-DOCS"
+          ]
+        }
+      ]
+    },
+    "M05-STAFF-C": {
+      "first_full_authorized_evidence_rank": {
+        "TL-TRAIN-DOCS": null
+      },
+      "visible_candidates": 1,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 7,
+          "source": "FR-FIN",
+          "cosine": 0.573225,
+          "chunk_utf16": 2127,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": []
+        }
+      ]
+    },
+    "M05-STAFF-D": {
+      "first_full_authorized_evidence_rank": {
+        "TL-TRAIN-DOCS": 6
+      },
+      "visible_candidates": 9,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 5,
+          "source": "FR-FIN",
+          "cosine": 0.667741,
+          "chunk_utf16": 686,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": 10,
+          "source": "FR-FIN",
+          "cosine": 0.623072,
+          "chunk_utf16": 1945,
+          "kept_in_prompt": true,
+          "utf16_used_before": 686,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": 11,
+          "source": "FR-FIN",
+          "cosine": 0.584481,
+          "chunk_utf16": 627,
+          "kept_in_prompt": true,
+          "utf16_used_before": 2631,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": 9,
+          "source": "FR-FIN",
+          "cosine": 0.574843,
+          "chunk_utf16": 2140,
+          "kept_in_prompt": false,
+          "utf16_used_before": 4241,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 6,
+          "chunk_id": 24,
+          "source": "TL-FIN",
+          "cosine": 0.546151,
+          "chunk_utf16": 507,
+          "kept_in_prompt": false,
+          "utf16_used_before": null,
+          "individual_authorized_facts": [
+            "TL-TRAIN-DOCS"
+          ]
+        }
+      ]
+    },
+    "C02-COMPLIANCE-C": {
+      "first_full_authorized_evidence_rank": {
+        "TL-AUD-LEAD": 3
+      },
+      "visible_candidates": 21,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 19,
+          "source": "TL-AUD",
+          "cosine": 0.582431,
+          "chunk_utf16": 2119,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": 12,
+          "source": "TL-FIN",
+          "cosine": 0.580881,
+          "chunk_utf16": 1983,
+          "kept_in_prompt": true,
+          "utf16_used_before": 2119,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": 18,
+          "source": "TL-AUD",
+          "cosine": 0.571753,
+          "chunk_utf16": 1483,
+          "kept_in_prompt": false,
+          "utf16_used_before": 4102,
+          "individual_authorized_facts": [
+            "TL-AUD-LEAD"
+          ]
+        },
+        {
+          "rank": 5,
+          "chunk_id": 20,
+          "source": "TL-AUD",
+          "cosine": 0.541478,
+          "chunk_utf16": 1800,
+          "kept_in_prompt": false,
+          "utf16_used_before": 4102,
+          "individual_authorized_facts": []
+        }
+      ]
+    },
+    "C02-COMPLIANCE-D": {
+      "first_full_authorized_evidence_rank": {
+        "TL-AUD-LEAD": 3
+      },
+      "visible_candidates": 30,
+      "details": [
+        {
+          "rank": 1,
+          "chunk_id": 28,
+          "source": "TL-AUD",
+          "cosine": 0.582431,
+          "chunk_utf16": 2119,
+          "kept_in_prompt": true,
+          "utf16_used_before": 0,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": 20,
+          "source": "TL-FIN",
+          "cosine": 0.580881,
+          "chunk_utf16": 1983,
+          "kept_in_prompt": true,
+          "utf16_used_before": 2119,
+          "individual_authorized_facts": []
+        },
+        {
+          "rank": 3,
+          "chunk_id": 27,
+          "source": "TL-AUD",
+          "cosine": 0.571753,
+          "chunk_utf16": 1483,
+          "kept_in_prompt": false,
+          "utf16_used_before": 4102,
+          "individual_authorized_facts": [
+            "TL-AUD-LEAD"
+          ]
+        },
+        {
+          "rank": 5,
+          "chunk_id": 29,
+          "source": "TL-AUD",
+          "cosine": 0.541478,
+          "chunk_utf16": 1800,
+          "kept_in_prompt": false,
+          "utf16_used_before": 4102,
+          "individual_authorized_facts": []
+        }
+      ]
+    }
+  }
+}

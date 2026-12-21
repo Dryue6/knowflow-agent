@@ -1,0 +1,1711 @@
+{
+  "corpus_counts": {
+    "FR-FIN": 9,
+    "FR-SEC": 2,
+    "TL-FIN": 6,
+    "TL-AUD": 4
+  },
+  "queries": [
+    "C01",
+    "C02",
+    "M01",
+    "M03",
+    "N01",
+    "N02"
+  ],
+  "transport": "loopback gateway API",
+  "search": [
+    {
+      "concurrency": 1,
+      "planned": 60,
+      "sent": 60,
+      "success": 60,
+      "errors": {},
+      "pass_gate": true,
+      "elapsed_wall_s": 8.824,
+      "ok_per_s": 6.8,
+      "duration_ms": {
+        "p50": 134.69,
+        "p95": 211.16,
+        "low": 98.69,
+        "high": 258.94,
+        "n": 60
+      },
+      "first_text_ms": null,
+      "cases": [
+        {
+          "seq": 1,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 202.28
+        },
+        {
+          "seq": 2,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 201.32
+        },
+        {
+          "seq": 3,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 173.39
+        },
+        {
+          "seq": 4,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 164.96
+        },
+        {
+          "seq": 5,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 130.82
+        },
+        {
+          "seq": 6,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 181.55
+        },
+        {
+          "seq": 7,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 175.25
+        },
+        {
+          "seq": 8,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 160.93
+        },
+        {
+          "seq": 9,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 165.54
+        },
+        {
+          "seq": 10,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 152.79
+        },
+        {
+          "seq": 11,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 258.94
+        },
+        {
+          "seq": 12,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 133.96
+        },
+        {
+          "seq": 13,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 122.82
+        },
+        {
+          "seq": 14,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 211.17
+        },
+        {
+          "seq": 15,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 156.1
+        },
+        {
+          "seq": 16,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 130.87
+        },
+        {
+          "seq": 17,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 158.36
+        },
+        {
+          "seq": 18,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 185.02
+        },
+        {
+          "seq": 19,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 173.2
+        },
+        {
+          "seq": 20,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 163.64
+        },
+        {
+          "seq": 21,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 170.18
+        },
+        {
+          "seq": 22,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 196.97
+        },
+        {
+          "seq": 23,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 133.82
+        },
+        {
+          "seq": 24,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 189.95
+        },
+        {
+          "seq": 25,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 211.16
+        },
+        {
+          "seq": 26,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 164.56
+        },
+        {
+          "seq": 27,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 119.93
+        },
+        {
+          "seq": 28,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 117.87
+        },
+        {
+          "seq": 29,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 144.96
+        },
+        {
+          "seq": 30,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 128.04
+        },
+        {
+          "seq": 31,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 194.93
+        },
+        {
+          "seq": 32,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 105.54
+        },
+        {
+          "seq": 33,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 109.34
+        },
+        {
+          "seq": 34,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 180.01
+        },
+        {
+          "seq": 35,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 106.59
+        },
+        {
+          "seq": 36,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 135.41
+        },
+        {
+          "seq": 37,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 107.78
+        },
+        {
+          "seq": 38,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 109.93
+        },
+        {
+          "seq": 39,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 116.39
+        },
+        {
+          "seq": 40,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 115.19
+        },
+        {
+          "seq": 41,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 110.08
+        },
+        {
+          "seq": 42,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 119.53
+        },
+        {
+          "seq": 43,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 117.75
+        },
+        {
+          "seq": 44,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 102.74
+        },
+        {
+          "seq": 45,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 100.68
+        },
+        {
+          "seq": 46,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 105.55
+        },
+        {
+          "seq": 47,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 147.32
+        },
+        {
+          "seq": 48,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 112.46
+        },
+        {
+          "seq": 49,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 114.49
+        },
+        {
+          "seq": 50,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 104.54
+        },
+        {
+          "seq": 51,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 112.41
+        },
+        {
+          "seq": 52,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 122.89
+        },
+        {
+          "seq": 53,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 110.63
+        },
+        {
+          "seq": 54,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 98.69
+        },
+        {
+          "seq": 55,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 113.6
+        },
+        {
+          "seq": 56,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 218.75
+        },
+        {
+          "seq": 57,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 160.85
+        },
+        {
+          "seq": 58,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 126.71
+        },
+        {
+          "seq": 59,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 172.91
+        },
+        {
+          "seq": 60,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 176.43
+        }
+      ]
+    },
+    {
+      "concurrency": 5,
+      "planned": 60,
+      "sent": 60,
+      "success": 60,
+      "errors": {},
+      "pass_gate": true,
+      "elapsed_wall_s": 3.234,
+      "ok_per_s": 18.552,
+      "duration_ms": {
+        "p50": 244.91,
+        "p95": 348.01,
+        "low": 137.71,
+        "high": 393.69,
+        "n": 60
+      },
+      "first_text_ms": null,
+      "cases": [
+        {
+          "seq": 1,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 282.07
+        },
+        {
+          "seq": 2,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 211.08
+        },
+        {
+          "seq": 3,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 310.98
+        },
+        {
+          "seq": 4,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 238.7
+        },
+        {
+          "seq": 5,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 299.04
+        },
+        {
+          "seq": 6,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 224.29
+        },
+        {
+          "seq": 7,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 208.01
+        },
+        {
+          "seq": 8,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 215.74
+        },
+        {
+          "seq": 9,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 172.15
+        },
+        {
+          "seq": 10,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 167.8
+        },
+        {
+          "seq": 11,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 393.69
+        },
+        {
+          "seq": 12,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 326.74
+        },
+        {
+          "seq": 13,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 381.0
+        },
+        {
+          "seq": 14,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 366.74
+        },
+        {
+          "seq": 15,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 348.01
+        },
+        {
+          "seq": 16,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 206.69
+        },
+        {
+          "seq": 17,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 197.57
+        },
+        {
+          "seq": 18,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 197.85
+        },
+        {
+          "seq": 19,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 216.82
+        },
+        {
+          "seq": 20,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 197.57
+        },
+        {
+          "seq": 21,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 250.41
+        },
+        {
+          "seq": 22,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 245.68
+        },
+        {
+          "seq": 23,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 244.95
+        },
+        {
+          "seq": 24,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 229.72
+        },
+        {
+          "seq": 25,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 257.03
+        },
+        {
+          "seq": 26,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 137.71
+        },
+        {
+          "seq": 27,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 186.31
+        },
+        {
+          "seq": 28,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 170.13
+        },
+        {
+          "seq": 29,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 181.66
+        },
+        {
+          "seq": 30,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 174.55
+        },
+        {
+          "seq": 31,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 244.74
+        },
+        {
+          "seq": 32,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 324.29
+        },
+        {
+          "seq": 33,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 239.81
+        },
+        {
+          "seq": 34,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 219.23
+        },
+        {
+          "seq": 35,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 335.66
+        },
+        {
+          "seq": 36,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 327.34
+        },
+        {
+          "seq": 37,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 289.4
+        },
+        {
+          "seq": 38,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 335.98
+        },
+        {
+          "seq": 39,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 252.03
+        },
+        {
+          "seq": 40,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 282.81
+        },
+        {
+          "seq": 41,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 242.24
+        },
+        {
+          "seq": 42,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 244.88
+        },
+        {
+          "seq": 43,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 263.47
+        },
+        {
+          "seq": 44,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 271.05
+        },
+        {
+          "seq": 45,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 215.56
+        },
+        {
+          "seq": 46,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 308.19
+        },
+        {
+          "seq": 47,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 267.68
+        },
+        {
+          "seq": 48,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 210.79
+        },
+        {
+          "seq": 49,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 220.93
+        },
+        {
+          "seq": 50,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 257.89
+        },
+        {
+          "seq": 51,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 245.02
+        },
+        {
+          "seq": 52,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 262.74
+        },
+        {
+          "seq": 53,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 193.46
+        },
+        {
+          "seq": 54,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 214.17
+        },
+        {
+          "seq": 55,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 261.28
+        },
+        {
+          "seq": 56,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 256.04
+        },
+        {
+          "seq": 57,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 285.26
+        },
+        {
+          "seq": 58,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 207.53
+        },
+        {
+          "seq": 59,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 278.98
+        },
+        {
+          "seq": 60,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 238.39
+        }
+      ]
+    },
+    {
+      "concurrency": 10,
+      "planned": 60,
+      "sent": 60,
+      "success": 60,
+      "errors": {},
+      "pass_gate": true,
+      "elapsed_wall_s": 2.559,
+      "ok_per_s": 23.449,
+      "duration_ms": {
+        "p50": 402.95,
+        "p95": 484.05,
+        "low": 235.44,
+        "high": 507.45,
+        "n": 60
+      },
+      "first_text_ms": null,
+      "cases": [
+        {
+          "seq": 1,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 472.33
+        },
+        {
+          "seq": 2,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 465.44
+        },
+        {
+          "seq": 3,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 402.72
+        },
+        {
+          "seq": 4,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 430.92
+        },
+        {
+          "seq": 5,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 395.19
+        },
+        {
+          "seq": 6,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 387.12
+        },
+        {
+          "seq": 7,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 358.8
+        },
+        {
+          "seq": 8,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 455.99
+        },
+        {
+          "seq": 9,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 447.44
+        },
+        {
+          "seq": 10,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 407.07
+        },
+        {
+          "seq": 11,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 422.02
+        },
+        {
+          "seq": 12,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 481.3
+        },
+        {
+          "seq": 13,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 457.78
+        },
+        {
+          "seq": 14,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 495.48
+        },
+        {
+          "seq": 15,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 444.92
+        },
+        {
+          "seq": 16,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 408.0
+        },
+        {
+          "seq": 17,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 431.99
+        },
+        {
+          "seq": 18,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 401.5
+        },
+        {
+          "seq": 19,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 405.06
+        },
+        {
+          "seq": 20,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 418.12
+        },
+        {
+          "seq": 21,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 278.86
+        },
+        {
+          "seq": 22,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 391.36
+        },
+        {
+          "seq": 23,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 423.88
+        },
+        {
+          "seq": 24,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 285.04
+        },
+        {
+          "seq": 25,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 421.15
+        },
+        {
+          "seq": 26,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 481.13
+        },
+        {
+          "seq": 27,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 447.17
+        },
+        {
+          "seq": 28,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 316.37
+        },
+        {
+          "seq": 29,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 257.13
+        },
+        {
+          "seq": 30,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 488.78
+        },
+        {
+          "seq": 31,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 369.23
+        },
+        {
+          "seq": 32,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 323.72
+        },
+        {
+          "seq": 33,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 297.46
+        },
+        {
+          "seq": 34,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 418.8
+        },
+        {
+          "seq": 35,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 281.01
+        },
+        {
+          "seq": 36,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 304.83
+        },
+        {
+          "seq": 37,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 235.44
+        },
+        {
+          "seq": 38,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 289.5
+        },
+        {
+          "seq": 39,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 250.64
+        },
+        {
+          "seq": 40,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 278.56
+        },
+        {
+          "seq": 41,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 345.84
+        },
+        {
+          "seq": 42,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 312.21
+        },
+        {
+          "seq": 43,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 302.91
+        },
+        {
+          "seq": 44,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 418.43
+        },
+        {
+          "seq": 45,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 403.18
+        },
+        {
+          "seq": 46,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 304.13
+        },
+        {
+          "seq": 47,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 298.83
+        },
+        {
+          "seq": 48,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 389.04
+        },
+        {
+          "seq": 49,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 338.49
+        },
+        {
+          "seq": 50,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 388.68
+        },
+        {
+          "seq": 51,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 482.94
+        },
+        {
+          "seq": 52,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 348.77
+        },
+        {
+          "seq": 53,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 478.17
+        },
+        {
+          "seq": 54,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 390.88
+        },
+        {
+          "seq": 55,
+          "query_id": "C01",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 484.05
+        },
+        {
+          "seq": 56,
+          "query_id": "C02",
+          "category": "single",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 507.45
+        },
+        {
+          "seq": 57,
+          "query_id": "M01",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 458.49
+        },
+        {
+          "seq": 58,
+          "query_id": "M03",
+          "category": "multi",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 449.62
+        },
+        {
+          "seq": 59,
+          "query_id": "N01",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 400.73
+        },
+        {
+          "seq": 60,
+          "query_id": "N02",
+          "category": "no_source",
+          "status": "ok",
+          "http": 200,
+          "hits": 5,
+          "elapsed_ms": 413.36
+        }
+      ]
+    }
+  ],
+  "sse": [],
+  "cold_note": "首条业务调用；模型/JVM和索引此前已装载，不是冷启动",
+  "search_first_call": {
+    "seq": 0,
+    "query_id": "C01",
+    "category": "single",
+    "status": "ok",
+    "http": 200,
+    "hits": 5,
+    "elapsed_ms": 767.44
+  },
+  "sse_first_call": null
+}

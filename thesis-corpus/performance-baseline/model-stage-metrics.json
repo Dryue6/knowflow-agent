@@ -1,0 +1,76 @@
+{
+  "source": "llama.cpp completed inference timing, separate from browser elapsed",
+  "successful_local_model_http_calls": 24,
+  "total_logged_local_model_requests": 24,
+  "combined": {
+    "calls": 24,
+    "prompt_ms": {
+      "low": 12165.83,
+      "p50": 18478.85,
+      "high": 34587.24
+    },
+    "prompt_tokens": {
+      "low": 2367,
+      "p50": 2615.0,
+      "high": 3100
+    },
+    "decode_ms": {
+      "low": 61.63,
+      "p50": 1971.64,
+      "high": 36547.64
+    },
+    "output_tokens": {
+      "low": 3,
+      "p50": 26.5,
+      "high": 96
+    }
+  },
+  "by_concurrency": {
+    "1": {
+      "calls": 12,
+      "prompt_ms": {
+        "low": 12165.83,
+        "p50": 15597.98,
+        "high": 20583.33
+      },
+      "prompt_tokens": {
+        "low": 2367,
+        "p50": 2615.0,
+        "high": 3100
+      },
+      "decode_ms": {
+        "low": 61.63,
+        "p50": 1023.73,
+        "high": 2834.89
+      },
+      "output_tokens": {
+        "low": 3,
+        "p50": 30.5,
+        "high": 96
+      }
+    },
+    "3": {
+      "calls": 12,
+      "prompt_ms": {
+        "low": 13452.52,
+        "p50": 25031.53,
+        "high": 34587.24
+      },
+      "prompt_tokens": {
+        "low": 2367,
+        "p50": 2615.0,
+        "high": 3100
+      },
+      "decode_ms": {
+        "low": 313.91,
+        "p50": 12432.55,
+        "high": 36547.64
+      },
+      "output_tokens": {
+        "low": 3,
+        "p50": 26.5,
+        "high": 96
+      }
+    }
+  }
+}

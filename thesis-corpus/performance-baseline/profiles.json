@@ -1,0 +1,51 @@
+{
+  "purpose": "冻结开发测量配置；正式题、数据标注和生产部署均未改变",
+  "backend_commit": "626b1465a0bf4fc02db790a5d6cf3870a247633e",
+  "frontend_commit": "e2c82a57ea5d748af16ce3922aa9526ebd2e4383",
+  "old_development_documents_only": ["FR-FIN", "FR-SEC", "TL-FIN", "TL-AUD"],
+  "environment": {
+    "os": "Debian 13",
+    "cpu_model": "AMD EPYC 9V74",
+    "cpu_visible": 9,
+    "proc_mem_total_kib": 10206448,
+    "java": "17.0.19",
+    "maven": "3.9.11",
+    "postgresql": "17.12",
+    "pgvector": "0.8.0",
+    "redis": "8.0.2",
+    "garage": "1.1.0",
+    "pdfbox": "3.0.3",
+    "headless_shell": "143.0.7499.192",
+    "scope": "同一台隔离云实例；环回网络；不等同产品默认云部署"
+  },
+  "embedding": {
+    "identifier":"BGE-small-zh-v1.5 Xenova quantized ONNX",
+    "revision":"75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "model_sha256":"15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+    "tokenizer_sha256":"48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+    "cpu_execution_threads": [4, 1],
+    "numpy": "2.5.5",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.22.1",
+    "raw_dimensions":512,
+    "product_storage_dimensions":1024,
+    "note":"离线精排用原始 512 维，线上配置补零到 1024；禁止把降级哈希向量纳入基线"
+  },
+  "product_runtime_measurement": {
+    "workload": {"old_pdf_count":4,"ordinary_chunks":21,"search_concurrency":[1,5,10],"search_planned_per_level":60,"browser_concurrency":[1,3],"browser_planned_per_level":12},
+    "query_rewrite_llm":false,"query_rewrite_warmup":false,
+    "production_algorithms_changed":false,
+    "search": {"chunk_size_utf16":1800,"overlap_utf16":300,"direct_context_chunks":2,"top_k":5,"candidate_top_k":30,"min_vector":0.80,"min_final":0.60,
+                "ordinary_context_budget_utf16":4500,"rerank":"project heuristic","neighbor_retrieval":"existing product path","ocr":false},
+    "flags":{"sentence":false,"article":"off","grounded":false,"server_evidence":false},
+    "generation":{"model":"Qwen2.5 0.5B","gguf_sha256":"c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515","engine":"llama.cpp b8189",
+                  "gpu":false,"temperature":0,"threads":4,"parallel_slots":3,"context_tokens_per_slot":6144,"prediction_limit":96,"prompt_cache":false}
+  },
+  "offline_acl_proof": {
+    "questions":16,"case_roles":24,"arms":4,"actual_prompt_templates":96,"generation_model_calls":0,
+    "ranking":"BGE exact CPU cosine; stable tie-break by chunk id; not product hybrid",
+    "top_k":5,"chunk_size_utf16":1800,"overlap_utf16":300,"ordinary_context_budget_utf16":4500,
+    "source_versioned_in": "offline-rerun-summary.json",
+    "reproducibility":"同云机独立复跑一致；旧环境的部分排名不是逐字节稳定，正式评估应记录运行设备和排序摘要，不混用既有结果"
+  }
+}
