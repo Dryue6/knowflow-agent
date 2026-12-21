@@ -1,0 +1,1195 @@
+{
+  "status": "v1 source lock, no test cases or simulated ACL labels yet",
+  "lock_date": "2026-12-21",
+  "pdf_count": 35,
+  "company_count": 35,
+  "themes": {
+    "audit": 6,
+    "disclosure": 6,
+    "funds": 6,
+    "procurement": 5,
+    "records": 6,
+    "travel": 6
+  },
+  "page_count": 399,
+  "development_separate": [
+    {
+      "id": "DEV-FR-FIN",
+      "company": "福瑞医疗",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-08-22/1224534498.PDF",
+      "pdf_sha256": "2cc2b901468890bec99395a98c4b36d7a7939c5f10ee719da24f0ee5a77d2426",
+      "text_sha256": "d512c20183cf831986e050f711362eea82c45029c921f682803e3b9c23111f44"
+    },
+    {
+      "id": "DEV-FR-SEC",
+      "company": "福瑞医疗",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223187279.PDF",
+      "pdf_sha256": "93b98c78c8dfcc9bfdf4e1b244d2cf40c03aaddd16625ca2d45c79935c6a809b",
+      "text_sha256": "c26f428033d50fb127f286e365a20cc4536ea632d6d915570971c6ce49286a0e"
+    },
+    {
+      "id": "DEV-FR-REP",
+      "company": "福瑞医疗",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-12-18/1224884184.PDF",
+      "pdf_sha256": "c10ee48a227511850d644b3b07aaa2023ea1bc1bd376f3be81d344f3f41516f8",
+      "text_sha256": "c8240109a39f828f54245ead11eb140f391ec5cbbee6223eac12260cfa4fdc94"
+    },
+    {
+      "id": "DEV-TL-FIN",
+      "company": "太力科技",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-29/1224754074.PDF",
+      "pdf_sha256": "06a00f0f66305cfd1441a9d4cfdb2e3947bf74d6e1c1461bccf2dc475801099c",
+      "text_sha256": "fa24aeb9ddafe350c6ee9bbe33e018b397f6eedc07678bc65f235af4f7585390"
+    },
+    {
+      "id": "DEV-TL-AUD",
+      "company": "太力科技",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-29/1224754068.PDF",
+      "pdf_sha256": "02e856eea5d974d20e7806693efc190e8c1d8c67e813b46aa87aaae4870825af",
+      "text_sha256": "5aff31c6f89a019ce37cc5f95697b6eb6fdeb947491cac2931bc1cf4656ec809"
+    },
+    {
+      "id": "DEV-TL-SEC",
+      "company": "太力科技",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-29/1224754070.PDF",
+      "pdf_sha256": "47170bb4462d50e186a558e2e42afdcf87090aef7df654dcf41032c220e6f0f7",
+      "text_sha256": "8d450425bdf29c94e37f1343e689b265cb94b966fcefcc11399e8139dcace4e8"
+    },
+    {
+      "id": "DEV-LZ-CTRL",
+      "company": "立中集团",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-08-29/1221024944.PDF",
+      "pdf_sha256": "18e8c802e18e0837bdfb8c96f68b5deb1d4b9b8bf4f008c89c19a04ee4c5dc44",
+      "text_sha256": "b351a945ecb4d23677cd25c41049e0fbccdb393d5daeec489f9fec66631e669a"
+    },
+    {
+      "id": "DEV-DS-FIN",
+      "company": "达实智能",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-08-15/1224485633.PDF",
+      "pdf_sha256": "8547568277ccdd558767dc5c71e98cd86a9bc191ec07a58a606d794cfd29ac8f",
+      "text_sha256": "b2c66975e3fe062dfb94c0f02124978995e481fbf7661187b9c6a31eaa93e493"
+    }
+  ],
+  "sources": [
+    {
+      "id": "P02",
+      "company": "大庆华科",
+      "title": "董事差旅费管理制度",
+      "theme": "travel",
+      "source_date": "2025-09-10",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-09-10/1224648077.PDF",
+      "pdf_sha256": "009e3a8d20ef00096bcbaa241e69eff81c51c974669b3e1c663f370adb211cd4",
+      "text_sha256": "daa2c50cc7a0cd98eef7c40d6947a4f71ddb59b5df752b34f0adaeed9b7b182d",
+      "page_count": 4,
+      "evidence_locators": [
+        {
+          "number": 11,
+          "title": "第十一条",
+          "start": 901,
+          "end": 1138,
+          "page": 3,
+          "through_page": 4,
+          "hash": "40ae315ddd3776c5a35a56d3e063e8c34140fb0f861666e07f3278ca1179edc4"
+        },
+        {
+          "number": 13,
+          "title": "第十三条",
+          "start": 1174,
+          "end": 1219,
+          "page": 4,
+          "through_page": 4,
+          "hash": "55f8c604eeb6a1db614094f6d1287c6037a67d22a1bb4badfde74f0d5fc3701c"
+        }
+      ],
+      "review_note": "董事差旅专用。市内交通分档与财务审核超标准报销是两个独立方面。"
+    },
+    {
+      "id": "P03",
+      "company": "天津中绿电",
+      "title": "差旅费管理办法",
+      "theme": "travel",
+      "source_date": "2024-04-30",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-04-30/1219916518.PDF",
+      "pdf_sha256": "8ee3b4ac725bef40d1d7ba2655f46cfec63bc126876c543a33b66f80fb43951c",
+      "text_sha256": "e679a5267f1a7d7e53fc4d35f8972dcb62f4accf2dfa7c33985e87425ddffa9e",
+      "page_count": 7,
+      "evidence_locators": [
+        {
+          "number": 6,
+          "title": "第六条",
+          "start": 570,
+          "end": 834,
+          "page": 1,
+          "through_page": 2,
+          "hash": "e09ac69686cd682a1c6270c7885088efcc1c9797591cfe7cbd8b0cc59389c494"
+        },
+        {
+          "number": 20,
+          "title": "第二十条",
+          "start": 2922,
+          "end": 3058,
+          "page": 4,
+          "through_page": 5,
+          "hash": "2d8108d2435502ff17da4ef7a1ae04bc331e46c41bde73e910c1656a8c42b95c"
+        }
+      ],
+      "review_note": "相关部门预算与核算分工；异地借调统一提供食宿时的费用例外。"
+    },
+    {
+      "id": "P04",
+      "company": "德尔未来",
+      "title": "财务管理制度",
+      "theme": "travel",
+      "source_date": "2025-08-30",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-08-30/1224620716.PDF",
+      "pdf_sha256": "ea69b9e0a09a078320549623cb0dceac00899bb62a66e4c1999d07196930c992",
+      "text_sha256": "be783277e98f21f2880df1a0673d99b595e4e9e7d8b0220f72c29e33d330ca13",
+      "page_count": 13,
+      "evidence_locators": [
+        {
+          "number": 24,
+          "title": "第二十四条",
+          "start": 4341,
+          "end": 4465,
+          "page": 6,
+          "through_page": 6,
+          "hash": "baf1c5250025e0dc397d93f66718e18f9f7ad20fd05944dd85d6badc53ec0344"
+        },
+        {
+          "number": 26,
+          "title": "第二十六条",
+          "start": 4609,
+          "end": 4758,
+          "page": 6,
+          "through_page": 6,
+          "hash": "378e1a8fa77d541eb0c73a311645b860a68994218c04d4701005ae535904344e"
+        }
+      ],
+      "review_note": "OA办理及附件、预算前置；不同报销时效与超期特批。"
+    },
+    {
+      "id": "P05",
+      "company": "巨轮智能",
+      "title": "财务管理制度",
+      "theme": "travel",
+      "source_date": "2024-08-23",
+      "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2024-08-23/c929421e-b3b6-4dff-b718-569267b13329.PDF",
+      "pdf_sha256": "e248d181be5d79bb0bc2b7fa90962813ae20fbd5f07084a9ad449708c1cbab04",
+      "text_sha256": "1e8ab1f999d48396ab6931d508402cfd8e91e2d3db5564b35f2f1033f954980c",
+      "page_count": 51,
+      "evidence_locators": [
+        {
+          "number": 115,
+          "title": "第一二七条",
+          "start": 42963,
+          "end": 43545,
+          "page": 49,
+          "through_page": 50,
+          "hash": "01bcae02e6c9a4c9dc552e04dc600b179d45a48b53b6ac1b89e8bff1587b4711"
+        },
+        {
+          "number": 116,
+          "title": "第一二八条",
+          "start": 43547,
+          "end": 43848,
+          "page": 50,
+          "through_page": 51,
+          "hash": "7412c63e6723083f48bc0e8079369cff98279ce2282f655f92d0ad97ae7172ee"
+        }
+      ],
+      "review_note": "借款结账及审批；出差前批准与差旅费用。仅使用可读文字，不把流程图作为依据。"
+    },
+    {
+      "id": "P07",
+      "company": "日科化学",
+      "title": "内部控制制度",
+      "theme": "procurement",
+      "source_date": "2025-10-23",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-23/1224725830.PDF",
+      "pdf_sha256": "8bfd4303ded79b224ace5060b601429d0397300ac4bb5352bdfd6ef4482ae8bc",
+      "text_sha256": "0f712a3b62f111504f04d16cecbb9846a836afe9922329fe6b85a42d8134ffe4",
+      "page_count": 48,
+      "evidence_locators": [
+        {
+          "number": 60,
+          "title": "第六十条",
+          "start": 9284,
+          "end": 9479,
+          "page": 14,
+          "through_page": 15,
+          "hash": "86c05a54d25ab216bff4d8c2c5bf45b8019546cc03827cfc46cba932cdc4c1b7"
+        },
+        {
+          "number": 68,
+          "title": "第六十八条",
+          "start": 10545,
+          "end": 10817,
+          "page": 16,
+          "through_page": 16,
+          "hash": "70cc6fd157cec58837a07827e8c64b4c225db8f4b5df1eca5ea4556af812a6ce"
+        }
+      ],
+      "review_note": "采购不相容岗位与分离要求；按采购类型选择方式。排除共用模板用语。"
+    },
+    {
+      "id": "P08",
+      "company": "公元股份",
+      "title": "采购与付款内控制度",
+      "theme": "procurement",
+      "source_date": "2025-07-29",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-07-29/1224317254.PDF",
+      "pdf_sha256": "f46d9696ad6ed5e5dd9e6088882dfa4b268d73b0c7e74522db28793fdf87e916",
+      "text_sha256": "27c60037e21e3fc6d19fa82cf08a240d37fc32822d6e1fdaa647b8a1ae7cb162",
+      "page_count": 5,
+      "evidence_locators": [
+        {
+          "number": 8,
+          "title": "第八条",
+          "start": 1514,
+          "end": 1737,
+          "page": 2,
+          "through_page": 3,
+          "hash": "ba0cde08635acc233cc8618427ea8196201e41ad22d18c14b2758d9b0049fdb6"
+        },
+        {
+          "number": 11,
+          "title": "第十一条",
+          "start": 2027,
+          "end": 2149,
+          "page": 3,
+          "through_page": 3,
+          "hash": "71e1616289bd002ada2bcd76232e458fe17aed30567ecf896d098daf2329774e"
+        }
+      ],
+      "review_note": "凭证及不同记录互核；计划外采购请购审核。避开与日科相似的岗位分离条文。"
+    },
+    {
+      "id": "P09",
+      "company": "易联众",
+      "title": "采购管理制度",
+      "theme": "procurement",
+      "source_date": "2024-12-07",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-12-07/1221957044.PDF",
+      "pdf_sha256": "1126eb62e1d57c82e77df2e77c4fcd7428abbf5d848415378c82dac42beaafe0",
+      "text_sha256": "1848d94b80e9d4cd428d2428e855c553ae785e4216cb4592fffa6c91d08e9e05",
+      "page_count": 4,
+      "evidence_locators": [
+        {
+          "number": 11,
+          "title": "第十一条",
+          "start": 1170,
+          "end": 1361,
+          "page": 3,
+          "through_page": 4,
+          "hash": "445a491d11de79f29e1fa8c75f09e91a6abf2fb6c803909d67b5218eecff7461"
+        },
+        {
+          "number": 13,
+          "title": "第十三条",
+          "start": 1405,
+          "end": 1498,
+          "page": 4,
+          "through_page": 4,
+          "hash": "a7412cd7863a13ee826959a095efe46ea060421a973fe0f782f4fff57b1cfbb5"
+        }
+      ],
+      "review_note": "合格供应商准入条件；验收不符合合同时的磋商处理。原件封面为易联众。"
+    },
+    {
+      "id": "P11",
+      "company": "中南传媒",
+      "title": "采购管理办法（试行）",
+      "theme": "procurement",
+      "source_date": "2025-04-26",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223317783.PDF",
+      "pdf_sha256": "c0592691226723f807f10aac2f8edd89f1aeb7a86ecc49c7aa75537180cea8c3",
+      "text_sha256": "207fb1a18e762201ae1531ff7266235afba2f8bd032cedc6d67fdb7b10009bee",
+      "page_count": 15,
+      "evidence_locators": [
+        {
+          "number": 6,
+          "title": "第六条",
+          "start": 808,
+          "end": 1020,
+          "page": 2,
+          "through_page": 3,
+          "hash": "702741034239dd5287e040fda1c6ab87cf0c40f7d4eae1e13edc1f926de574ef"
+        },
+        {
+          "number": 20,
+          "title": "第十九条",
+          "start": 3047,
+          "end": 3247,
+          "page": 7,
+          "through_page": 7,
+          "hash": "a2d05eeefd8c9ea4d8645d1d1f402eff71e774653d8337f7358f7ce191c0fce6"
+        }
+      ],
+      "review_note": "集中采购平台和代理机构库责任；可使用框架协议的条件。试行历史版。"
+    },
+    {
+      "id": "P13",
+      "company": "华联控股",
+      "title": "内部审计管理制度",
+      "theme": "audit",
+      "source_date": "2025-10-31",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-31/1224769001.PDF",
+      "pdf_sha256": "f3de1622201b46e67ff558b623ae98167f0a59d137da68439f51140e93a87fd7",
+      "text_sha256": "2f4a75241e96b019fb656ecbfcd36cb983f7e7bd8aebb013f871d7ba9aa42ccb",
+      "page_count": 14,
+      "evidence_locators": [
+        {
+          "number": 65,
+          "title": "第六十五条",
+          "start": 9704,
+          "end": 9761,
+          "page": 13,
+          "through_page": 13,
+          "hash": "d21610c21e6eeff4fba8dd3cf7a42db1c42ae55282701643f7611b59da13c036"
+        },
+        {
+          "number": 69,
+          "title": "第六十九条",
+          "start": 10005,
+          "end": 10070,
+          "page": 13,
+          "through_page": 13,
+          "hash": "01a9c9279011f1275cf89efc94bea50c01703a564d7030b73d385b5c91ea950a"
+        }
+      ],
+      "review_note": "次年归档期限；外部查阅须主管领导批准。两个条款同页。"
+    },
+    {
+      "id": "P14",
+      "company": "苏泊尔",
+      "title": "内部审计制度",
+      "theme": "audit",
+      "source_date": "2025-12-13",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-12-13/1224874577.PDF",
+      "pdf_sha256": "849b33905d8f9f714b819d82caf7df4eaed075d2e30b65c2baffdeae4711abd1",
+      "text_sha256": "2dd0a0eb78068d1bc1d0fc96d9bb7c8b3226ce932512a91e1536192eb1da363f",
+      "page_count": 8,
+      "evidence_locators": [
+        {
+          "number": 26,
+          "title": "第十条",
+          "start": 5545,
+          "end": 6024,
+          "page": 7,
+          "through_page": 7,
+          "hash": "0a8631207ee8006d3bd50efea78cef27fd1466e218775450d654777a002df571"
+        },
+        {
+          "number": 27,
+          "title": "第十一条",
+          "start": 6025,
+          "end": 6219,
+          "page": 7,
+          "through_page": 8,
+          "hash": "ad41c939b15ddd390f5e7a1644027c34f52b35728ce8dbd5af9662be28d10b9a"
+        }
+      ],
+      "review_note": "审计通知材料与时点；被审部门改善行动期限及措施回告，排除目录同名项。"
+    },
+    {
+      "id": "P17",
+      "company": "祥源新材",
+      "title": "内部审计制度",
+      "theme": "audit",
+      "source_date": "2025-12-22",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-12-22/1224892449.PDF",
+      "pdf_sha256": "b5814fa4c09741a3fec650b72e52eef62d4cf5d22a957fe0febec819eb12f323",
+      "text_sha256": "4d2da37b43128b6bbecaf4b885312b8ec07bb12a0fca0546b95fa0479ca26b75",
+      "page_count": 9,
+      "evidence_locators": [
+        {
+          "number": 26,
+          "title": "第二十六条",
+          "start": 4783,
+          "end": 4880,
+          "page": 7,
+          "through_page": 7,
+          "hash": "072887e262defe5bd183104d36b340d55fdb93b468671ceb989b71bee77574ed"
+        },
+        {
+          "number": 28,
+          "title": "第二十八条",
+          "start": 4962,
+          "end": 5063,
+          "page": 7,
+          "through_page": 7,
+          "hash": "2a03a4781a51e55b6d4b1010d4bce47f3c364c0e7d334612253f654b033e664e"
+        }
+      ],
+      "review_note": "正式审计报告审批；复审期限及申诉不暂停执行。"
+    },
+    {
+      "id": "P18",
+      "company": "哈尔斯",
+      "title": "内部审计制度",
+      "theme": "audit",
+      "source_date": "2026-08-18",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-18/1225478958.PDF",
+      "pdf_sha256": "527bf6d7ee620f005be9acca9b4fd1c30a4246aaac117c0504085a37d858f90d",
+      "text_sha256": "e9d0c460793364111bd99f175471e6412bb227606cf56e8fe4e045ac7e405e48",
+      "page_count": 6,
+      "evidence_locators": [
+        {
+          "number": 19,
+          "title": "第十九条",
+          "start": 3842,
+          "end": 4020,
+          "page": 6,
+          "through_page": 6,
+          "hash": "9d722fa18f9a9ae1ab50af9a8ed78eea79912de6ba4dcde2aa9312e7c1b948d5"
+        },
+        {
+          "number": 20,
+          "title": "第二十条",
+          "start": 4021,
+          "end": 4087,
+          "page": 6,
+          "through_page": 6,
+          "hash": "cfe90827b90a66cb00923ad90d8dbfa0d9634adf68f98b814e942fe402b03564"
+        }
+      ],
+      "review_note": "责任追溯材料永久保存；查阅复制权限。避开通用机构职责。"
+    },
+    {
+      "id": "P20",
+      "company": "南华仪器",
+      "title": "内部审计管理制度",
+      "theme": "audit",
+      "source_date": "2026-08-29",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225525606.PDF",
+      "pdf_sha256": "5dc39dfc6f643bd91f3537fbe90f0c1e154e4490b81491074ab8518472484b3a",
+      "text_sha256": "18c41edc7d5d630bc7f2eb82b5a494bd99c1afcae0e339a1b100235ac3acf54f",
+      "page_count": 8,
+      "evidence_locators": [
+        {
+          "number": 21,
+          "title": "第二十一条",
+          "start": 3895,
+          "end": 4138,
+          "page": 6,
+          "through_page": 6,
+          "hash": "c7e01dbb118dadfac49255f84ad0ae1fab15a1dafd1b125df6fa5650d6a5f9e1"
+        },
+        {
+          "number": 22,
+          "title": "第二十二条",
+          "start": 4140,
+          "end": 4380,
+          "page": 6,
+          "through_page": 6,
+          "hash": "6974c7b5b5950a4b1c38d39170f47eff7b6ff9d47eac3016bf7913de2ffbdeea"
+        }
+      ],
+      "review_note": "双形态审计归档时限；任职与公务回避。"
+    },
+    {
+      "id": "P21",
+      "company": "福蓉科技",
+      "title": "外部信息报送和使用管理制度",
+      "theme": "disclosure",
+      "source_date": "2025-08-27",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-08-27/1224575429.PDF",
+      "pdf_sha256": "53172c6d2ba65ec87d2e4aad2f37e2b707be4e09652ec622810214ca9abed3e7",
+      "text_sha256": "1909dd27183e8416271d401acc89fb67d777ebd71f237d7e74670b7dd42d349c",
+      "page_count": 7,
+      "evidence_locators": [
+        {
+          "number": 8,
+          "title": "第八条",
+          "start": 1110,
+          "end": 1198,
+          "page": 2,
+          "through_page": 2,
+          "hash": "7c6f373edb1759014500ea98c2afeed782b1fa2884d52987d7d593f914a87507"
+        },
+        {
+          "number": 9,
+          "title": "第九条",
+          "start": 1199,
+          "end": 1317,
+          "page": 2,
+          "through_page": 2,
+          "hash": "b4966273b4d6c4b1783214185880ddfeb43c5f19778fc3bc4c4fc7fa3112d4ee"
+        }
+      ],
+      "review_note": "向特定外部使用人的时点限制；经办填写说明及逐级审核。与福瑞医疗非同公司。"
+    },
+    {
+      "id": "P23",
+      "company": "分众传媒",
+      "title": "重大信息内部报告制度",
+      "theme": "disclosure",
+      "source_date": "2026-04-29",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225251528.PDF",
+      "pdf_sha256": "c0ca86702d8ac2c771abb74350606dcefaa3547746dfcc5ddc20529268f8d983",
+      "text_sha256": "1755e0f0a072fd12876c14c985dfa1cbac36d9d8a09809466395dc33a8fe09b4",
+      "page_count": 8,
+      "evidence_locators": [
+        {
+          "number": 8,
+          "title": "第八条",
+          "start": 3870,
+          "end": 3975,
+          "page": 6,
+          "through_page": 6,
+          "hash": "e23f0b37c1bc3fe254d41cdb00b1109fa7c201ef3553a256bdc567914ade56d2"
+        },
+        {
+          "number": 10,
+          "title": "第十条",
+          "start": 4156,
+          "end": 4430,
+          "page": 6,
+          "through_page": 7,
+          "hash": "e0a27eb863c6d9edf8eb9f07c952d01d4bb3e0627445adb3d30bacd6ff016f02"
+        }
+      ],
+      "review_note": "重要性判断不明时的咨询渠道；事项进展的持续报告条件。"
+    },
+    {
+      "id": "P24",
+      "company": "顺网科技",
+      "title": "重大信息内部报告制度",
+      "theme": "disclosure",
+      "source_date": "2025-08-22",
+      "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-08-22/cb03f496-dc94-446e-95bb-ecc498cf002a.PDF",
+      "pdf_sha256": "c2bad534ebca5fb68e9d51312e94e30e21be59fdeaf627d1427ec3ffb49a7976",
+      "text_sha256": "cc6c63098b900d6ecd9c74247b7268167542b458c975d52082080b68c02cf767",
+      "page_count": 6,
+      "evidence_locators": [
+        {
+          "number": 12,
+          "title": "第十二条",
+          "start": 2999,
+          "end": 3139,
+          "page": 5,
+          "through_page": 5,
+          "hash": "1b171b0e11491055ae379db17f1d8c1ffb0f253f1948434571f00c8fd8668625"
+        },
+        {
+          "number": 14,
+          "title": "第十四条",
+          "start": 3209,
+          "end": 3369,
+          "page": 5,
+          "through_page": 5,
+          "hash": "9382f3ab007ccd37f247e3c9c8e261f01abe80480217328d435c4384e635f15b"
+        }
+      ],
+      "review_note": "内部报告方式与补件期限；董秘收到报告后的合规审核职责。"
+    },
+    {
+      "id": "P25",
+      "company": "浙江震元",
+      "title": "信息保密制度",
+      "theme": "disclosure",
+      "source_date": "2025-11-29",
+      "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-11-29/0895e57c-66bf-4bfb-a921-7d74d416a2d7.PDF",
+      "pdf_sha256": "614991de683a16e893abf3440b2d918b780457d5181465e60f853705f622d220",
+      "text_sha256": "229ab2fee1672814636938151fadc9424992f87fc766f9f88b8428aabf717a69",
+      "page_count": 4,
+      "evidence_locators": [
+        {
+          "number": 13,
+          "title": "第十三条",
+          "start": 1629,
+          "end": 1890,
+          "page": 2,
+          "through_page": 3,
+          "hash": "0d16c1461d93d8adeca052b26c6b04335a018a716b17adc785cf8035317a1384"
+        },
+        {
+          "number": 15,
+          "title": "第十五条",
+          "start": 1977,
+          "end": 2107,
+          "page": 3,
+          "through_page": 3,
+          "hash": "11da5a28271b37f355bcd9d2f5e5f1e622e020289a454def9b7345e782f771f7"
+        }
+      ],
+      "review_note": "未披露合同相关保密处理；紧急事项报告与会商角色。"
+    },
+    {
+      "id": "P26",
+      "company": "红旗连锁",
+      "title": "外部信息报送和使用管理制度",
+      "theme": "disclosure",
+      "source_date": "2025-12-15",
+      "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-12-15/cb5defe5-56e3-4dfd-a8b3-2e93a5887d06.PDF",
+      "pdf_sha256": "4942541a5bb0db8934791e351f61bba80d179fced19ead882b3333e28f7be9ff",
+      "text_sha256": "a09063e86833bae3013df88d783f15430fd23cd1bfba55bb9075139e3dd9376f",
+      "page_count": 7,
+      "evidence_locators": [
+        {
+          "number": 6,
+          "title": "第六条",
+          "start": 958,
+          "end": 1067,
+          "page": 2,
+          "through_page": 2,
+          "hash": "2c35d8388b7d4a816294fdcff6c81409721ea12a5ca9aa7bda71f8bd744b954c"
+        },
+        {
+          "number": 8,
+          "title": "第八条",
+          "start": 1144,
+          "end": 1237,
+          "page": 2,
+          "through_page": 2,
+          "hash": "fb9ddd670375556d3136d2d14c6966578177ec1c8e1e694af29a3ab72c03c1b3"
+        }
+      ],
+      "review_note": "外部报送材料由谁审批；对接收方提示和知情人备案。"
+    },
+    {
+      "id": "P29",
+      "company": "中海油田服务",
+      "title": "信息披露暂缓与豁免业务管理办法",
+      "theme": "disclosure",
+      "source_date": "2025-12-20",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-12-20/1224888386.PDF",
+      "pdf_sha256": "19e3fcc7f4d3429e37716596ad715804f10b6427fdcaf2324182c5a53fc83edd",
+      "text_sha256": "00323487c6ee7d726181384554dd5222ceab6d83ed91636cde3eba58b4c5f37e",
+      "page_count": 18,
+      "evidence_locators": [
+        {
+          "number": 12,
+          "title": "第十二条",
+          "start": 1865,
+          "end": 2047,
+          "page": 4,
+          "through_page": 4,
+          "hash": "d3b56a6aceaf47e797d2b6553fd9c64076df4da065b55e32053bf4710373895f"
+        },
+        {
+          "number": 13,
+          "title": "第十三条",
+          "start": 2048,
+          "end": 2546,
+          "page": 4,
+          "through_page": 5,
+          "hash": "ce149bc175c14a40221e30b8ea5b378ace489774c759d3fcf8a856bb27991f26"
+        }
+      ],
+      "review_note": "所辖单位提请审批；登记表、承诺函及材料移交的分别责任。"
+    },
+    {
+      "id": "P30",
+      "company": "博瑞传播",
+      "title": "募集资金管理办法",
+      "theme": "funds",
+      "source_date": "2025-10-17",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-17/1224716364.PDF",
+      "pdf_sha256": "348a5c01f48471eab54693b9b2c9c0ab1147c73c8edc885953e637215acac8de",
+      "text_sha256": "3fcf02bc149899ae9048192e344aa52a14b72a476c29eb4f73bfd869f690d711",
+      "page_count": 9,
+      "evidence_locators": [
+        {
+          "number": 14,
+          "title": "第十四条",
+          "start": 3770,
+          "end": 4093,
+          "page": 4,
+          "through_page": 4,
+          "hash": "edfd74afd71179ccce08b4f6f0bc584c4fb05945da7d1671e607f2bd250fc9a5"
+        },
+        {
+          "number": 27,
+          "title": "第二十七条",
+          "start": 7353,
+          "end": 7669,
+          "page": 8,
+          "through_page": 8,
+          "hash": "72fb27ec94de79e9cdce50f833875ff6b035ebc40a254edfb8ce4fe161ae6c18"
+        }
+      ],
+      "review_note": "闲置募集资金专户；项目支出调度和审核。"
+    },
+    {
+      "id": "P31",
+      "company": "华大九天",
+      "title": "对外担保管理办法",
+      "theme": "funds",
+      "source_date": "2025-12-09",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-12-09/1224863628.PDF",
+      "pdf_sha256": "e7518bef2acc2acfc319762606673abdaef46341935e8eedb579d94638ba4c81",
+      "text_sha256": "17cb97b096367ff0780983c5c93606cf4961aeca5451bc7d1c3a3da1213cde73",
+      "page_count": 9,
+      "evidence_locators": [
+        {
+          "number": 25,
+          "title": "第二十五条",
+          "start": 4519,
+          "end": 4596,
+          "page": 6,
+          "through_page": 6,
+          "hash": "14d52175755ad07a22e5a891c56e8a5dda44808ad8afbc631ea6b5ea0ea298fb"
+        },
+        {
+          "number": 29,
+          "title": "第二十九条",
+          "start": 4882,
+          "end": 4954,
+          "page": 6,
+          "through_page": 6,
+          "hash": "8b0b134339a036550114db1eb7ac491f43469448b10a7459034365e9d091e0f4"
+        }
+      ],
+      "review_note": "反担保登记责任；董秘组织审议的时点。非相似担保总则。"
+    },
+    {
+      "id": "P33",
+      "company": "长青科技",
+      "title": "资金管理制度",
+      "theme": "funds",
+      "source_date": "2025-10-31",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-31/1224776117.PDF",
+      "pdf_sha256": "02ad105c537605fc3eedd8183cc43fc6c5e6cb0b0a237361f1dd64bd0a907455",
+      "text_sha256": "444a89866fca99166add91f53ab51745ab0c50327dc279e5505dde78f45d2a5f",
+      "page_count": 8,
+      "evidence_locators": [
+        {
+          "number": 4,
+          "title": "第四条",
+          "start": 228,
+          "end": 509,
+          "page": 1,
+          "through_page": 1,
+          "hash": "9b4d74b1ba55a89ff370bf9f4d9736a95293ed7fd2e8ab50e116b63a6a88021c"
+        },
+        {
+          "number": 15,
+          "title": "第十五条",
+          "start": 1977,
+          "end": 2559,
+          "page": 3,
+          "through_page": 4,
+          "hash": "99eb73a532b06b08ee3dc237e1e0c882650d6f5f3f45205c02de26276d3a9df0"
+        }
+      ],
+      "review_note": "财务部与控股子公司职责；账户集中管理及撤销无业务账户。"
+    },
+    {
+      "id": "P35",
+      "company": "兆日科技",
+      "title": "财务管理制度",
+      "theme": "funds",
+      "source_date": "2025-09-09",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-09-09/1224645389.PDF",
+      "pdf_sha256": "1f9a5daa0866cb99657cd0853878355be37368ccb422dafc56ca45b86dc08304",
+      "text_sha256": "c0891437806f720956a98ff8518b14bca9b199729daef86141a17e10d04fcee2",
+      "page_count": 21,
+      "evidence_locators": [
+        {
+          "number": 13,
+          "title": "第十三条",
+          "start": 1857,
+          "end": 2102,
+          "page": 4,
+          "through_page": 4,
+          "hash": "0c5d6f4a493671cb62b9e976a871a73e5988e681b970a9f821b8902a6ada8672"
+        },
+        {
+          "number": 14,
+          "title": "第十四条",
+          "start": 2103,
+          "end": 2264,
+          "page": 4,
+          "through_page": 4,
+          "hash": "5ce2fd5ea6d16b0ec1f8456ac2d8c449a1b763ebc4cc1e52b14fe05913e47fdd"
+        }
+      ],
+      "review_note": "子公司相互调拨限制；分级付款审批。"
+    },
+    {
+      "id": "P37",
+      "company": "日上集团",
+      "title": "印章管理制度",
+      "theme": "records",
+      "source_date": "2025-10-28",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-28/1224742868.PDF",
+      "pdf_sha256": "67098450c472aac1c1f7ad51d76ee6d3d2111de2bc6f6106d9938b221e5b5a73",
+      "text_sha256": "85b19394a624e35916cde07ee5bf7b31d2830cb2f55f9b346fc5f55fe6b1eb19",
+      "page_count": 6,
+      "evidence_locators": [
+        {
+          "number": 17,
+          "title": "第十七条",
+          "start": 2338,
+          "end": 2456,
+          "page": 5,
+          "through_page": 5,
+          "hash": "5ea500c9bcfebe52d5fc2a29902068e559215476f17e41bf8def0f7f0c6ecf02"
+        },
+        {
+          "number": 21,
+          "title": "第二十一条",
+          "start": 2707,
+          "end": 2819,
+          "page": 5,
+          "through_page": 5,
+          "hash": "ec6324efb4573ed7f12c5f5bc02fa6943756b3eb23841cb62d6cf70a6f6e10a2"
+        }
+      ],
+      "review_note": "紧急书面批准；用印登记字段及归档。"
+    },
+    {
+      "id": "P39",
+      "company": "恒铭达",
+      "title": "印章管理制度",
+      "theme": "records",
+      "source_date": "2026-08-24",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225490061.PDF",
+      "pdf_sha256": "fd525e51e5ecce3c448d7acf436fc6751f0e2392cd2c90dcfe905e14d2e96cf1",
+      "text_sha256": "50703f91a9acb8582ccd1267afe9c3e4e4d10782b4f0f5b49c44cc7be71d15f0",
+      "page_count": 6,
+      "evidence_locators": [
+        {
+          "number": 8,
+          "title": "第八条",
+          "start": 1172,
+          "end": 1236,
+          "page": 2,
+          "through_page": 2,
+          "hash": "a3c6c822577c4f9b9c4f6055f1875dea9e2a8cf16ab414be2a09146499c4bbb6"
+        },
+        {
+          "number": 9,
+          "title": "第九条",
+          "start": 1237,
+          "end": 1399,
+          "page": 2,
+          "through_page": 3,
+          "hash": "c622a6df7d381e0f2e2a728a85374099aba68095fff5afe3cafe23e757dac5e9"
+        }
+      ],
+      "review_note": "事前业务审批与用印留痕；OA字段和不同印种的审批。"
+    },
+    {
+      "id": "P40",
+      "company": "德恩精工",
+      "title": "印章管理制度",
+      "theme": "records",
+      "source_date": "2025-04-22",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223192322.PDF",
+      "pdf_sha256": "6e79a0ca9d9568316b07efbd31a2a9e1a8ee690b6f92f98623857ac6904b1f42",
+      "text_sha256": "d573e8fceb4b3205178bae6ec088e70afb32f58c3641549e0e00e7ce0cfd60e6",
+      "page_count": 5,
+      "evidence_locators": [
+        {
+          "number": 25,
+          "title": "第二十五条",
+          "start": 2885,
+          "end": 3037,
+          "page": 4,
+          "through_page": 4,
+          "hash": "ba00844019b00bb45676825c1a484ad169f8c64f0b83fba2df0696c51e91baaa"
+        },
+        {
+          "number": 26,
+          "title": "第二十六条",
+          "start": 3039,
+          "end": 3281,
+          "page": 4,
+          "through_page": 4,
+          "hash": "885791e6e32c408a57e5594fb33d6f8ff16d362105971c85b84d4f021a5ec33e"
+        }
+      ],
+      "review_note": "不同印章的留存与年末归档责任；电子用印要求完整扫描。"
+    },
+    {
+      "id": "P41",
+      "company": "荣盛石化",
+      "title": "董事会办公室档案管理制度",
+      "theme": "records",
+      "source_date": "2025-10-30",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-30/1224767808.PDF",
+      "pdf_sha256": "acc87b5a0afb22953ccea23a60a7a11866159989d0f6df0c4289a3397c0d03d1",
+      "text_sha256": "7d0e5aabf3a7f5e6bfcaf136584b425bd5f1655256700e7c1f47c5a46070eccd",
+      "page_count": 5,
+      "evidence_locators": [
+        {
+          "number": 7,
+          "title": "第七条",
+          "start": 1472,
+          "end": 1598,
+          "page": 4,
+          "through_page": 4,
+          "hash": "25fbff521e6be6d3c548e6d3b0ff50511588c48d1e5c63dffbad513189d95e08"
+        },
+        {
+          "number": 9,
+          "title": "第九条",
+          "start": 1677,
+          "end": 1811,
+          "page": 4,
+          "through_page": 5,
+          "hash": "dfcf606ece05a61304534b917f41b1100cb092271addf3a373548790e94f0c7b"
+        }
+      ],
+      "review_note": "外借档案保密承诺；档案超期追踪和风险报告。使用之前排查天元及新锦相近模板。"
+    },
+    {
+      "id": "P43",
+      "company": "天津膜天膜科技集团",
+      "title": "档案管理制度",
+      "theme": "records",
+      "source_date": "2026-08-26",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225505350.PDF",
+      "pdf_sha256": "07cfea51683f42bb7161bf4b4f5ecede6599899debac7651a8d8c1a3888147ee",
+      "text_sha256": "2ec25358e089637ddde4bfc79587c5069141cde9f4ca33d733bf5c37ae342713",
+      "page_count": 7,
+      "evidence_locators": [
+        {
+          "number": 27,
+          "title": "第二十七条",
+          "start": 2788,
+          "end": 2834,
+          "page": 5,
+          "through_page": 5,
+          "hash": "7702e784a8337568fb66e8c13e53814cf3098a596d032d499cec0e132b013567"
+        },
+        {
+          "number": 30,
+          "title": "第三十条",
+          "start": 2980,
+          "end": 3062,
+          "page": 5,
+          "through_page": 5,
+          "hash": "a5a8b89a18326fdd47c09cd15e631c775a5031bcf0a51eb7813f85c90aad4809"
+        }
+      ],
+      "review_note": "密级档案需特别审批；跨部门借阅的审批链。"
+    },
+    {
+      "id": "P45",
+      "company": "真视通",
+      "title": "财务管理制度",
+      "theme": "travel",
+      "source_date": "2025-06-27",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-06-27/1223998925.PDF",
+      "pdf_sha256": "f7fe1f3d84992e25718987894658b5ae56710cbbb8332562c1d5025f762665f8",
+      "text_sha256": "380be4a94d0ab2bb7091f37a509971f9165c07c40b2f9b8c9e8c05a14829878f",
+      "page_count": 13,
+      "evidence_locators": [
+        {
+          "number": 21,
+          "title": "第二十一条",
+          "start": 4400,
+          "end": 4544,
+          "page": 6,
+          "through_page": 7,
+          "hash": "5790b97e43c50cfee45398ae25ad1845b12b34852cd5afd3c7b436e22da98f5a"
+        },
+        {
+          "number": 25,
+          "title": "第二十五条",
+          "start": 4774,
+          "end": 4993,
+          "page": 7,
+          "through_page": 7,
+          "hash": "c870b2730bae5e4bdc7808711223ef1b021eb6deb649929e726f26407d710340"
+        }
+      ],
+      "review_note": "费用报销金额分档审批；出差交通工具的事前例外。未披露细则不评分。"
+    },
+    {
+      "id": "P48",
+      "company": "北大荒农业",
+      "title": "采购管理制度（修订）",
+      "theme": "procurement",
+      "source_date": "2023-08-29",
+      "url": "https://static.cninfo.com.cn/finalpage/2023-08-29/1217678193.PDF",
+      "pdf_sha256": "6daefe3a3c8dca20733580704c7e1a725fbfa09e53460611b904baa2b05fa6b6",
+      "text_sha256": "6fa5feb997fb17471603899254d8562390b3b7193f927178eeb3fbf56dca9282",
+      "page_count": 5,
+      "evidence_locators": [
+        {
+          "number": 11,
+          "title": "第十一条",
+          "start": 1345,
+          "end": 1606,
+          "page": 2,
+          "through_page": 2,
+          "hash": "ad1a9d5e7af7a547cb390d7c1d67a8793d15eda9bed2b3f9774cedc99eb08a6a"
+        },
+        {
+          "number": 13,
+          "title": "第十三条",
+          "start": 1673,
+          "end": 1736,
+          "page": 2,
+          "through_page": 2,
+          "hash": "e558074f33f4da577b36ee2a784dd4f229a56f7f91fbbf16eb7d8ffecf1b27cf"
+        }
+      ],
+      "review_note": "工程采购金额与方式分档；两次流标或废标后的采购渠道。历史版规则不外推现行。"
+    },
+    {
+      "id": "P49",
+      "company": "路通视信",
+      "title": "内部审计制度",
+      "theme": "audit",
+      "source_date": "2026-02-06",
+      "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-02-06/e8d7082b-738a-4989-bd9f-7dc9b5315466.PDF",
+      "pdf_sha256": "e06845d65c3b3464a1a7bb9bcf66cfb4f99819a6f2ed78b24b8bdd5429cbe1d0",
+      "text_sha256": "f31dd589cedd9798c60e0913ff6cc92b24f87bccdaf768c8b481cf410cdaf6a7",
+      "page_count": 6,
+      "evidence_locators": [
+        {
+          "number": 19,
+          "title": "第十九条",
+          "start": 3532,
+          "end": 3614,
+          "page": 4,
+          "through_page": 4,
+          "hash": "020fe317bded58f460740d267c4bdc4afa40223f9038437a4ce19f938a83ec32"
+        },
+        {
+          "number": 24,
+          "title": "第二十四条",
+          "start": 4117,
+          "end": 4411,
+          "page": 5,
+          "through_page": 5,
+          "hash": "221948381ab34d134ecee62a35e20bf5925ad026f56b0e5afb4b7d3d4c953d5a"
+        }
+      ],
+      "review_note": "经济责任审计结果归入本人档案；审计终结后建档时限。"
+    },
+    {
+      "id": "P51",
+      "company": "天玑科技",
+      "title": "货币资金管理制度",
+      "theme": "funds",
+      "source_date": "2025-08-28",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-08-28/1224594378.PDF",
+      "pdf_sha256": "d3cdbf1c65d058b3d30d9dd9bf48a2ef05ca2d81707ac4b4ba206f749e00bdca",
+      "text_sha256": "7721032b6fb77b4e4f61066ab442d39e7d51a5fb1c423c98fad2502c8410ca3a",
+      "page_count": 6,
+      "evidence_locators": [
+        {
+          "number": 6,
+          "title": "第六条",
+          "start": 2391,
+          "end": 2996,
+          "page": 4,
+          "through_page": 4,
+          "hash": "431f1fe5f3dc5561bb52042d8e1574c3a89c3654b403eca4469c4a1e8cb9e89e"
+        },
+        {
+          "number": 15,
+          "title": "第十五条",
+          "start": 3666,
+          "end": 3749,
+          "page": 5,
+          "through_page": 5,
+          "hash": "56e758e8a3aa3bf62c56baa83c8e0429015a9df672f02556b9d0570b193b8f51"
+        }
+      ],
+      "review_note": "出纳现金管理和盘点安排；采购货款申请与会计核对。"
+    },
+    {
+      "id": "P55",
+      "company": "快意电梯",
+      "title": "防范控股股东及关联方占用公司资金管理制度",
+      "theme": "funds",
+      "source_date": "2026-04-22",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225140567.PDF",
+      "pdf_sha256": "1ebde2ab7844e07d970678e11fe1e1f61ba1069b9efaffdcf70571f5f12feab3",
+      "text_sha256": "cba8014d61bbfa2ec7a5b766b0601b8ed8245f13b87c0bd363b11d5644179c6f",
+      "page_count": 4,
+      "evidence_locators": [
+        {
+          "number": 10,
+          "title": "第十条",
+          "start": 1444,
+          "end": 1554,
+          "page": 2,
+          "through_page": 2,
+          "hash": "e83563a699ac4d43764441523db9bbdfaea2a2f70ec46a493170ee4baeb6da31"
+        },
+        {
+          "number": 14,
+          "title": "第十四条",
+          "start": 2277,
+          "end": 2624,
+          "page": 3,
+          "through_page": 3,
+          "hash": "a6a82b7e6da22ce696365fe39e2788ed9e48694d124665b17a3cd1a7003d896b"
+        }
+      ],
+      "review_note": "日常关联交易审议；发生资金占用后的独董提议和董事会处置。"
+    },
+    {
+      "id": "P57",
+      "company": "昊志机电",
+      "title": "财务管理制度",
+      "theme": "travel",
+      "source_date": "2025-10-30",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-30/1224758891.PDF",
+      "pdf_sha256": "b701dc9ba2549caf328a9d03e406939741b12cd8ef896ed065edd0fce184779f",
+      "text_sha256": "26e43405964138a1e3d21e9df0a1e9b9cb4dc08b46f68e9e2a088785a8fe1209",
+      "page_count": 33,
+      "evidence_locators": [
+        {
+          "number": 116,
+          "title": "第一百一十六条",
+          "start": 22508,
+          "end": 22819,
+          "page": 25,
+          "through_page": 25,
+          "hash": "11cc051c9162b34648d6888547ac5b0e6ebae781d86be31bad6e9b3640d1fa34"
+        },
+        {
+          "number": 117,
+          "title": "第一百一十七条",
+          "start": 22820,
+          "end": 23116,
+          "page": 25,
+          "through_page": 25,
+          "hash": "560fc3327cbd065c6339e0d11a0d0f4916ad09476e98608eba9fc113989a11d6"
+        }
+      ],
+      "review_note": "票据与原始凭证要求；日常和紧急支付流程以连续正文为依据，不用表格费率。"
+    },
+    {
+      "id": "P60",
+      "company": "广东宝丽华新能源",
+      "title": "财务管理制度",
+      "theme": "records",
+      "source_date": "2025-10-29",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-29/1224756647.PDF",
+      "pdf_sha256": "a1c70a88a979200ef8a849d8fd3ee1dca79a1741b9f185505f9d9e4bd9ee4ca0",
+      "text_sha256": "1a75e40365b7852cc2b18dd01ae2c54b76b97bee3c2999d955c8308d81acf197",
+      "page_count": 14,
+      "evidence_locators": [
+        {
+          "number": 63,
+          "title": "第六十三条",
+          "start": 7001,
+          "end": 7278,
+          "page": 13,
+          "through_page": 14,
+          "hash": "a36ef9fed6a3a4ffb1d1933da028a7108adf792a66fa075297eaab5d6d041e22"
+        },
+        {
+          "number": 64,
+          "title": "第六十四条",
+          "start": 7279,
+          "end": 7341,
+          "page": 14,
+          "through_page": 14,
+          "hash": "ddfa45e461fffa2834a8bb494eb2b3106e89bda21719c488fb1ed072ab854ac8"
+        }
+      ],
+      "review_note": "月结后凭证归档要求；会计档案借阅多级审批。"
+    }
+  ]
+}
